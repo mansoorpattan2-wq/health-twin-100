@@ -7,6 +7,9 @@ and validated user profile metadata (never plaintext passwords or secrets).
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 import streamlit as st
 
 from dashboard.api_client import APIClientError, HealthTwinAPIClient
@@ -88,6 +91,30 @@ def verify_or_refresh_user(cli: HealthTwinAPIClient) -> dict | None:
         return st.session_state.get("auth_user")
 
 
+def _read_demo_settings() -> dict[str, str]:
+    """Read local development demo credentials strictly from env vars or gitignored .env (never source code)."""
+    cfg = dict(os.environ)
+    env_file = Path(__file__).resolve().parents[1] / ".env"
+    if env_file.exists():
+        for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            cfg.setdefault(k.strip(), v.strip())
+    return cfg
+
+
+def _perform_login(cli: HealthTwinAPIClient, email: str, password: str) -> None:
+    tok = cli.login(email.strip(), password)
+    st.session_state["auth_access_token"] = tok["access_token"]
+    st.session_state["auth_refresh_token"] = tok.get("refresh_token")
+    authed_cli = build_client()
+    st.session_state["auth_user"] = authed_cli.get_me()
+    st.cache_data.clear()
+    st.rerun()
+
+
 def render_login_screen(cli: HealthTwinAPIClient) -> None:
     """Institutional editorial authentication screen with strict viewer-only public registration."""
     st.markdown(
@@ -144,15 +171,35 @@ def render_login_screen(cli: HealthTwinAPIClient) -> None:
                         st.error("Both email and password are required.")
                     else:
                         try:
-                            tok = cli.login(email.strip(), password)
-                            st.session_state["auth_access_token"] = tok["access_token"]
-                            st.session_state["auth_refresh_token"] = tok.get("refresh_token")
-                            authed_cli = build_client()
-                            st.session_state["auth_user"] = authed_cli.get_me()
-                            st.cache_data.clear()
-                            st.rerun()
+                            _perform_login(cli, email, password)
                         except APIClientError as exc:
                             st.error(f"Authentication failed: {exc.message}")
+
+            # Optional one-click local dev demo login buttons (requires real backend JWT exchange; never active if disabled or in production)
+            demo_cfg = _read_demo_settings()
+            demo_pw = demo_cfg.get("HEALTHTWIN_DEMO_PASSWORD", "")
+            demo_enabled = demo_cfg.get("HEALTHTWIN_DEMO_LOGIN_ENABLED", "false").lower() == "true"
+            backend_env = "development"
+            try:
+                backend_env = str(cli.version().get("environment", "development")).lower()
+            except APIClientError:
+                pass
+
+            if demo_enabled and demo_pw and backend_env != "production":
+                st.markdown("<hr class='ht-rule'/>", unsafe_allow_html=True)
+                st.caption("Local Development Quick Demo Login (authenticates cleanly via backend JWT):")
+                d1, d2, d3 = st.columns(3)
+                demo_roles = [
+                    (d1, "Demo Viewer", demo_cfg.get("HEALTHTWIN_DEMO_VIEWER_EMAIL", "viewer@local.dev")),
+                    (d2, "Demo Analyst", demo_cfg.get("HEALTHTWIN_DEMO_ANALYST_EMAIL", "analyst@local.dev")),
+                    (d3, "Demo Admin", demo_cfg.get("HEALTHTWIN_DEMO_ADMIN_EMAIL", "admin@local.dev")),
+                ]
+                for col, btn_lbl, d_email in demo_roles:
+                    if col.button(btn_lbl, key=f"btn_{btn_lbl}", use_container_width=True):
+                        try:
+                            _perform_login(cli, d_email, demo_pw)
+                        except APIClientError as exc:
+                            st.error(f"Demo login failed ({d_email}): {exc.message}")
 
         with tab_reg:
             st.caption("Public registration creates read-only `viewer` accounts. Elevated roles require administrator approval.")
