@@ -1,0 +1,5360 @@
+{
+  "registry_version": "1.0.0",
+  "feature_count": 183,
+  "features": [
+    {
+      "name": "admissions_acceleration_7",
+      "description": "Change in the week-over-week growth rate of 'admissions' (second derivative of level)",
+      "formula": "diff(admissions_growth_rate_7)",
+      "business_meaning": "Whether growth itself is speeding up or slowing down \u2014 flags inflection points",
+      "category": "acceleration",
+      "data_type": "float",
+      "dependencies": [
+        "admissions_growth_rate_7"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_acceleration_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "acceleration",
+        "inflection",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.507989+00:00"
+    },
+    {
+      "name": "admissions_cumulative_sum",
+      "description": "Running cumulative sum of 'admissions' up to (not including) the current day",
+      "formula": "cumsum(admissions[:t-1])",
+      "business_meaning": "Total accumulated volume to date \u2014 useful for capacity/budget-style tracking rather than daily-level forecasting alone",
+      "category": "cumulative",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_cumulative_sum",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "cumulative",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.510148+00:00"
+    },
+    {
+      "name": "admissions_diff_1",
+      "description": "Simple difference of 'admissions' from 1 day(s) earlier",
+      "formula": "admissions[t-1] - admissions[t-1-1]",
+      "business_meaning": "Raw change over 1 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_diff_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.510373+00:00"
+    },
+    {
+      "name": "admissions_diff_7",
+      "description": "Simple difference of 'admissions' from 7 day(s) earlier",
+      "formula": "admissions[t-1] - admissions[t-1-7]",
+      "business_meaning": "Raw change over 7 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_diff_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.510516+00:00"
+    },
+    {
+      "name": "admissions_ewma_30",
+      "description": "Exponentially weighted moving average of 'admissions' with span=30",
+      "formula": "EWMA(admissions, span=30)",
+      "business_meaning": "A recency-weighted average of admissions \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_ewma_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.492493+00:00"
+    },
+    {
+      "name": "admissions_ewma_7",
+      "description": "Exponentially weighted moving average of 'admissions' with span=7",
+      "formula": "EWMA(admissions, span=7)",
+      "business_meaning": "A recency-weighted average of admissions \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_ewma_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.492264+00:00"
+    },
+    {
+      "name": "admissions_growth_rate_7",
+      "description": "Week-over-week percentage change in 'admissions'",
+      "formula": "(admissions[t-1] - admissions[t-8]) / admissions[t-8]",
+      "business_meaning": "Normalized growth rate \u2014 comparable across facilities of different baseline size",
+      "category": "growth",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_growth_rate_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "growth_rate",
+        "normalized",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.507711+00:00"
+    },
+    {
+      "name": "admissions_lag_1",
+      "description": "Value of 'admissions' observed 1 day(s) earlier",
+      "formula": "admissions[t - 1]",
+      "business_meaning": "What admissions was 1 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_lag_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.458643+00:00"
+    },
+    {
+      "name": "admissions_lag_14",
+      "description": "Value of 'admissions' observed 14 day(s) earlier",
+      "formula": "admissions[t - 14]",
+      "business_meaning": "What admissions was 14 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_lag_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.459578+00:00"
+    },
+    {
+      "name": "admissions_lag_3",
+      "description": "Value of 'admissions' observed 3 day(s) earlier",
+      "formula": "admissions[t - 3]",
+      "business_meaning": "What admissions was 3 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_lag_3",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_3"
+      ],
+      "created_at": "2026-07-18T15:57:52.459035+00:00"
+    },
+    {
+      "name": "admissions_lag_30",
+      "description": "Value of 'admissions' observed 30 day(s) earlier",
+      "formula": "admissions[t - 30]",
+      "business_meaning": "What admissions was 30 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_lag_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.459760+00:00"
+    },
+    {
+      "name": "admissions_lag_7",
+      "description": "Value of 'admissions' observed 7 day(s) earlier",
+      "formula": "admissions[t - 7]",
+      "business_meaning": "What admissions was 7 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_lag_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.459288+00:00"
+    },
+    {
+      "name": "admissions_momentum_7",
+      "description": "Absolute change in 'admissions' over the trailing 7 day(s)",
+      "formula": "admissions[t-1] - admissions[t-1-7]",
+      "business_meaning": "Raw directional push over the window, in the metric's own units (unlike growth rate, not normalized)",
+      "category": "momentum",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_momentum_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "momentum",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.508244+00:00"
+    },
+    {
+      "name": "admissions_roc_1",
+      "description": "Percentage rate of change of 'admissions' over 1 day(s)",
+      "formula": "(admissions[t-1] - admissions[t-1-1]) / admissions[t-1-1] * 100",
+      "business_meaning": "Percent change over the last 1 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_roc_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.509046+00:00"
+    },
+    {
+      "name": "admissions_roc_7",
+      "description": "Percentage rate of change of 'admissions' over 7 day(s)",
+      "formula": "(admissions[t-1] - admissions[t-1-7]) / admissions[t-1-7] * 100",
+      "business_meaning": "Percent change over the last 7 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_roc_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.509463+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_max",
+      "description": "Rolling max of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "max(admissions[t-14:t-1])",
+      "business_meaning": "The recent max level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.466681+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_mean",
+      "description": "Rolling mean of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "mean(admissions[t-14:t-1])",
+      "business_meaning": "The recent mean level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.465415+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_median",
+      "description": "Rolling median of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "median(admissions[t-14:t-1])",
+      "business_meaning": "The recent median level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.465838+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_min",
+      "description": "Rolling min of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "min(admissions[t-14:t-1])",
+      "business_meaning": "The recent min level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.466472+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_q25",
+      "description": "Rolling quantile_0.25 of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.25(admissions[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.466991+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_q75",
+      "description": "Rolling quantile_0.75 of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.75(admissions[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.467326+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_std",
+      "description": "Rolling std of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "std(admissions[t-14:t-1])",
+      "business_meaning": "The recent std level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.466065+00:00"
+    },
+    {
+      "name": "admissions_rolling_14_var",
+      "description": "Rolling var of 'admissions' over the trailing 14 day(s), excluding the current day",
+      "formula": "var(admissions[t-14:t-1])",
+      "business_meaning": "The recent var level of admissions over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_14_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.466285+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_max",
+      "description": "Rolling max of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "max(admissions[t-30:t-1])",
+      "business_meaning": "The recent max level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.470470+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_mean",
+      "description": "Rolling mean of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "mean(admissions[t-30:t-1])",
+      "business_meaning": "The recent mean level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.467518+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_median",
+      "description": "Rolling median of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "median(admissions[t-30:t-1])",
+      "business_meaning": "The recent median level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.468800+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_min",
+      "description": "Rolling min of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "min(admissions[t-30:t-1])",
+      "business_meaning": "The recent min level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.470283+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_q25",
+      "description": "Rolling quantile_0.25 of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.25(admissions[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.470874+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_q75",
+      "description": "Rolling quantile_0.75 of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.75(admissions[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.471308+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_std",
+      "description": "Rolling std of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "std(admissions[t-30:t-1])",
+      "business_meaning": "The recent std level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.469112+00:00"
+    },
+    {
+      "name": "admissions_rolling_30_var",
+      "description": "Rolling var of 'admissions' over the trailing 30 day(s), excluding the current day",
+      "formula": "var(admissions[t-30:t-1])",
+      "business_meaning": "The recent var level of admissions over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_30_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.470012+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_max",
+      "description": "Rolling max of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "max(admissions[t-7:t-1])",
+      "business_meaning": "The recent max level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.464574+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_mean",
+      "description": "Rolling mean of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "mean(admissions[t-7:t-1])",
+      "business_meaning": "The recent mean level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.463322+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_median",
+      "description": "Rolling median of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "median(admissions[t-7:t-1])",
+      "business_meaning": "The recent median level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.463705+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_min",
+      "description": "Rolling min of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "min(admissions[t-7:t-1])",
+      "business_meaning": "The recent min level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.464401+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_q25",
+      "description": "Rolling quantile_0.25 of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.25(admissions[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.464868+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_q75",
+      "description": "Rolling quantile_0.75 of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.75(admissions[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.465144+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_std",
+      "description": "Rolling std of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "std(admissions[t-7:t-1])",
+      "business_meaning": "The recent std level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.463954+00:00"
+    },
+    {
+      "name": "admissions_rolling_7_var",
+      "description": "Rolling var of 'admissions' over the trailing 7 day(s), excluding the current day",
+      "formula": "var(admissions[t-7:t-1])",
+      "business_meaning": "The recent var level of admissions over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_7_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.464154+00:00"
+    },
+    {
+      "name": "admissions_rolling_zscore_14",
+      "description": "Standardized deviation of the most recent value of 'admissions' from its own trailing 14-day distribution",
+      "formula": "(admissions[t-1] - rolling_mean) / rolling_std",
+      "business_meaning": "How unusual yesterday's value was relative to its own recent history \u2014 a self-relative anomaly signal",
+      "category": "rolling_zscore",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_rolling_zscore_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "zscore",
+        "anomaly",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.509953+00:00"
+    },
+    {
+      "name": "admissions_trend_slope_14",
+      "description": "Slope of a linear fit to 'admissions' over the trailing 14 day(s)",
+      "formula": "OLS_slope(admissions[t-14:t-1])",
+      "business_meaning": "Current directional momentum: positive means rising, negative means falling, magnitude is the rate",
+      "category": "trend",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_trend_slope_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "trend",
+        "momentum_direction",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.507142+00:00"
+    },
+    {
+      "name": "admissions_volatility_14",
+      "description": "Coefficient of variation of 'admissions' over the trailing 14 day(s)",
+      "formula": "std(admissions[t-14:t-1]) / mean(admissions[t-14:t-1])",
+      "business_meaning": "How erratic recent demand has been, independent of its level \u2014 high volatility is operationally harder to staff for even at the same average load",
+      "category": "volatility",
+      "data_type": "float",
+      "dependencies": [
+        "admissions"
+      ],
+      "input_columns": [
+        "admissions"
+      ],
+      "output_column": "admissions_volatility_14",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "volatility",
+        "risk",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.508683+00:00"
+    },
+    {
+      "name": "day_of_week",
+      "description": "Calendar feature: 0=Monday..6=Sunday",
+      "formula": "derived from 'date'",
+      "business_meaning": "0=Monday..6=Sunday",
+      "category": "calendar",
+      "data_type": "int",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "day_of_week",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar"
+      ],
+      "created_at": "2026-07-18T15:57:52.561154+00:00"
+    },
+    {
+      "name": "day_of_week_cos",
+      "description": "Calendar feature: Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "formula": "derived from 'date'",
+      "business_meaning": "Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "category": "cyclical_encoding",
+      "data_type": "float",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "day_of_week_cos",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "cyclical_encoding"
+      ],
+      "created_at": "2026-07-18T15:57:52.565451+00:00"
+    },
+    {
+      "name": "day_of_week_sin",
+      "description": "Calendar feature: Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "formula": "derived from 'date'",
+      "business_meaning": "Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "category": "cyclical_encoding",
+      "data_type": "float",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "day_of_week_sin",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "cyclical_encoding"
+      ],
+      "created_at": "2026-07-18T15:57:52.565441+00:00"
+    },
+    {
+      "name": "day_of_year_cos",
+      "description": "Calendar feature: Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "formula": "derived from 'date'",
+      "business_meaning": "Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "category": "cyclical_encoding",
+      "data_type": "float",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "day_of_year_cos",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "cyclical_encoding"
+      ],
+      "created_at": "2026-07-18T15:57:52.565458+00:00"
+    },
+    {
+      "name": "day_of_year_sin",
+      "description": "Calendar feature: Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "formula": "derived from 'date'",
+      "business_meaning": "Cyclical (sine/cosine) encoding so adjacent calendar points stay numerically adjacent",
+      "category": "cyclical_encoding",
+      "data_type": "float",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "day_of_year_sin",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "cyclical_encoding"
+      ],
+      "created_at": "2026-07-18T15:57:52.565455+00:00"
+    },
+    {
+      "name": "discharges_acceleration_7",
+      "description": "Change in the week-over-week growth rate of 'discharges' (second derivative of level)",
+      "formula": "diff(discharges_growth_rate_7)",
+      "business_meaning": "Whether growth itself is speeding up or slowing down \u2014 flags inflection points",
+      "category": "acceleration",
+      "data_type": "float",
+      "dependencies": [
+        "discharges_growth_rate_7"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_acceleration_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "acceleration",
+        "inflection",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.523532+00:00"
+    },
+    {
+      "name": "discharges_cumulative_sum",
+      "description": "Running cumulative sum of 'discharges' up to (not including) the current day",
+      "formula": "cumsum(discharges[:t-1])",
+      "business_meaning": "Total accumulated volume to date \u2014 useful for capacity/budget-style tracking rather than daily-level forecasting alone",
+      "category": "cumulative",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_cumulative_sum",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "cumulative",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.525625+00:00"
+    },
+    {
+      "name": "discharges_diff_1",
+      "description": "Simple difference of 'discharges' from 1 day(s) earlier",
+      "formula": "discharges[t-1] - discharges[t-1-1]",
+      "business_meaning": "Raw change over 1 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_diff_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.525804+00:00"
+    },
+    {
+      "name": "discharges_diff_7",
+      "description": "Simple difference of 'discharges' from 7 day(s) earlier",
+      "formula": "discharges[t-1] - discharges[t-1-7]",
+      "business_meaning": "Raw change over 7 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_diff_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.525962+00:00"
+    },
+    {
+      "name": "discharges_ewma_30",
+      "description": "Exponentially weighted moving average of 'discharges' with span=30",
+      "formula": "EWMA(discharges, span=30)",
+      "business_meaning": "A recency-weighted average of discharges \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_ewma_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.492934+00:00"
+    },
+    {
+      "name": "discharges_ewma_7",
+      "description": "Exponentially weighted moving average of 'discharges' with span=7",
+      "formula": "EWMA(discharges, span=7)",
+      "business_meaning": "A recency-weighted average of discharges \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_ewma_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.492751+00:00"
+    },
+    {
+      "name": "discharges_growth_rate_7",
+      "description": "Week-over-week percentage change in 'discharges'",
+      "formula": "(discharges[t-1] - discharges[t-8]) / discharges[t-8]",
+      "business_meaning": "Normalized growth rate \u2014 comparable across facilities of different baseline size",
+      "category": "growth",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_growth_rate_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "growth_rate",
+        "normalized",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.523318+00:00"
+    },
+    {
+      "name": "discharges_lag_1",
+      "description": "Value of 'discharges' observed 1 day(s) earlier",
+      "formula": "discharges[t - 1]",
+      "business_meaning": "What discharges was 1 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_lag_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.459937+00:00"
+    },
+    {
+      "name": "discharges_lag_14",
+      "description": "Value of 'discharges' observed 14 day(s) earlier",
+      "formula": "discharges[t - 14]",
+      "business_meaning": "What discharges was 14 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_lag_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.460445+00:00"
+    },
+    {
+      "name": "discharges_lag_3",
+      "description": "Value of 'discharges' observed 3 day(s) earlier",
+      "formula": "discharges[t - 3]",
+      "business_meaning": "What discharges was 3 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_lag_3",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_3"
+      ],
+      "created_at": "2026-07-18T15:57:52.460103+00:00"
+    },
+    {
+      "name": "discharges_lag_30",
+      "description": "Value of 'discharges' observed 30 day(s) earlier",
+      "formula": "discharges[t - 30]",
+      "business_meaning": "What discharges was 30 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_lag_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.460594+00:00"
+    },
+    {
+      "name": "discharges_lag_7",
+      "description": "Value of 'discharges' observed 7 day(s) earlier",
+      "formula": "discharges[t - 7]",
+      "business_meaning": "What discharges was 7 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_lag_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.460288+00:00"
+    },
+    {
+      "name": "discharges_momentum_7",
+      "description": "Absolute change in 'discharges' over the trailing 7 day(s)",
+      "formula": "discharges[t-1] - discharges[t-1-7]",
+      "business_meaning": "Raw directional push over the window, in the metric's own units (unlike growth rate, not normalized)",
+      "category": "momentum",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_momentum_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "momentum",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.523762+00:00"
+    },
+    {
+      "name": "discharges_roc_1",
+      "description": "Percentage rate of change of 'discharges' over 1 day(s)",
+      "formula": "(discharges[t-1] - discharges[t-1-1]) / discharges[t-1-1] * 100",
+      "business_meaning": "Percent change over the last 1 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_roc_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.524628+00:00"
+    },
+    {
+      "name": "discharges_roc_7",
+      "description": "Percentage rate of change of 'discharges' over 7 day(s)",
+      "formula": "(discharges[t-1] - discharges[t-1-7]) / discharges[t-1-7] * 100",
+      "business_meaning": "Percent change over the last 7 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_roc_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.524947+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_max",
+      "description": "Rolling max of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "max(discharges[t-14:t-1])",
+      "business_meaning": "The recent max level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.474748+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_mean",
+      "description": "Rolling mean of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "mean(discharges[t-14:t-1])",
+      "business_meaning": "The recent mean level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.473581+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_median",
+      "description": "Rolling median of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "median(discharges[t-14:t-1])",
+      "business_meaning": "The recent median level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.473913+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_min",
+      "description": "Rolling min of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "min(discharges[t-14:t-1])",
+      "business_meaning": "The recent min level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.474517+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_q25",
+      "description": "Rolling quantile_0.25 of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.25(discharges[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.475099+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_q75",
+      "description": "Rolling quantile_0.75 of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.75(discharges[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.475460+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_std",
+      "description": "Rolling std of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "std(discharges[t-14:t-1])",
+      "business_meaning": "The recent std level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.474110+00:00"
+    },
+    {
+      "name": "discharges_rolling_14_var",
+      "description": "Rolling var of 'discharges' over the trailing 14 day(s), excluding the current day",
+      "formula": "var(discharges[t-14:t-1])",
+      "business_meaning": "The recent var level of discharges over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_14_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.474323+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_max",
+      "description": "Rolling max of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "max(discharges[t-30:t-1])",
+      "business_meaning": "The recent max level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.476852+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_mean",
+      "description": "Rolling mean of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "mean(discharges[t-30:t-1])",
+      "business_meaning": "The recent mean level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.475718+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_median",
+      "description": "Rolling median of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "median(discharges[t-30:t-1])",
+      "business_meaning": "The recent median level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.476057+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_min",
+      "description": "Rolling min of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "min(discharges[t-30:t-1])",
+      "business_meaning": "The recent min level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.476680+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_q25",
+      "description": "Rolling quantile_0.25 of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.25(discharges[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.477174+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_q75",
+      "description": "Rolling quantile_0.75 of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.75(discharges[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.477583+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_std",
+      "description": "Rolling std of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "std(discharges[t-30:t-1])",
+      "business_meaning": "The recent std level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.476287+00:00"
+    },
+    {
+      "name": "discharges_rolling_30_var",
+      "description": "Rolling var of 'discharges' over the trailing 30 day(s), excluding the current day",
+      "formula": "var(discharges[t-30:t-1])",
+      "business_meaning": "The recent var level of discharges over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_30_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.476499+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_max",
+      "description": "Rolling max of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "max(discharges[t-7:t-1])",
+      "business_meaning": "The recent max level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.472791+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_mean",
+      "description": "Rolling mean of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "mean(discharges[t-7:t-1])",
+      "business_meaning": "The recent mean level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.471753+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_median",
+      "description": "Rolling median of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "median(discharges[t-7:t-1])",
+      "business_meaning": "The recent median level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.472043+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_min",
+      "description": "Rolling min of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "min(discharges[t-7:t-1])",
+      "business_meaning": "The recent min level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.472634+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_q25",
+      "description": "Rolling quantile_0.25 of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.25(discharges[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.473060+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_q75",
+      "description": "Rolling quantile_0.75 of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.75(discharges[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.473368+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_std",
+      "description": "Rolling std of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "std(discharges[t-7:t-1])",
+      "business_meaning": "The recent std level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.472269+00:00"
+    },
+    {
+      "name": "discharges_rolling_7_var",
+      "description": "Rolling var of 'discharges' over the trailing 7 day(s), excluding the current day",
+      "formula": "var(discharges[t-7:t-1])",
+      "business_meaning": "The recent var level of discharges over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_7_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.472458+00:00"
+    },
+    {
+      "name": "discharges_rolling_zscore_14",
+      "description": "Standardized deviation of the most recent value of 'discharges' from its own trailing 14-day distribution",
+      "formula": "(discharges[t-1] - rolling_mean) / rolling_std",
+      "business_meaning": "How unusual yesterday's value was relative to its own recent history \u2014 a self-relative anomaly signal",
+      "category": "rolling_zscore",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_rolling_zscore_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "zscore",
+        "anomaly",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.525370+00:00"
+    },
+    {
+      "name": "discharges_trend_slope_14",
+      "description": "Slope of a linear fit to 'discharges' over the trailing 14 day(s)",
+      "formula": "OLS_slope(discharges[t-14:t-1])",
+      "business_meaning": "Current directional momentum: positive means rising, negative means falling, magnitude is the rate",
+      "category": "trend",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_trend_slope_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "trend",
+        "momentum_direction",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.522865+00:00"
+    },
+    {
+      "name": "discharges_volatility_14",
+      "description": "Coefficient of variation of 'discharges' over the trailing 14 day(s)",
+      "formula": "std(discharges[t-14:t-1]) / mean(discharges[t-14:t-1])",
+      "business_meaning": "How erratic recent demand has been, independent of its level \u2014 high volatility is operationally harder to staff for even at the same average load",
+      "category": "volatility",
+      "data_type": "float",
+      "dependencies": [
+        "discharges"
+      ],
+      "input_columns": [
+        "discharges"
+      ],
+      "output_column": "discharges_volatility_14",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "volatility",
+        "risk",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.524302+00:00"
+    },
+    {
+      "name": "is_holiday",
+      "description": "Calendar feature: Configurable holiday flag \u2014 populated from FESchemaConfig.holiday_dates",
+      "formula": "derived from 'date'",
+      "business_meaning": "Configurable holiday flag \u2014 populated from FESchemaConfig.holiday_dates",
+      "category": "calendar",
+      "data_type": "int (0/1)",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "is_holiday",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "holiday"
+      ],
+      "created_at": "2026-07-18T15:57:52.565774+00:00"
+    },
+    {
+      "name": "is_month_end",
+      "description": "Calendar feature: Last calendar day of the month",
+      "formula": "derived from 'date'",
+      "business_meaning": "Last calendar day of the month",
+      "category": "calendar",
+      "data_type": "int (0/1)",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "is_month_end",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "flag"
+      ],
+      "created_at": "2026-07-18T15:57:52.563397+00:00"
+    },
+    {
+      "name": "is_month_start",
+      "description": "Calendar feature: First calendar day of the month",
+      "formula": "derived from 'date'",
+      "business_meaning": "First calendar day of the month",
+      "category": "calendar",
+      "data_type": "int (0/1)",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "is_month_start",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "flag"
+      ],
+      "created_at": "2026-07-18T15:57:52.563234+00:00"
+    },
+    {
+      "name": "is_quarter_end",
+      "description": "Calendar feature: Last calendar day of the quarter",
+      "formula": "derived from 'date'",
+      "business_meaning": "Last calendar day of the quarter",
+      "category": "calendar",
+      "data_type": "int (0/1)",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "is_quarter_end",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "flag"
+      ],
+      "created_at": "2026-07-18T15:57:52.563741+00:00"
+    },
+    {
+      "name": "is_quarter_start",
+      "description": "Calendar feature: First calendar day of the quarter",
+      "formula": "derived from 'date'",
+      "business_meaning": "First calendar day of the quarter",
+      "category": "calendar",
+      "data_type": "int (0/1)",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "is_quarter_start",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "flag"
+      ],
+      "created_at": "2026-07-18T15:57:52.563585+00:00"
+    },
+    {
+      "name": "is_weekend",
+      "description": "Calendar feature: Saturday or Sunday",
+      "formula": "derived from 'date'",
+      "business_meaning": "Saturday or Sunday",
+      "category": "calendar",
+      "data_type": "int (0/1)",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "is_weekend",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar",
+        "flag"
+      ],
+      "created_at": "2026-07-18T15:57:52.563023+00:00"
+    },
+    {
+      "name": "month",
+      "description": "Calendar feature: Calendar month (1-12)",
+      "formula": "derived from 'date'",
+      "business_meaning": "Calendar month (1-12)",
+      "category": "calendar",
+      "data_type": "int",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "month",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar"
+      ],
+      "created_at": "2026-07-18T15:57:52.561456+00:00"
+    },
+    {
+      "name": "occupancy_rate_acceleration_7",
+      "description": "Change in the week-over-week growth rate of 'occupancy_rate' (second derivative of level)",
+      "formula": "diff(occupancy_rate_growth_rate_7)",
+      "business_meaning": "Whether growth itself is speeding up or slowing down \u2014 flags inflection points",
+      "category": "acceleration",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate_growth_rate_7"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_acceleration_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "acceleration",
+        "inflection",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.553791+00:00"
+    },
+    {
+      "name": "occupancy_rate_cumulative_sum",
+      "description": "Running cumulative sum of 'occupancy_rate' up to (not including) the current day",
+      "formula": "cumsum(occupancy_rate[:t-1])",
+      "business_meaning": "Total accumulated volume to date \u2014 useful for capacity/budget-style tracking rather than daily-level forecasting alone",
+      "category": "cumulative",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_cumulative_sum",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "cumulative",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.555798+00:00"
+    },
+    {
+      "name": "occupancy_rate_diff_1",
+      "description": "Simple difference of 'occupancy_rate' from 1 day(s) earlier",
+      "formula": "occupancy_rate[t-1] - occupancy_rate[t-1-1]",
+      "business_meaning": "Raw change over 1 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_diff_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.555976+00:00"
+    },
+    {
+      "name": "occupancy_rate_diff_7",
+      "description": "Simple difference of 'occupancy_rate' from 7 day(s) earlier",
+      "formula": "occupancy_rate[t-1] - occupancy_rate[t-1-7]",
+      "business_meaning": "Raw change over 7 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_diff_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.556224+00:00"
+    },
+    {
+      "name": "occupancy_rate_ewma_30",
+      "description": "Exponentially weighted moving average of 'occupancy_rate' with span=30",
+      "formula": "EWMA(occupancy_rate, span=30)",
+      "business_meaning": "A recency-weighted average of occupancy_rate \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_ewma_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.493764+00:00"
+    },
+    {
+      "name": "occupancy_rate_ewma_7",
+      "description": "Exponentially weighted moving average of 'occupancy_rate' with span=7",
+      "formula": "EWMA(occupancy_rate, span=7)",
+      "business_meaning": "A recency-weighted average of occupancy_rate \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_ewma_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.493612+00:00"
+    },
+    {
+      "name": "occupancy_rate_growth_rate_7",
+      "description": "Week-over-week percentage change in 'occupancy_rate'",
+      "formula": "(occupancy_rate[t-1] - occupancy_rate[t-8]) / occupancy_rate[t-8]",
+      "business_meaning": "Normalized growth rate \u2014 comparable across facilities of different baseline size",
+      "category": "growth",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_growth_rate_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "growth_rate",
+        "normalized",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.553584+00:00"
+    },
+    {
+      "name": "occupancy_rate_lag_1",
+      "description": "Value of 'occupancy_rate' observed 1 day(s) earlier",
+      "formula": "occupancy_rate[t - 1]",
+      "business_meaning": "What occupancy_rate was 1 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_lag_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.461647+00:00"
+    },
+    {
+      "name": "occupancy_rate_lag_14",
+      "description": "Value of 'occupancy_rate' observed 14 day(s) earlier",
+      "formula": "occupancy_rate[t - 14]",
+      "business_meaning": "What occupancy_rate was 14 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_lag_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.462122+00:00"
+    },
+    {
+      "name": "occupancy_rate_lag_3",
+      "description": "Value of 'occupancy_rate' observed 3 day(s) earlier",
+      "formula": "occupancy_rate[t - 3]",
+      "business_meaning": "What occupancy_rate was 3 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_lag_3",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_3"
+      ],
+      "created_at": "2026-07-18T15:57:52.461819+00:00"
+    },
+    {
+      "name": "occupancy_rate_lag_30",
+      "description": "Value of 'occupancy_rate' observed 30 day(s) earlier",
+      "formula": "occupancy_rate[t - 30]",
+      "business_meaning": "What occupancy_rate was 30 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_lag_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.462296+00:00"
+    },
+    {
+      "name": "occupancy_rate_lag_7",
+      "description": "Value of 'occupancy_rate' observed 7 day(s) earlier",
+      "formula": "occupancy_rate[t - 7]",
+      "business_meaning": "What occupancy_rate was 7 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_lag_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.461980+00:00"
+    },
+    {
+      "name": "occupancy_rate_momentum_7",
+      "description": "Absolute change in 'occupancy_rate' over the trailing 7 day(s)",
+      "formula": "occupancy_rate[t-1] - occupancy_rate[t-1-7]",
+      "business_meaning": "Raw directional push over the window, in the metric's own units (unlike growth rate, not normalized)",
+      "category": "momentum",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_momentum_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "momentum",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.554029+00:00"
+    },
+    {
+      "name": "occupancy_rate_roc_1",
+      "description": "Percentage rate of change of 'occupancy_rate' over 1 day(s)",
+      "formula": "(occupancy_rate[t-1] - occupancy_rate[t-1-1]) / occupancy_rate[t-1-1] * 100",
+      "business_meaning": "Percent change over the last 1 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_roc_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.554902+00:00"
+    },
+    {
+      "name": "occupancy_rate_roc_7",
+      "description": "Percentage rate of change of 'occupancy_rate' over 7 day(s)",
+      "formula": "(occupancy_rate[t-1] - occupancy_rate[t-1-7]) / occupancy_rate[t-1-7] * 100",
+      "business_meaning": "Percent change over the last 7 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_roc_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.555230+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_max",
+      "description": "Rolling max of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "max(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent max level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.487346+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_mean",
+      "description": "Rolling mean of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "mean(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent mean level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.486159+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_median",
+      "description": "Rolling median of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "median(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent median level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.486514+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_min",
+      "description": "Rolling min of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "min(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent min level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.487143+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_q25",
+      "description": "Rolling quantile_0.25 of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.25(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.487633+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_q75",
+      "description": "Rolling quantile_0.75 of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.75(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.487997+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_std",
+      "description": "Rolling std of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "std(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent std level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.486766+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_14_var",
+      "description": "Rolling var of 'occupancy_rate' over the trailing 14 day(s), excluding the current day",
+      "formula": "var(occupancy_rate[t-14:t-1])",
+      "business_meaning": "The recent var level of occupancy_rate over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_14_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.486962+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_max",
+      "description": "Rolling max of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "max(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent max level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.489659+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_mean",
+      "description": "Rolling mean of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "mean(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent mean level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.488312+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_median",
+      "description": "Rolling median of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "median(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent median level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.488713+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_min",
+      "description": "Rolling min of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "min(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent min level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.489443+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_q25",
+      "description": "Rolling quantile_0.25 of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.25(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.490050+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_q75",
+      "description": "Rolling quantile_0.75 of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.75(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.490432+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_std",
+      "description": "Rolling std of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "std(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent std level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.488999+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_30_var",
+      "description": "Rolling var of 'occupancy_rate' over the trailing 30 day(s), excluding the current day",
+      "formula": "var(occupancy_rate[t-30:t-1])",
+      "business_meaning": "The recent var level of occupancy_rate over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_30_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.489224+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_max",
+      "description": "Rolling max of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "max(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent max level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.485343+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_mean",
+      "description": "Rolling mean of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "mean(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent mean level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.484232+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_median",
+      "description": "Rolling median of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "median(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent median level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.484533+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_min",
+      "description": "Rolling min of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "min(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent min level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.485134+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_q25",
+      "description": "Rolling quantile_0.25 of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.25(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.485649+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_q75",
+      "description": "Rolling quantile_0.75 of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.75(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.485956+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_std",
+      "description": "Rolling std of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "std(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent std level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.484764+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_7_var",
+      "description": "Rolling var of 'occupancy_rate' over the trailing 7 day(s), excluding the current day",
+      "formula": "var(occupancy_rate[t-7:t-1])",
+      "business_meaning": "The recent var level of occupancy_rate over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_7_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.484963+00:00"
+    },
+    {
+      "name": "occupancy_rate_rolling_zscore_14",
+      "description": "Standardized deviation of the most recent value of 'occupancy_rate' from its own trailing 14-day distribution",
+      "formula": "(occupancy_rate[t-1] - rolling_mean) / rolling_std",
+      "business_meaning": "How unusual yesterday's value was relative to its own recent history \u2014 a self-relative anomaly signal",
+      "category": "rolling_zscore",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_rolling_zscore_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "zscore",
+        "anomaly",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.555632+00:00"
+    },
+    {
+      "name": "occupancy_rate_trend_slope_14",
+      "description": "Slope of a linear fit to 'occupancy_rate' over the trailing 14 day(s)",
+      "formula": "OLS_slope(occupancy_rate[t-14:t-1])",
+      "business_meaning": "Current directional momentum: positive means rising, negative means falling, magnitude is the rate",
+      "category": "trend",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_trend_slope_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "trend",
+        "momentum_direction",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.553148+00:00"
+    },
+    {
+      "name": "occupancy_rate_volatility_14",
+      "description": "Coefficient of variation of 'occupancy_rate' over the trailing 14 day(s)",
+      "formula": "std(occupancy_rate[t-14:t-1]) / mean(occupancy_rate[t-14:t-1])",
+      "business_meaning": "How erratic recent demand has been, independent of its level \u2014 high volatility is operationally harder to staff for even at the same average load",
+      "category": "volatility",
+      "data_type": "float",
+      "dependencies": [
+        "occupancy_rate"
+      ],
+      "input_columns": [
+        "occupancy_rate"
+      ],
+      "output_column": "occupancy_rate_volatility_14",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "volatility",
+        "risk",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.554492+00:00"
+    },
+    {
+      "name": "quarter",
+      "description": "Calendar feature: Calendar quarter (1-4)",
+      "formula": "derived from 'date'",
+      "business_meaning": "Calendar quarter (1-4)",
+      "category": "calendar",
+      "data_type": "int",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "quarter",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar"
+      ],
+      "created_at": "2026-07-18T15:57:52.561550+00:00"
+    },
+    {
+      "name": "transfers_acceleration_7",
+      "description": "Change in the week-over-week growth rate of 'transfers' (second derivative of level)",
+      "formula": "diff(transfers_growth_rate_7)",
+      "business_meaning": "Whether growth itself is speeding up or slowing down \u2014 flags inflection points",
+      "category": "acceleration",
+      "data_type": "float",
+      "dependencies": [
+        "transfers_growth_rate_7"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_acceleration_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "acceleration",
+        "inflection",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.538442+00:00"
+    },
+    {
+      "name": "transfers_cumulative_sum",
+      "description": "Running cumulative sum of 'transfers' up to (not including) the current day",
+      "formula": "cumsum(transfers[:t-1])",
+      "business_meaning": "Total accumulated volume to date \u2014 useful for capacity/budget-style tracking rather than daily-level forecasting alone",
+      "category": "cumulative",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_cumulative_sum",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "cumulative",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.540578+00:00"
+    },
+    {
+      "name": "transfers_diff_1",
+      "description": "Simple difference of 'transfers' from 1 day(s) earlier",
+      "formula": "transfers[t-1] - transfers[t-1-1]",
+      "business_meaning": "Raw change over 1 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_diff_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.540743+00:00"
+    },
+    {
+      "name": "transfers_diff_7",
+      "description": "Simple difference of 'transfers' from 7 day(s) earlier",
+      "formula": "transfers[t-1] - transfers[t-1-7]",
+      "business_meaning": "Raw change over 7 day(s) \u2014 the un-normalized counterpart to rate of change",
+      "category": "difference",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_diff_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "difference",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.540902+00:00"
+    },
+    {
+      "name": "transfers_ewma_30",
+      "description": "Exponentially weighted moving average of 'transfers' with span=30",
+      "formula": "EWMA(transfers, span=30)",
+      "business_meaning": "A recency-weighted average of transfers \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_ewma_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.493380+00:00"
+    },
+    {
+      "name": "transfers_ewma_7",
+      "description": "Exponentially weighted moving average of 'transfers' with span=7",
+      "formula": "EWMA(transfers, span=7)",
+      "business_meaning": "A recency-weighted average of transfers \u2014 reacts faster to recent shifts than an equal-weight rolling mean of the same length",
+      "category": "ewma",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_ewma_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "ewma",
+        "smoothing",
+        "time_series",
+        "span_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.493176+00:00"
+    },
+    {
+      "name": "transfers_growth_rate_7",
+      "description": "Week-over-week percentage change in 'transfers'",
+      "formula": "(transfers[t-1] - transfers[t-8]) / transfers[t-8]",
+      "business_meaning": "Normalized growth rate \u2014 comparable across facilities of different baseline size",
+      "category": "growth",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_growth_rate_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "growth_rate",
+        "normalized",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.538227+00:00"
+    },
+    {
+      "name": "transfers_lag_1",
+      "description": "Value of 'transfers' observed 1 day(s) earlier",
+      "formula": "transfers[t - 1]",
+      "business_meaning": "What transfers was 1 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_lag_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.460737+00:00"
+    },
+    {
+      "name": "transfers_lag_14",
+      "description": "Value of 'transfers' observed 14 day(s) earlier",
+      "formula": "transfers[t - 14]",
+      "business_meaning": "What transfers was 14 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_lag_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.461235+00:00"
+    },
+    {
+      "name": "transfers_lag_3",
+      "description": "Value of 'transfers' observed 3 day(s) earlier",
+      "formula": "transfers[t - 3]",
+      "business_meaning": "What transfers was 3 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_lag_3",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_3"
+      ],
+      "created_at": "2026-07-18T15:57:52.460916+00:00"
+    },
+    {
+      "name": "transfers_lag_30",
+      "description": "Value of 'transfers' observed 30 day(s) earlier",
+      "formula": "transfers[t - 30]",
+      "business_meaning": "What transfers was 30 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_lag_30",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.461387+00:00"
+    },
+    {
+      "name": "transfers_lag_7",
+      "description": "Value of 'transfers' observed 7 day(s) earlier",
+      "formula": "transfers[t - 7]",
+      "business_meaning": "What transfers was 7 day(s) ago \u2014 a direct persistence signal, and for lag=7/14 a same-weekday comparison",
+      "category": "lag",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_lag_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "lag",
+        "persistence",
+        "time_series",
+        "lag_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.461065+00:00"
+    },
+    {
+      "name": "transfers_momentum_7",
+      "description": "Absolute change in 'transfers' over the trailing 7 day(s)",
+      "formula": "transfers[t-1] - transfers[t-1-7]",
+      "business_meaning": "Raw directional push over the window, in the metric's own units (unlike growth rate, not normalized)",
+      "category": "momentum",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_momentum_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day"
+      ],
+      "tags": [
+        "momentum",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.538699+00:00"
+    },
+    {
+      "name": "transfers_roc_1",
+      "description": "Percentage rate of change of 'transfers' over 1 day(s)",
+      "formula": "(transfers[t-1] - transfers[t-1-1]) / transfers[t-1-1] * 100",
+      "business_meaning": "Percent change over the last 1 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_roc_1",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_1"
+      ],
+      "created_at": "2026-07-18T15:57:52.539563+00:00"
+    },
+    {
+      "name": "transfers_roc_7",
+      "description": "Percentage rate of change of 'transfers' over 7 day(s)",
+      "formula": "(transfers[t-1] - transfers[t-1-7]) / transfers[t-1-7] * 100",
+      "business_meaning": "Percent change over the last 7 day(s) \u2014 a normalized short-term momentum signal",
+      "category": "rate_of_change",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_roc_7",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "rate_of_change",
+        "time_series",
+        "period_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.539872+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_max",
+      "description": "Rolling max of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "max(transfers[t-14:t-1])",
+      "business_meaning": "The recent max level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.481101+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_mean",
+      "description": "Rolling mean of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "mean(transfers[t-14:t-1])",
+      "business_meaning": "The recent mean level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.479899+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_median",
+      "description": "Rolling median of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "median(transfers[t-14:t-1])",
+      "business_meaning": "The recent median level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.480232+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_min",
+      "description": "Rolling min of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "min(transfers[t-14:t-1])",
+      "business_meaning": "The recent min level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.480924+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_q25",
+      "description": "Rolling quantile_0.25 of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.25(transfers[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.481432+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_q75",
+      "description": "Rolling quantile_0.75 of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "quantile_0.75(transfers[t-14:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.481735+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_std",
+      "description": "Rolling std of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "std(transfers[t-14:t-1])",
+      "business_meaning": "The recent std level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.480436+00:00"
+    },
+    {
+      "name": "transfers_rolling_14_var",
+      "description": "Rolling var of 'transfers' over the trailing 14 day(s), excluding the current day",
+      "formula": "var(transfers[t-14:t-1])",
+      "business_meaning": "The recent var level of transfers over the last 14 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_14_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_14"
+      ],
+      "created_at": "2026-07-18T15:57:52.480680+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_max",
+      "description": "Rolling max of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "max(transfers[t-30:t-1])",
+      "business_meaning": "The recent max level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.483079+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_mean",
+      "description": "Rolling mean of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "mean(transfers[t-30:t-1])",
+      "business_meaning": "The recent mean level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.481939+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_median",
+      "description": "Rolling median of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "median(transfers[t-30:t-1])",
+      "business_meaning": "The recent median level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.482272+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_min",
+      "description": "Rolling min of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "min(transfers[t-30:t-1])",
+      "business_meaning": "The recent min level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.482896+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_q25",
+      "description": "Rolling quantile_0.25 of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.25(transfers[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.483455+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_q75",
+      "description": "Rolling quantile_0.75 of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "quantile_0.75(transfers[t-30:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.483853+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_std",
+      "description": "Rolling std of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "std(transfers[t-30:t-1])",
+      "business_meaning": "The recent std level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.482469+00:00"
+    },
+    {
+      "name": "transfers_rolling_30_var",
+      "description": "Rolling var of 'transfers' over the trailing 30 day(s), excluding the current day",
+      "formula": "var(transfers[t-30:t-1])",
+      "business_meaning": "The recent var level of transfers over the last 30 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_30_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_30"
+      ],
+      "created_at": "2026-07-18T15:57:52.482693+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_max",
+      "description": "Rolling max of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "max(transfers[t-7:t-1])",
+      "business_meaning": "The recent max level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_max",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "max",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.479048+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_mean",
+      "description": "Rolling mean of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "mean(transfers[t-7:t-1])",
+      "business_meaning": "The recent mean level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_mean",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "mean",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.477937+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_median",
+      "description": "Rolling median of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "median(transfers[t-7:t-1])",
+      "business_meaning": "The recent median level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_median",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "median",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.478279+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_min",
+      "description": "Rolling min of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "min(transfers[t-7:t-1])",
+      "business_meaning": "The recent min level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_min",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "min",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.478879+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_q25",
+      "description": "Rolling quantile_0.25 of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.25(transfers[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.25 level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_q25",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.25",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.479357+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_q75",
+      "description": "Rolling quantile_0.75 of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "quantile_0.75(transfers[t-7:t-1])",
+      "business_meaning": "The recent quantile_0.75 level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_q75",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "quantile_0.75",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.479688+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_std",
+      "description": "Rolling std of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "std(transfers[t-7:t-1])",
+      "business_meaning": "The recent std level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_std",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "std",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.478480+00:00"
+    },
+    {
+      "name": "transfers_rolling_7_var",
+      "description": "Rolling var of 'transfers' over the trailing 7 day(s), excluding the current day",
+      "formula": "var(transfers[t-7:t-1])",
+      "business_meaning": "The recent var level of transfers over the last 7 days \u2014 smooths daily noise to reveal the underlying trend/spread",
+      "category": "rolling_statistic",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_7_var",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "rolling",
+        "var",
+        "time_series",
+        "window_7"
+      ],
+      "created_at": "2026-07-18T15:57:52.478690+00:00"
+    },
+    {
+      "name": "transfers_rolling_zscore_14",
+      "description": "Standardized deviation of the most recent value of 'transfers' from its own trailing 14-day distribution",
+      "formula": "(transfers[t-1] - rolling_mean) / rolling_std",
+      "business_meaning": "How unusual yesterday's value was relative to its own recent history \u2014 a self-relative anomaly signal",
+      "category": "rolling_zscore",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_rolling_zscore_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day"
+      ],
+      "tags": [
+        "zscore",
+        "anomaly",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.540395+00:00"
+    },
+    {
+      "name": "transfers_trend_slope_14",
+      "description": "Slope of a linear fit to 'transfers' over the trailing 14 day(s)",
+      "formula": "OLS_slope(transfers[t-14:t-1])",
+      "business_meaning": "Current directional momentum: positive means rising, negative means falling, magnitude is the rate",
+      "category": "trend",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_trend_slope_14",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "trend",
+        "momentum_direction",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.537662+00:00"
+    },
+    {
+      "name": "transfers_volatility_14",
+      "description": "Coefficient of variation of 'transfers' over the trailing 14 day(s)",
+      "formula": "std(transfers[t-14:t-1]) / mean(transfers[t-14:t-1])",
+      "business_meaning": "How erratic recent demand has been, independent of its level \u2014 high volatility is operationally harder to staff for even at the same average load",
+      "category": "volatility",
+      "data_type": "float",
+      "dependencies": [
+        "transfers"
+      ],
+      "input_columns": [
+        "transfers"
+      ],
+      "output_column": "transfers_volatility_14",
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day"
+      ],
+      "tags": [
+        "volatility",
+        "risk",
+        "time_series"
+      ],
+      "created_at": "2026-07-18T15:57:52.539162+00:00"
+    },
+    {
+      "name": "week_of_year",
+      "description": "Calendar feature: ISO week number (1-53)",
+      "formula": "derived from 'date'",
+      "business_meaning": "ISO week number (1-53)",
+      "category": "calendar",
+      "data_type": "int",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "week_of_year",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar"
+      ],
+      "created_at": "2026-07-18T15:57:52.561351+00:00"
+    },
+    {
+      "name": "year",
+      "description": "Calendar feature: Calendar year",
+      "formula": "derived from 'date'",
+      "business_meaning": "Calendar year",
+      "category": "calendar",
+      "data_type": "int",
+      "dependencies": [
+        "date"
+      ],
+      "input_columns": [
+        "date"
+      ],
+      "output_column": "year",
+      "expected_range": null,
+      "version": "1.0.0",
+      "author": "HealthTwin AI Feature Engineering Platform",
+      "forecast_horizon_relevance": [
+        "7_day",
+        "14_day",
+        "30_day",
+        "90_day"
+      ],
+      "tags": [
+        "calendar"
+      ],
+      "created_at": "2026-07-18T15:57:52.561640+00:00"
+    }
+  ]
+}

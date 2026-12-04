@@ -1,0 +1,3605 @@
+{
+  "dataset_intelligence": {
+    "observation_count": 397,
+    "historical_coverage_days": 399,
+    "sampling_interval_days": 1.0,
+    "detected_frequency": "daily",
+    "missing_timestamp_count": 1,
+    "duplicate_timestamp_count": 0,
+    "completeness_ratio": 0.99,
+    "coverage_score": 0.99,
+    "target_distribution_summary": {
+      "admissions": {
+        "mean": 43.3816120906801,
+        "std": 9.150911190767424,
+        "min": -5.0,
+        "max": 59.0,
+        "median": 46.0
+      },
+      "discharges": {
+        "mean": 41.16624685138539,
+        "std": 9.083093923423823,
+        "min": 9.0,
+        "max": 59.0,
+        "median": 43.0
+      },
+      "transfers": {
+        "mean": 5.0226700251889165,
+        "std": 2.0918287210996565,
+        "min": 0.0,
+        "max": 11.0,
+        "median": 5.0
+      },
+      "occupancy_rate": {
+        "mean": 0.5999942065491184,
+        "std": 0.1205540068909461,
+        "min": -0.2,
+        "max": 1.4,
+        "median": 0.6001
+      }
+    },
+    "missing_value_summary": {
+      "date": 0.0025,
+      "facility_id": 0.0,
+      "ward": 0.0,
+      "admissions": 0.0,
+      "discharges": 0.0,
+      "transfers": 0.0,
+      "occupancy_rate": 0.0,
+      "admissions_is_outlier": 0.0,
+      "discharges_is_outlier": 0.0,
+      "transfers_is_outlier": 0.0,
+      "occupancy_rate_is_outlier": 0.0
+    },
+    "dataset_health_score": 0.9968,
+    "health_subscores": {
+      "timestamp_integrity": 0.9975,
+      "value_completeness": 0.9998,
+      "calendar_completeness": 0.99,
+      "historical_depth": 1.0
+    }
+  },
+  "trend_lab": {
+    "admissions": {
+      "column": "admissions",
+      "trend_slope_overall": -0.01587,
+      "recent_growth_rate": 0.0209,
+      "recent_acceleration": 0.5625,
+      "trend_strength": 0.3073,
+      "trend_persistence": 0.8364,
+      "structural_shift_detected": false,
+      "interpretation": "The series shows a moderate falling trend with consistent direction across recent windows. This matters for forecasting because a moderate trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean."
+    },
+    "discharges": {
+      "column": "discharges",
+      "trend_slope_overall": -0.01589,
+      "recent_growth_rate": 0.0067,
+      "recent_acceleration": 0.70536,
+      "trend_strength": 0.4432,
+      "trend_persistence": 0.8727,
+      "structural_shift_detected": false,
+      "interpretation": "The series shows a moderate falling trend with consistent direction across recent windows. This matters for forecasting because a moderate trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean."
+    },
+    "transfers": {
+      "column": "transfers",
+      "trend_slope_overall": -0.00027,
+      "recent_growth_rate": 0.88889,
+      "recent_acceleration": -0.05357,
+      "trend_strength": 0.5099,
+      "trend_persistence": 0.4182,
+      "structural_shift_detected": false,
+      "interpretation": "The series shows a moderate falling trend with inconsistent direction across recent windows. This matters for forecasting because a moderate trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean."
+    },
+    "occupancy_rate": {
+      "column": "occupancy_rate",
+      "trend_slope_overall": -0.00056,
+      "recent_growth_rate": 0.06786,
+      "recent_acceleration": 0.00182,
+      "trend_strength": 0.7652,
+      "trend_persistence": 0.4545,
+      "structural_shift_detected": true,
+      "interpretation": "The series shows a strong falling trend with inconsistent direction across recent windows. This matters for forecasting because a strong trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean. A structural shift was detected partway through the series \u2014 consider segmenting training data at that point."
+    }
+  },
+  "seasonality_lab": {
+    "admissions": {
+      "column": "admissions",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.6985,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0569,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 397"
+        }
+      ],
+      "dominant_cycle": "weekly",
+      "dominant_strength": 0.6985,
+      "confidence": "high",
+      "forecast_implications": "Strong weekly seasonality \u2014 ensure lag-7 features and day-of-week calendar features are included; a 7-day forecast horizon should be highly learnable from this pattern alone."
+    },
+    "discharges": {
+      "column": "discharges",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.7575,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0291,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 397"
+        }
+      ],
+      "dominant_cycle": "weekly",
+      "dominant_strength": 0.7575,
+      "confidence": "high",
+      "forecast_implications": "Strong weekly seasonality \u2014 ensure lag-7 features and day-of-week calendar features are included; a 7-day forecast horizon should be highly learnable from this pattern alone."
+    },
+    "transfers": {
+      "column": "transfers",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.1459,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.6059,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 397"
+        }
+      ],
+      "dominant_cycle": "monthly",
+      "dominant_strength": 0.6059,
+      "confidence": "high",
+      "forecast_implications": "Monthly-scale seasonality detected \u2014 consider month/week-of-month calendar features and a 30-day evaluation horizon."
+    },
+    "occupancy_rate": {
+      "column": "occupancy_rate",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.0212,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0976,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 397"
+        }
+      ],
+      "dominant_cycle": "monthly",
+      "dominant_strength": 0.0976,
+      "confidence": "low",
+      "forecast_implications": "No strong seasonal cycle detected \u2014 calendar features may add limited value; prioritize lag/trend features."
+    }
+  },
+  "stationarity_lab": {
+    "admissions": {
+      "column": "admissions",
+      "adf_statistic": -1.8881,
+      "adf_p_value": 0.33767,
+      "adf_stationary": "False",
+      "kpss_statistic": 1.9409,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": "False",
+      "variance_stability_ratio": 3530.204,
+      "variance_is_stable": false,
+      "recommended_transformation": "first differencing",
+      "reasoning": "Both ADF and KPSS agree the series is non-stationary \u2014 first-order differencing (y[t] - y[t-1]) is the standard remedy for a stochastic trend before applying models that assume stationarity (e.g., ARIMA's 'I' term)."
+    },
+    "discharges": {
+      "column": "discharges",
+      "adf_statistic": -1.9271,
+      "adf_p_value": 0.3194,
+      "adf_stationary": "False",
+      "kpss_statistic": 2.1809,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": "False",
+      "variance_stability_ratio": 18.518,
+      "variance_is_stable": false,
+      "recommended_transformation": "log transform",
+      "reasoning": "Rolling variance shows meaningful instability (variance scales with level), which a log or Box-Cox transform directly addresses by stabilizing variance across the series' range."
+    },
+    "transfers": {
+      "column": "transfers",
+      "adf_statistic": -8.9257,
+      "adf_p_value": 0.0,
+      "adf_stationary": "True",
+      "kpss_statistic": 0.0159,
+      "kpss_p_value": 0.1,
+      "kpss_stationary": "True",
+      "variance_stability_ratio": 34.8,
+      "variance_is_stable": false,
+      "recommended_transformation": "none (borderline \u2014 inspect visually)",
+      "reasoning": "Test results are mixed and do not clearly indicate a single transformation; visual inspection of the series and its rolling statistics is recommended before deciding."
+    },
+    "occupancy_rate": {
+      "column": "occupancy_rate",
+      "adf_statistic": -0.8628,
+      "adf_p_value": 0.79997,
+      "adf_stationary": "False",
+      "kpss_statistic": 1.8361,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": "False",
+      "variance_stability_ratio": 766.496,
+      "variance_is_stable": false,
+      "recommended_transformation": "first differencing",
+      "reasoning": "Both ADF and KPSS agree the series is non-stationary \u2014 first-order differencing (y[t] - y[t-1]) is the standard remedy for a stochastic trend before applying models that assume stationarity (e.g., ARIMA's 'I' term)."
+    }
+  },
+  "autocorrelation_lab": {
+    "admissions": {
+      "column": "admissions",
+      "acf_values": [
+        1.0,
+        0.3312,
+        -0.12,
+        -0.1776,
+        -0.1649,
+        -0.102,
+        0.2931,
+        0.6761,
+        0.2972,
+        -0.122,
+        -0.1305,
+        -0.1563,
+        -0.0895,
+        0.3107,
+        0.6515,
+        0.2423,
+        -0.1082,
+        -0.1136,
+        -0.118,
+        -0.0935,
+        0.2714,
+        0.6207,
+        0.2565,
+        -0.1117,
+        -0.1262,
+        -0.1406,
+        -0.0867,
+        0.2914,
+        0.5552,
+        0.2381,
+        -0.081
+      ],
+      "pacf_values": [
+        1.0,
+        0.332,
+        -0.2594,
+        -0.0511,
+        -0.128,
+        -0.0521,
+        0.3638,
+        0.5606,
+        0.0289,
+        -0.0549,
+        0.1113,
+        -0.0591,
+        -0.0073,
+        0.1794,
+        0.3058,
+        -0.0833,
+        0.0465,
+        0.0648,
+        0.0313,
+        -0.0484,
+        0.0201,
+        0.2298,
+        0.0218,
+        -0.0235,
+        -0.0199,
+        -0.0231,
+        -0.0262,
+        0.0786,
+        0.0194,
+        0.0289,
+        0.0538
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "discharges": {
+      "column": "discharges",
+      "acf_values": [
+        1.0,
+        0.3597,
+        -0.117,
+        -0.1361,
+        -0.1147,
+        -0.1088,
+        0.2969,
+        0.6995,
+        0.3202,
+        -0.1098,
+        -0.1173,
+        -0.1168,
+        -0.095,
+        0.3192,
+        0.6484,
+        0.2627,
+        -0.1031,
+        -0.0914,
+        -0.118,
+        -0.1264,
+        0.2806,
+        0.6301,
+        0.2634,
+        -0.1063,
+        -0.0637,
+        -0.0705,
+        -0.0566,
+        0.2933,
+        0.5802,
+        0.2295,
+        -0.0917
+      ],
+      "pacf_values": [
+        1.0,
+        0.3606,
+        -0.2847,
+        0.025,
+        -0.1191,
+        -0.0614,
+        0.4268,
+        0.5581,
+        -0.0087,
+        -0.0375,
+        0.0634,
+        -0.0598,
+        0.001,
+        0.2254,
+        0.2167,
+        -0.0908,
+        0.0363,
+        0.0599,
+        -0.0649,
+        -0.0779,
+        0.0646,
+        0.1906,
+        -0.0195,
+        -0.0132,
+        0.1024,
+        0.0571,
+        0.1141,
+        0.0792,
+        0.0853,
+        -0.0375,
+        0.0413
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "transfers": {
+      "column": "transfers",
+      "acf_values": [
+        1.0,
+        0.5181,
+        0.4592,
+        0.4033,
+        0.2827,
+        0.2389,
+        0.127,
+        0.003,
+        -0.0674,
+        -0.1943,
+        -0.2329,
+        -0.309,
+        -0.3494,
+        -0.4135,
+        -0.4666,
+        -0.4759,
+        -0.4032,
+        -0.3848,
+        -0.3859,
+        -0.2677,
+        -0.2291,
+        -0.1235,
+        -0.0272,
+        0.0432,
+        0.1666,
+        0.2317,
+        0.3021,
+        0.365,
+        0.4249,
+        0.4146,
+        0.4209
+      ],
+      "pacf_values": [
+        1.0,
+        0.5194,
+        0.2626,
+        0.1371,
+        -0.0353,
+        0.0037,
+        -0.0953,
+        -0.154,
+        -0.107,
+        -0.1715,
+        -0.0774,
+        -0.118,
+        -0.0795,
+        -0.1505,
+        -0.1691,
+        -0.1518,
+        -0.0159,
+        -0.0621,
+        -0.1594,
+        -0.0003,
+        -0.0748,
+        -0.0093,
+        -0.0168,
+        -0.0091,
+        0.0562,
+        0.0381,
+        0.0536,
+        0.0384,
+        0.1069,
+        -0.0031,
+        0.0553
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "occupancy_rate": {
+      "column": "occupancy_rate",
+      "acf_values": [
+        1.0,
+        0.7561,
+        0.7564,
+        0.7613,
+        0.7504,
+        0.7388,
+        0.7471,
+        0.7438,
+        0.7356,
+        0.7303,
+        0.7419,
+        0.7351,
+        0.7482,
+        0.7328,
+        0.7152,
+        0.7378,
+        0.7202,
+        0.7223,
+        0.7017,
+        0.7203,
+        0.6976,
+        0.6876,
+        0.6926,
+        0.6729,
+        0.6838,
+        0.6827,
+        0.6738,
+        0.667,
+        0.6595,
+        0.6572,
+        0.6494
+      ],
+      "pacf_values": [
+        1.0,
+        0.758,
+        0.4365,
+        0.3238,
+        0.2161,
+        0.1437,
+        0.1625,
+        0.1367,
+        0.099,
+        0.0753,
+        0.1221,
+        0.0937,
+        0.1438,
+        0.0698,
+        0.0012,
+        0.1055,
+        0.0361,
+        0.0584,
+        -0.0324,
+        0.0625,
+        -0.0177,
+        -0.0432,
+        -0.0175,
+        -0.0837,
+        0.0018,
+        -0.0028,
+        -0.0134,
+        -0.0449,
+        -0.05,
+        -0.0329,
+        -0.0425
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    }
+  },
+  "change_point_lab": {
+    "admissions": {
+      "column": "admissions",
+      "method": "pelt",
+      "change_points": [
+        {
+          "index": 190,
+          "timestamp": "2024-07-13",
+          "magnitude": 5.269,
+          "mean_before": 46.1289,
+          "mean_after": 40.8599,
+          "operational_interpretation": "A moderate level decrease (~11% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        }
+      ]
+    },
+    "discharges": {
+      "column": "discharges",
+      "method": "pelt",
+      "change_points": []
+    },
+    "transfers": {
+      "column": "transfers",
+      "method": "pelt",
+      "change_points": []
+    },
+    "occupancy_rate": {
+      "column": "occupancy_rate",
+      "method": "pelt",
+      "change_points": [
+        {
+          "index": 35,
+          "timestamp": "2024-02-05",
+          "magnitude": 0.0935,
+          "mean_before": 0.6345,
+          "mean_after": 0.728,
+          "operational_interpretation": "A moderate level increase (~15% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 155,
+          "timestamp": "2024-06-08",
+          "magnitude": 0.1523,
+          "mean_before": 0.728,
+          "mean_after": 0.5757,
+          "operational_interpretation": "A moderate level decrease (~21% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 215,
+          "timestamp": "2024-08-07",
+          "magnitude": 0.1027,
+          "mean_before": 0.5757,
+          "mean_after": 0.4731,
+          "operational_interpretation": "A moderate level decrease (~18% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 335,
+          "timestamp": "2024-12-05",
+          "magnitude": 0.1288,
+          "mean_before": 0.4731,
+          "mean_after": 0.6018,
+          "operational_interpretation": "A moderate level increase (~27% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        }
+      ]
+    }
+  },
+  "anomaly_lab": {
+    "admissions": {
+      "column": "admissions",
+      "method_counts": {
+        "rolling_zscore": 1,
+        "isolation_forest": 20,
+        "residual": 2
+      },
+      "anomalies": [
+        {
+          "index": 30,
+          "timestamp": "2024-01-31",
+          "value": 59.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 50,
+          "timestamp": "2024-02-20",
+          "value": -5.0,
+          "flagged_by": [
+            "rolling_zscore",
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 3
+        },
+        {
+          "index": 57,
+          "timestamp": "2024-02-27",
+          "value": 58.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 59,
+          "timestamp": "2024-02-29",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 65,
+          "timestamp": "2024-03-06",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 98,
+          "timestamp": "2024-04-11",
+          "value": 58.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 105,
+          "timestamp": "2024-04-18",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 120,
+          "timestamp": "2024-05-03",
+          "value": 58.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 123,
+          "timestamp": "2024-05-06",
+          "value": 58.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 151,
+          "timestamp": "2024-06-04",
+          "value": 57.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 158,
+          "timestamp": "2024-06-11",
+          "value": 58.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 219,
+          "timestamp": "2024-08-11",
+          "value": 24.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 226,
+          "timestamp": "2024-08-18",
+          "value": 23.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 232,
+          "timestamp": "2024-08-24",
+          "value": 19.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 239,
+          "timestamp": "2024-08-31",
+          "value": 22.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 289,
+          "timestamp": "2024-10-20",
+          "value": 17.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 324,
+          "timestamp": "2024-11-24",
+          "value": 24.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 344,
+          "timestamp": "2024-12-14",
+          "value": 24.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 371,
+          "timestamp": "2025-01-10",
+          "value": 58.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 374,
+          "timestamp": "2025-01-13",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    },
+    "discharges": {
+      "column": "discharges",
+      "method_counts": {
+        "rolling_zscore": 0,
+        "isolation_forest": 16,
+        "residual": 1
+      },
+      "anomalies": [
+        {
+          "index": 76,
+          "timestamp": "2024-03-20",
+          "value": 57.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 98,
+          "timestamp": "2024-04-11",
+          "value": 58.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 123,
+          "timestamp": "2024-05-06",
+          "value": 59.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 134,
+          "timestamp": "2024-05-17",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 172,
+          "timestamp": "2024-06-25",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 181,
+          "timestamp": "2024-07-04",
+          "value": 57.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 183,
+          "timestamp": "2024-07-06",
+          "value": 23.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 185,
+          "timestamp": "2024-07-08",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 204,
+          "timestamp": "2024-07-27",
+          "value": 20.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 219,
+          "timestamp": "2024-08-11",
+          "value": 21.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 225,
+          "timestamp": "2024-08-17",
+          "value": 18.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 232,
+          "timestamp": "2024-08-24",
+          "value": 17.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 239,
+          "timestamp": "2024-08-31",
+          "value": 21.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 289,
+          "timestamp": "2024-10-20",
+          "value": 9.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 324,
+          "timestamp": "2024-11-24",
+          "value": 19.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 371,
+          "timestamp": "2025-01-10",
+          "value": 56.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    },
+    "transfers": {
+      "column": "transfers",
+      "method_counts": {
+        "rolling_zscore": 0,
+        "isolation_forest": 13,
+        "residual": 0
+      },
+      "anomalies": [
+        {
+          "index": 23,
+          "timestamp": "2024-01-24",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 24,
+          "timestamp": "2024-01-25",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 38,
+          "timestamp": "2024-02-08",
+          "value": 10.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 40,
+          "timestamp": "2024-02-10",
+          "value": 10.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 85,
+          "timestamp": "2024-03-29",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 122,
+          "timestamp": "2024-05-05",
+          "value": 10.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 144,
+          "timestamp": "2024-05-27",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 146,
+          "timestamp": "2024-05-29",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 153,
+          "timestamp": "2024-06-06",
+          "value": 10.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 273,
+          "timestamp": "2024-10-04",
+          "value": 11.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 362,
+          "timestamp": "2025-01-01",
+          "value": 11.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 363,
+          "timestamp": "2025-01-02",
+          "value": 10.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 391,
+          "timestamp": "2025-01-30",
+          "value": 10.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    },
+    "occupancy_rate": {
+      "column": "occupancy_rate",
+      "method_counts": {
+        "rolling_zscore": 2,
+        "isolation_forest": 20,
+        "residual": 2
+      },
+      "anomalies": [
+        {
+          "index": 58,
+          "timestamp": "2024-02-28",
+          "value": 0.7782,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 70,
+          "timestamp": "2024-03-11",
+          "value": 0.7861,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 71,
+          "timestamp": "2024-03-12",
+          "value": 0.7844,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 77,
+          "timestamp": "2024-03-21",
+          "value": 0.783,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 85,
+          "timestamp": "2024-03-29",
+          "value": 0.8099,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 97,
+          "timestamp": "2024-04-10",
+          "value": 1.4,
+          "flagged_by": [
+            "rolling_zscore",
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 3
+        },
+        {
+          "index": 104,
+          "timestamp": "2024-04-17",
+          "value": 0.7816,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 112,
+          "timestamp": "2024-04-25",
+          "value": 0.7928,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 135,
+          "timestamp": "2024-05-18",
+          "value": 0.7855,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 196,
+          "timestamp": "2024-07-19",
+          "value": -0.2,
+          "flagged_by": [
+            "rolling_zscore",
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 3
+        },
+        {
+          "index": 233,
+          "timestamp": "2024-08-25",
+          "value": 0.3906,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 262,
+          "timestamp": "2024-09-23",
+          "value": 0.4128,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 263,
+          "timestamp": "2024-09-24",
+          "value": 0.4103,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 264,
+          "timestamp": "2024-09-25",
+          "value": 0.408,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 265,
+          "timestamp": "2024-09-26",
+          "value": 0.3975,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 269,
+          "timestamp": "2024-09-30",
+          "value": 0.3822,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 273,
+          "timestamp": "2024-10-04",
+          "value": 0.4065,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 283,
+          "timestamp": "2024-10-14",
+          "value": 0.4126,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 302,
+          "timestamp": "2024-11-02",
+          "value": 0.409,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 317,
+          "timestamp": "2024-11-17",
+          "value": 0.414,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    }
+  },
+  "distribution_lab": {
+    "admissions": {
+      "column": "admissions",
+      "skewness": -0.9088,
+      "kurtosis": 1.1629,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 2,
+      "outlier_percentage": 0.005,
+      "distribution_shift_detected": "True",
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is left-skewed and heavy-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    },
+    "discharges": {
+      "column": "discharges",
+      "skewness": -0.5719,
+      "kurtosis": -0.2357,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 1,
+      "outlier_percentage": 0.0025,
+      "distribution_shift_detected": "True",
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is left-skewed and moderate-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    },
+    "transfers": {
+      "column": "transfers",
+      "skewness": 0.1562,
+      "kurtosis": -0.0732,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 1e-05,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 13,
+      "outlier_percentage": 0.0327,
+      "distribution_shift_detected": "False",
+      "shift_p_value": 0.55418,
+      "interpretation": "The distribution is roughly symmetric and moderate-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. 3.3% of observations are IQR outliers."
+    },
+    "occupancy_rate": {
+      "column": "occupancy_rate",
+      "skewness": -0.0438,
+      "kurtosis": 8.0476,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 2,
+      "outlier_percentage": 0.005,
+      "distribution_shift_detected": "True",
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is roughly symmetric and heavy-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    }
+  },
+  "correlation_lab": {
+    "high_correlation_pairs": [
+      {
+        "feature_a": "admissions_lag_1",
+        "feature_b": "admissions_rolling_zscore_14",
+        "correlation": 0.9085
+      },
+      {
+        "feature_a": "discharges_lag_1",
+        "feature_b": "discharges_rolling_zscore_14",
+        "correlation": 0.9098
+      },
+      {
+        "feature_a": "occupancy_rate_lag_1",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9174
+      },
+      {
+        "feature_a": "admissions_rolling_7_mean",
+        "feature_b": "admissions_rolling_7_q25",
+        "correlation": 0.9047
+      },
+      {
+        "feature_a": "admissions_rolling_7_mean",
+        "feature_b": "admissions_rolling_14_mean",
+        "correlation": 0.9203
+      },
+      {
+        "feature_a": "admissions_rolling_7_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.907
+      },
+      {
+        "feature_a": "admissions_rolling_7_std",
+        "feature_b": "admissions_rolling_7_var",
+        "correlation": 0.9488
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "admissions_rolling_14_median",
+        "correlation": 0.9248
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "admissions_rolling_14_q75",
+        "correlation": 0.9143
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "admissions_rolling_30_mean",
+        "correlation": 0.9397
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "admissions_rolling_30_median",
+        "correlation": 0.9065
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "admissions_rolling_30_q75",
+        "correlation": 0.902
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "discharges_rolling_14_mean",
+        "correlation": 0.9328
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9272
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9091
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_mean",
+        "correlation": 0.9058
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9281
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9234
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9235
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9214
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.931
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9236
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9248
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9113
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9099
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9077
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9105
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9601
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.94
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9065
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9109
+      },
+      {
+        "feature_a": "admissions_rolling_14_mean",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9271
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "admissions_rolling_14_q75",
+        "correlation": 0.9239
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "admissions_rolling_30_mean",
+        "correlation": 0.9133
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "admissions_rolling_30_median",
+        "correlation": 0.9333
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "admissions_rolling_30_q75",
+        "correlation": 0.9031
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "discharges_rolling_14_mean",
+        "correlation": 0.9146
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "discharges_rolling_14_median",
+        "correlation": 0.9272
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "discharges_rolling_14_q75",
+        "correlation": 0.9087
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9248
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9187
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9056
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9033
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9024
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9018
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9132
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9074
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9082
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.907
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9208
+      },
+      {
+        "feature_a": "admissions_rolling_14_median",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.918
+      },
+      {
+        "feature_a": "admissions_rolling_14_std",
+        "feature_b": "admissions_rolling_14_var",
+        "correlation": 0.9858
+      },
+      {
+        "feature_a": "admissions_rolling_14_std",
+        "feature_b": "admissions_volatility_14",
+        "correlation": 0.9516
+      },
+      {
+        "feature_a": "admissions_rolling_14_var",
+        "feature_b": "admissions_volatility_14",
+        "correlation": 0.9276
+      },
+      {
+        "feature_a": "admissions_rolling_14_q75",
+        "feature_b": "admissions_rolling_30_q75",
+        "correlation": 0.9139
+      },
+      {
+        "feature_a": "admissions_rolling_14_q75",
+        "feature_b": "discharges_rolling_14_mean",
+        "correlation": 0.9137
+      },
+      {
+        "feature_a": "admissions_rolling_14_q75",
+        "feature_b": "discharges_rolling_14_q75",
+        "correlation": 0.9186
+      },
+      {
+        "feature_a": "admissions_rolling_14_q75",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9012
+      },
+      {
+        "feature_a": "admissions_rolling_14_q75",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9024
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "admissions_rolling_30_median",
+        "correlation": 0.9604
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "admissions_rolling_30_q75",
+        "correlation": 0.9526
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.973
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "discharges_rolling_30_median",
+        "correlation": 0.93
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9509
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_mean",
+        "correlation": 0.9325
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9541
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9483
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9524
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9512
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9641
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9583
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9624
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9617
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9642
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9617
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9651
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9809
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9613
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9337
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9601
+      },
+      {
+        "feature_a": "admissions_rolling_30_mean",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9433
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "admissions_rolling_30_q75",
+        "correlation": 0.9558
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "discharges_rolling_14_median",
+        "correlation": 0.9196
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9661
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "discharges_rolling_30_median",
+        "correlation": 0.966
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9639
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_7_mean",
+        "correlation": 0.9163
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9429
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9388
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9391
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9335
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9505
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9489
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.948
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9449
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9537
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9511
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9518
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9355
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9437
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9161
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9442
+      },
+      {
+        "feature_a": "admissions_rolling_30_median",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9302
+      },
+      {
+        "feature_a": "admissions_rolling_30_std",
+        "feature_b": "admissions_rolling_30_var",
+        "correlation": 0.9948
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9608
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "discharges_rolling_30_median",
+        "correlation": 0.9379
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9602
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_mean",
+        "correlation": 0.9201
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9431
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9394
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9412
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9322
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9499
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9453
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.947
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9351
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9416
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9375
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9407
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9211
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.933
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9206
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.934
+      },
+      {
+        "feature_a": "admissions_rolling_30_q75",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9374
+      },
+      {
+        "feature_a": "discharges_rolling_7_mean",
+        "feature_b": "discharges_rolling_7_q75",
+        "correlation": 0.9152
+      },
+      {
+        "feature_a": "discharges_rolling_7_mean",
+        "feature_b": "discharges_rolling_14_mean",
+        "correlation": 0.9278
+      },
+      {
+        "feature_a": "discharges_rolling_7_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9095
+      },
+      {
+        "feature_a": "discharges_rolling_7_std",
+        "feature_b": "discharges_rolling_7_var",
+        "correlation": 0.9885
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "discharges_rolling_14_median",
+        "correlation": 0.9434
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "discharges_rolling_14_q75",
+        "correlation": 0.9568
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9355
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9259
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_mean",
+        "correlation": 0.9038
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.927
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9259
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9217
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9119
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9228
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9215
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9193
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9033
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9608
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9052
+      },
+      {
+        "feature_a": "discharges_rolling_14_mean",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9299
+      },
+      {
+        "feature_a": "discharges_rolling_14_median",
+        "feature_b": "discharges_rolling_14_q75",
+        "correlation": 0.9326
+      },
+      {
+        "feature_a": "discharges_rolling_14_median",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9188
+      },
+      {
+        "feature_a": "discharges_rolling_14_median",
+        "feature_b": "discharges_rolling_30_median",
+        "correlation": 0.9207
+      },
+      {
+        "feature_a": "discharges_rolling_14_median",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9263
+      },
+      {
+        "feature_a": "discharges_rolling_14_median",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9241
+      },
+      {
+        "feature_a": "discharges_rolling_14_std",
+        "feature_b": "discharges_rolling_14_var",
+        "correlation": 0.9953
+      },
+      {
+        "feature_a": "discharges_rolling_14_q75",
+        "feature_b": "discharges_rolling_30_mean",
+        "correlation": 0.9077
+      },
+      {
+        "feature_a": "discharges_rolling_14_q75",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9229
+      },
+      {
+        "feature_a": "discharges_rolling_14_q75",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9225
+      },
+      {
+        "feature_a": "discharges_rolling_14_q75",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9013
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "discharges_rolling_30_median",
+        "correlation": 0.9642
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9759
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_mean",
+        "correlation": 0.9496
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9678
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9664
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.967
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9618
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9728
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.971
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9706
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9601
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9625
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9644
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9619
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9553
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9814
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9511
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.96
+      },
+      {
+        "feature_a": "discharges_rolling_30_mean",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9636
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "discharges_rolling_30_q75",
+        "correlation": 0.9563
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.915
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9138
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9126
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9027
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9238
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9265
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9215
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9242
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9334
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9346
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9352
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9051
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9352
+      },
+      {
+        "feature_a": "discharges_rolling_30_median",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9222
+      },
+      {
+        "feature_a": "discharges_rolling_30_std",
+        "feature_b": "discharges_rolling_30_var",
+        "correlation": 0.9979
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_mean",
+        "correlation": 0.936
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9585
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9556
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9576
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.952
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9617
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9616
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9623
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9521
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9544
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9532
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.955
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9314
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9607
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9373
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9501
+      },
+      {
+        "feature_a": "discharges_rolling_30_q75",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9562
+      },
+      {
+        "feature_a": "transfers_rolling_7_mean",
+        "feature_b": "transfers_rolling_7_median",
+        "correlation": 0.9441
+      },
+      {
+        "feature_a": "transfers_rolling_7_mean",
+        "feature_b": "transfers_rolling_7_q25",
+        "correlation": 0.9529
+      },
+      {
+        "feature_a": "transfers_rolling_7_mean",
+        "feature_b": "transfers_rolling_7_q75",
+        "correlation": 0.9578
+      },
+      {
+        "feature_a": "transfers_rolling_7_mean",
+        "feature_b": "transfers_ewma_7",
+        "correlation": 0.9708
+      },
+      {
+        "feature_a": "transfers_rolling_7_median",
+        "feature_b": "transfers_rolling_7_q25",
+        "correlation": 0.9
+      },
+      {
+        "feature_a": "transfers_rolling_7_median",
+        "feature_b": "transfers_rolling_7_q75",
+        "correlation": 0.9023
+      },
+      {
+        "feature_a": "transfers_rolling_7_median",
+        "feature_b": "transfers_ewma_7",
+        "correlation": 0.9101
+      },
+      {
+        "feature_a": "transfers_rolling_7_std",
+        "feature_b": "transfers_rolling_7_var",
+        "correlation": 0.9819
+      },
+      {
+        "feature_a": "transfers_rolling_7_q25",
+        "feature_b": "transfers_ewma_7",
+        "correlation": 0.9207
+      },
+      {
+        "feature_a": "transfers_rolling_7_q75",
+        "feature_b": "transfers_ewma_7",
+        "correlation": 0.9309
+      },
+      {
+        "feature_a": "transfers_rolling_14_mean",
+        "feature_b": "transfers_rolling_14_median",
+        "correlation": 0.9313
+      },
+      {
+        "feature_a": "transfers_rolling_14_mean",
+        "feature_b": "transfers_rolling_14_q25",
+        "correlation": 0.9206
+      },
+      {
+        "feature_a": "transfers_rolling_14_mean",
+        "feature_b": "transfers_rolling_14_q75",
+        "correlation": 0.9308
+      },
+      {
+        "feature_a": "transfers_rolling_14_mean",
+        "feature_b": "transfers_ewma_30",
+        "correlation": 0.9421
+      },
+      {
+        "feature_a": "transfers_rolling_14_std",
+        "feature_b": "transfers_rolling_14_var",
+        "correlation": 0.9918
+      },
+      {
+        "feature_a": "transfers_rolling_30_std",
+        "feature_b": "transfers_rolling_30_var",
+        "correlation": 0.9957
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_7_median",
+        "correlation": 0.9824
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9832
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9859
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9861
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9778
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9752
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9783
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9624
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9558
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9567
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9538
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9227
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9391
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9939
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.97
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_mean",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9741
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_7_q25",
+        "correlation": 0.9945
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.9952
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.984
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9906
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9884
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9902
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9701
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9693
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.969
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9699
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9446
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9604
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9796
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9734
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_median",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9823
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_std",
+        "feature_b": "occupancy_rate_rolling_7_var",
+        "correlation": 0.9897
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_7_q75",
+        "correlation": 0.992
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9829
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.989
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9885
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9883
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9687
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9682
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9682
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9685
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9404
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9591
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9813
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9723
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q25",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9819
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_14_mean",
+        "correlation": 0.9881
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9911
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9881
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9926
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9731
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.971
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9706
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9715
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9427
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9585
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.983
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9764
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_7_q75",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9838
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_median",
+        "correlation": 0.9919
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9904
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9931
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9844
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9794
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9786
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9772
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9412
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9527
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9861
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9881
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_mean",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9776
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_14_q25",
+        "correlation": 0.9965
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9967
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9855
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.986
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9847
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9853
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.952
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9627
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9777
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9874
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_median",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9788
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_std",
+        "feature_b": "occupancy_rate_rolling_14_var",
+        "correlation": 0.9944
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_std",
+        "feature_b": "occupancy_rate_volatility_14",
+        "correlation": 0.9599
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_var",
+        "feature_b": "occupancy_rate_volatility_14",
+        "correlation": 0.9657
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "occupancy_rate_rolling_14_q75",
+        "correlation": 0.9944
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9851
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.986
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9858
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9847
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9472
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9623
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.975
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9867
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q25",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9762
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "occupancy_rate_rolling_30_mean",
+        "correlation": 0.9866
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9855
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9844
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9864
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9496
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9614
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9785
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9883
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_14_q75",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9785
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_median",
+        "correlation": 0.9962
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.996
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9953
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9455
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9472
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9627
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9983
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_mean",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9516
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_q25",
+        "correlation": 0.9978
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_median",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9969
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_median",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9458
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_median",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9469
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_median",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9559
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_median",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9958
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_median",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9462
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_std",
+        "feature_b": "occupancy_rate_rolling_30_var",
+        "correlation": 0.9962
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q25",
+        "feature_b": "occupancy_rate_rolling_30_q75",
+        "correlation": 0.9952
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q25",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9451
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q25",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9496
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q25",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9567
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q25",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9954
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q25",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9456
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q75",
+        "feature_b": "admissions_ewma_30",
+        "correlation": 0.9486
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q75",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9481
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q75",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9542
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q75",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9945
+      },
+      {
+        "feature_a": "occupancy_rate_rolling_30_q75",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9458
+      },
+      {
+        "feature_a": "admissions_ewma_7",
+        "feature_b": "discharges_ewma_7",
+        "correlation": 0.9138
+      },
+      {
+        "feature_a": "admissions_ewma_30",
+        "feature_b": "discharges_ewma_30",
+        "correlation": 0.9712
+      },
+      {
+        "feature_a": "admissions_ewma_30",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9227
+      },
+      {
+        "feature_a": "admissions_ewma_30",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9437
+      },
+      {
+        "feature_a": "admissions_ewma_30",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9355
+      },
+      {
+        "feature_a": "discharges_ewma_30",
+        "feature_b": "occupancy_rate_ewma_7",
+        "correlation": 0.9406
+      },
+      {
+        "feature_a": "discharges_ewma_30",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9459
+      },
+      {
+        "feature_a": "discharges_ewma_30",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9575
+      },
+      {
+        "feature_a": "occupancy_rate_ewma_7",
+        "feature_b": "occupancy_rate_ewma_30",
+        "correlation": 0.9703
+      },
+      {
+        "feature_a": "occupancy_rate_ewma_7",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9742
+      },
+      {
+        "feature_a": "occupancy_rate_ewma_30",
+        "feature_b": "day_of_year_sin",
+        "correlation": 0.9516
+      },
+      {
+        "feature_a": "admissions_growth_rate_7",
+        "feature_b": "admissions_roc_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "admissions_momentum_7",
+        "feature_b": "admissions_diff_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "admissions_rolling_zscore_14",
+        "feature_b": "discharges_rolling_zscore_14",
+        "correlation": 0.9042
+      },
+      {
+        "feature_a": "admissions_cumulative_sum",
+        "feature_b": "discharges_cumulative_sum",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "admissions_cumulative_sum",
+        "feature_b": "transfers_cumulative_sum",
+        "correlation": 0.9991
+      },
+      {
+        "feature_a": "admissions_cumulative_sum",
+        "feature_b": "occupancy_rate_cumulative_sum",
+        "correlation": 0.9984
+      },
+      {
+        "feature_a": "discharges_growth_rate_7",
+        "feature_b": "discharges_roc_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "discharges_momentum_7",
+        "feature_b": "discharges_diff_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "discharges_roc_1",
+        "feature_b": "discharges_diff_1",
+        "correlation": 0.9096
+      },
+      {
+        "feature_a": "discharges_cumulative_sum",
+        "feature_b": "transfers_cumulative_sum",
+        "correlation": 0.9989
+      },
+      {
+        "feature_a": "discharges_cumulative_sum",
+        "feature_b": "occupancy_rate_cumulative_sum",
+        "correlation": 0.9986
+      },
+      {
+        "feature_a": "transfers_growth_rate_7",
+        "feature_b": "transfers_roc_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "transfers_momentum_7",
+        "feature_b": "transfers_diff_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "transfers_cumulative_sum",
+        "feature_b": "occupancy_rate_cumulative_sum",
+        "correlation": 0.9952
+      },
+      {
+        "feature_a": "occupancy_rate_growth_rate_7",
+        "feature_b": "occupancy_rate_roc_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "occupancy_rate_momentum_7",
+        "feature_b": "occupancy_rate_diff_7",
+        "correlation": 1.0
+      },
+      {
+        "feature_a": "week_of_year",
+        "feature_b": "month",
+        "correlation": 0.9722
+      },
+      {
+        "feature_a": "week_of_year",
+        "feature_b": "quarter",
+        "correlation": 0.9509
+      },
+      {
+        "feature_a": "month",
+        "feature_b": "quarter",
+        "correlation": 0.9744
+      }
+    ],
+    "feature_clusters": {
+      "33": [
+        "admissions_lag_1",
+        "admissions_rolling_zscore_14"
+      ],
+      "32": [
+        "discharges_lag_1",
+        "discharges_rolling_zscore_14"
+      ],
+      "94": [
+        "admissions_rolling_7_mean",
+        "admissions_rolling_7_q25"
+      ],
+      "59": [
+        "admissions_rolling_7_std",
+        "admissions_rolling_7_var"
+      ],
+      "86": [
+        "admissions_rolling_14_mean",
+        "admissions_rolling_14_median",
+        "admissions_rolling_14_q75",
+        "discharges_rolling_14_mean",
+        "discharges_rolling_14_median",
+        "discharges_rolling_14_q75"
+      ],
+      "57": [
+        "admissions_rolling_14_std",
+        "admissions_rolling_14_var",
+        "admissions_volatility_14"
+      ],
+      "85": [
+        "admissions_rolling_30_mean",
+        "admissions_rolling_30_median",
+        "admissions_rolling_30_q75",
+        "discharges_rolling_30_mean",
+        "discharges_rolling_30_median",
+        "discharges_rolling_30_q75",
+        "occupancy_rate_rolling_7_mean",
+        "occupancy_rate_rolling_7_median",
+        "occupancy_rate_rolling_7_q25",
+        "occupancy_rate_rolling_7_q75",
+        "occupancy_rate_rolling_14_mean",
+        "occupancy_rate_rolling_14_median",
+        "occupancy_rate_rolling_14_q25",
+        "occupancy_rate_rolling_14_q75",
+        "occupancy_rate_rolling_30_mean",
+        "occupancy_rate_rolling_30_median",
+        "occupancy_rate_rolling_30_q25",
+        "occupancy_rate_rolling_30_q75",
+        "admissions_ewma_30",
+        "discharges_ewma_30",
+        "occupancy_rate_ewma_7",
+        "occupancy_rate_ewma_30",
+        "day_of_year_sin"
+      ],
+      "55": [
+        "admissions_rolling_30_std",
+        "admissions_rolling_30_var"
+      ],
+      "81": [
+        "discharges_rolling_7_mean",
+        "discharges_rolling_7_q75"
+      ],
+      "52": [
+        "discharges_rolling_7_std",
+        "discharges_rolling_7_var"
+      ],
+      "53": [
+        "discharges_rolling_14_std",
+        "discharges_rolling_14_var"
+      ],
+      "51": [
+        "discharges_rolling_30_std",
+        "discharges_rolling_30_var"
+      ],
+      "11": [
+        "transfers_rolling_7_mean",
+        "transfers_rolling_7_median",
+        "transfers_rolling_7_q25",
+        "transfers_rolling_7_q75",
+        "transfers_ewma_7"
+      ],
+      "100": [
+        "transfers_rolling_7_std",
+        "transfers_rolling_7_var"
+      ],
+      "15": [
+        "transfers_rolling_14_mean",
+        "transfers_rolling_14_median",
+        "transfers_ewma_30"
+      ],
+      "101": [
+        "transfers_rolling_14_std",
+        "transfers_rolling_14_var"
+      ],
+      "104": [
+        "transfers_rolling_30_std",
+        "transfers_rolling_30_var"
+      ],
+      "108": [
+        "occupancy_rate_rolling_7_std",
+        "occupancy_rate_rolling_7_var"
+      ],
+      "109": [
+        "occupancy_rate_rolling_14_std",
+        "occupancy_rate_rolling_14_var",
+        "occupancy_rate_volatility_14"
+      ],
+      "107": [
+        "occupancy_rate_rolling_30_std",
+        "occupancy_rate_rolling_30_var"
+      ],
+      "96": [
+        "admissions_ewma_7",
+        "discharges_ewma_7"
+      ],
+      "1": [
+        "admissions_growth_rate_7",
+        "admissions_roc_7"
+      ],
+      "3": [
+        "admissions_momentum_7",
+        "admissions_diff_7"
+      ],
+      "65": [
+        "admissions_cumulative_sum",
+        "discharges_cumulative_sum",
+        "transfers_cumulative_sum",
+        "occupancy_rate_cumulative_sum"
+      ],
+      "5": [
+        "discharges_growth_rate_7",
+        "discharges_roc_7"
+      ],
+      "4": [
+        "discharges_momentum_7",
+        "discharges_diff_7"
+      ],
+      "35": [
+        "discharges_roc_1",
+        "discharges_diff_1"
+      ],
+      "23": [
+        "transfers_growth_rate_7",
+        "transfers_roc_7"
+      ],
+      "22": [
+        "transfers_momentum_7",
+        "transfers_diff_7"
+      ],
+      "110": [
+        "occupancy_rate_growth_rate_7",
+        "occupancy_rate_roc_7"
+      ],
+      "112": [
+        "occupancy_rate_momentum_7",
+        "occupancy_rate_diff_7"
+      ],
+      "71": [
+        "week_of_year",
+        "month",
+        "quarter"
+      ]
+    },
+    "vif_scores": {
+      "admissions_lag_1": 6.287,
+      "admissions_lag_3": 6.152,
+      "admissions_lag_7": 5.883,
+      "admissions_lag_14": 5.793,
+      "admissions_lag_30": 4.976,
+      "discharges_lag_1": 6.191,
+      "discharges_lag_3": 6.133,
+      "discharges_lag_7": 5.823,
+      "discharges_lag_14": 5.574,
+      "discharges_lag_30": 4.945,
+      "transfers_lag_1": 1.632,
+      "transfers_lag_3": 1.563,
+      "transfers_lag_7": 1.23,
+      "transfers_lag_14": 1.501,
+      "transfers_lag_30": 1.538,
+      "occupancy_rate_lag_1": 3.76,
+      "occupancy_rate_lag_3": 3.69,
+      "occupancy_rate_lag_7": 3.759,
+      "occupancy_rate_lag_14": 3.866,
+      "occupancy_rate_lag_30": 2.817,
+      "admissions_rolling_7_mean": null,
+      "admissions_rolling_7_median": null,
+      "admissions_rolling_7_std": 89.493,
+      "admissions_rolling_7_var": 30.149,
+      "admissions_rolling_7_min": null,
+      "admissions_rolling_7_max": null,
+      "admissions_rolling_7_q25": null,
+      "admissions_rolling_7_q75": null,
+      "admissions_rolling_14_mean": 19.61,
+      "admissions_rolling_14_median": 14.469
+    },
+    "multicollinearity_flags": [
+      "admissions_rolling_7_std",
+      "admissions_rolling_7_var",
+      "admissions_rolling_14_mean",
+      "admissions_rolling_14_median",
+      "admissions_rolling_7_mean",
+      "admissions_rolling_7_median",
+      "admissions_rolling_7_min",
+      "admissions_rolling_7_max",
+      "admissions_rolling_7_q25",
+      "admissions_rolling_7_q75"
+    ],
+    "redundancy_summary": "Of 182 numeric features, 383 pairs exceed the correlation threshold and 10 show high multicollinearity (VIF). This is expected given Phase 2 generated multiple rolling/EWMA variants over shared windows; apply the Phase 2 correlation_filter selector or drop flagged features before training linear models, which are more sensitive to multicollinearity than tree-based models."
+  },
+  "forecast_readiness": {
+    "overall_score": 0.767,
+    "confidence": "moderate \u2014 dimension scores disagree substantially, indicating uneven readiness",
+    "dimension_scores": {
+      "data_quality": 0.9968,
+      "historical_depth": 1.0,
+      "trend_clarity": 0.5064,
+      "seasonality_strength": 0.5399,
+      "stationarity": 0.25,
+      "missingness": 0.9998,
+      "feature_richness": 1.0,
+      "operational_stability": 0.9843
+    },
+    "improvement_recommendations": [
+      "Apply the transformation recommended by the Stationarity Lab before using models that assume stationarity."
+    ]
+  },
+  "strategy_engine": [
+    {
+      "model_family": "Seasonal Naive / Moving Average (baseline)",
+      "recommended": true,
+      "evidence": [
+        "Always included as the mandatory accuracy floor (seasonality strength observed: 0.54)"
+      ],
+      "advantages": [
+        "Zero training cost",
+        "Fully interpretable",
+        "Surprisingly hard to beat on strongly seasonal data"
+      ],
+      "limitations": [
+        "Cannot adapt to trend or structural change",
+        "No uncertainty quantification beyond historical spread"
+      ],
+      "computational_cost": "negligible",
+      "interpretability": "complete",
+      "data_requirements": "minimal \u2014 works with as little as 21 days of history"
+    },
+    {
+      "model_family": "SARIMA / Exponential Smoothing (ETS)",
+      "recommended": true,
+      "evidence": [
+        "399 days of history",
+        "seasonality strength 0.54",
+        "stationary fraction 0.25"
+      ],
+      "advantages": [
+        "Interpretable parameters",
+        "Well-understood confidence intervals",
+        "Strong on regular seasonal patterns with limited data"
+      ],
+      "limitations": [
+        "Assumes fairly stable seasonal structure",
+        "Struggles with irregular events unless modeled as exogenous regressors"
+      ],
+      "computational_cost": "low",
+      "interpretability": "high",
+      "data_requirements": "at least ~3 full seasonal cycles (>=90 days for weekly seasonality) for stable parameter estimation"
+    },
+    {
+      "model_family": "Gradient Boosting (XGBoost / LightGBM)",
+      "recommended": true,
+      "evidence": [
+        "399 days of history",
+        "182 engineered features available from Phase 2"
+      ],
+      "advantages": [
+        "Captures nonlinearities and interactions automatically",
+        "Handles many exogenous features naturally",
+        "Strong general tabular performance"
+      ],
+      "limitations": [
+        "No native sense of time \u2014 relies entirely on engineered features",
+        "Cannot extrapolate beyond the observed target range"
+      ],
+      "computational_cost": "low-to-moderate",
+      "interpretability": "moderate (via SHAP)",
+      "data_requirements": "benefits from a rich feature set (>=~20 features) and moderate history (>=60 days)"
+    },
+    {
+      "model_family": "Regularized Linear Regression (Ridge/Lasso) on engineered features",
+      "recommended": false,
+      "evidence": [
+        "stationary fraction across target series: 0.25",
+        "182 features available"
+      ],
+      "advantages": [
+        "Fast, fully interpretable coefficients",
+        "Good sanity-check baseline above seasonal naive"
+      ],
+      "limitations": [
+        "Sensitive to multicollinearity \u2014 check the Correlation Lab's VIF flags first",
+        "Assumes linear relationships"
+      ],
+      "computational_cost": "negligible",
+      "interpretability": "complete",
+      "data_requirements": "stationary or well-transformed input series recommended (see Stationarity Lab)"
+    },
+    {
+      "model_family": "Deep Learning (LSTM / Temporal Fusion Transformer)",
+      "recommended": false,
+      "evidence": [
+        "399 days of history (recommend >=730 for LSTM/TFT)",
+        "182 features"
+      ],
+      "advantages": [
+        "Can model complex nonlinear temporal dependencies",
+        "TFT offers native interpretability via attention/variable-selection weights"
+      ],
+      "limitations": [
+        "Data-hungry \u2014 high overfitting risk on a single facility's daily series",
+        "Harder to explain to non-technical stakeholders than SHAP-on-tabular",
+        "Heavier infra/maintenance cost"
+      ],
+      "computational_cost": "high",
+      "interpretability": "low (LSTM) to moderate (TFT)",
+      "data_requirements": "multi-year and/or multi-facility pooled history strongly recommended before considering this family"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "run_id": "2884a868b34e",
+  "model_name": "xgboost",
+  "category": "machine_learning",
+  "params": {
+    "objective": "reg:squarederror",
+    "base_score": null,
+    "booster": null,
+    "callbacks": null,
+    "colsample_bylevel": null,
+    "colsample_bynode": null,
+    "colsample_bytree": null,
+    "device": null,
+    "early_stopping_rounds": null,
+    "enable_categorical": true,
+    "eval_metric": null,
+    "feature_types": null,
+    "feature_weights": null,
+    "gamma": null,
+    "grow_policy": null,
+    "importance_type": null,
+    "interaction_constraints": null,
+    "learning_rate": 0.027010527749605478,
+    "max_bin": null,
+    "max_cat_threshold": null,
+    "max_cat_to_onehot": null,
+    "max_delta_step": null,
+    "max_depth": 4,
+    "max_leaves": null,
+    "min_child_weight": null,
+    "missing": NaN,
+    "monotone_constraints": null,
+    "multi_strategy": null,
+    "n_estimators": 142,
+    "n_jobs": -1,
+    "num_parallel_tree": null,
+    "random_state": 42,
+    "reg_alpha": null,
+    "reg_lambda": null,
+    "sampling_method": null,
+    "scale_pos_weight": null,
+    "subsample": 0.7465447373174767,
+    "tree_method": null,
+    "validate_parameters": null,
+    "verbosity": 0
+  },
+  "validation_result": {
+    "model_name": "xgboost",
+    "category": "machine_learning",
+    "horizon_results": {
+      "7": {
+        "horizon": 7,
+        "metrics": {
+          "mae": 3.5275,
+          "rmse": 4.2862,
+          "mape": 8.8056,
+          "mape_unreliable_reason": null,
+          "smape": 8.753,
+          "r_squared": 0.7752,
+          "training_time_seconds": 0.53703,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.3085
+      },
+      "14": {
+        "horizon": 14,
+        "metrics": {
+          "mae": 3.8941,
+          "rmse": 5.0828,
+          "mape": 9.8467,
+          "mape_unreliable_reason": null,
+          "smape": 9.6824,
+          "r_squared": 0.6971,
+          "training_time_seconds": 0.53703,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.2096
+      },
+      "30": {
+        "horizon": 30,
+        "metrics": {
+          "mae": 3.8556,
+          "rmse": 4.9503,
+          "mape": 10.2977,
+          "mape_unreliable_reason": null,
+          "smape": 9.8813,
+          "r_squared": 0.6978,
+          "training_time_seconds": 0.53703,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.1561
+      }
+    },
+    "total_training_time_seconds": 4.2962,
+    "n_folds_attempted": 8,
+    "n_folds_succeeded": 8,
+    "failure_reasons": []
+  },
+  "mlflow_run_id": "a1a14a0dc48e48f6a007594c9d0584f7",
+  "dataset_version": "3ffbc60e1b-2026-07-18",
+  "feature_version": "67ca844c23-2026-07-18",
+  "created_at": "2026-07-19T15:18:01.791977+00:00"
+}

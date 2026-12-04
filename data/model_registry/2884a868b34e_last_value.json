@@ -1,0 +1,65 @@
+{
+  "run_id": "2884a868b34e",
+  "model_name": "last_value",
+  "category": "baseline",
+  "params": {},
+  "validation_result": {
+    "model_name": "last_value",
+    "category": "baseline",
+    "horizon_results": {
+      "7": {
+        "horizon": 7,
+        "metrics": {
+          "mae": 11.1964,
+          "rmse": 14.1036,
+          "mape": 28.461,
+          "mape_unreliable_reason": null,
+          "smape": 29.2599,
+          "r_squared": null,
+          "training_time_seconds": 2e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.4065
+      },
+      "14": {
+        "horizon": 14,
+        "metrics": {
+          "mae": 11.6071,
+          "rmse": 14.5006,
+          "mape": 29.4705,
+          "mape_unreliable_reason": null,
+          "smape": 30.1018,
+          "r_squared": null,
+          "training_time_seconds": 2e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.3825
+      },
+      "30": {
+        "horizon": 30,
+        "metrics": {
+          "mae": 11.6625,
+          "rmse": 14.2687,
+          "mape": 30.404,
+          "mape_unreliable_reason": null,
+          "smape": 30.448,
+          "r_squared": null,
+          "training_time_seconds": 2e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.3382
+      }
+    },
+    "total_training_time_seconds": 0.0002,
+    "n_folds_attempted": 8,
+    "n_folds_succeeded": 8,
+    "failure_reasons": []
+  },
+  "mlflow_run_id": "5b5e83b4606b4b7cbeec81f03626e211",
+  "dataset_version": "3ffbc60e1b-2026-07-18",
+  "feature_version": "67ca844c23-2026-07-18",
+  "created_at": "2026-07-19T15:17:59.640317+00:00"
+}

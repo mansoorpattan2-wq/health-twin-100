@@ -1,0 +1,72 @@
+{
+  "run_id": "2884a868b34e",
+  "model_name": "catboost",
+  "category": "machine_learning",
+  "params": {
+    "iterations": 156,
+    "learning_rate": 0.2708160864249968,
+    "depth": 3,
+    "loss_function": "RMSE",
+    "verbose": false,
+    "random_state": 42
+  },
+  "validation_result": {
+    "model_name": "catboost",
+    "category": "machine_learning",
+    "horizon_results": {
+      "7": {
+        "horizon": 7,
+        "metrics": {
+          "mae": 3.7056,
+          "rmse": 4.6217,
+          "mape": 9.4527,
+          "mape_unreliable_reason": null,
+          "smape": 9.3118,
+          "r_squared": 0.7386,
+          "training_time_seconds": 0.57075,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.3265
+      },
+      "14": {
+        "horizon": 14,
+        "metrics": {
+          "mae": 3.9978,
+          "rmse": 5.0773,
+          "mape": 10.1174,
+          "mape_unreliable_reason": null,
+          "smape": 9.8964,
+          "r_squared": 0.6977,
+          "training_time_seconds": 0.57075,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.1645
+      },
+      "30": {
+        "horizon": 30,
+        "metrics": {
+          "mae": 4.0824,
+          "rmse": 5.2608,
+          "mape": 10.9424,
+          "mape_unreliable_reason": null,
+          "smape": 10.4157,
+          "r_squared": 0.6587,
+          "training_time_seconds": 0.57075,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.1363
+      }
+    },
+    "total_training_time_seconds": 4.566,
+    "n_folds_attempted": 8,
+    "n_folds_succeeded": 8,
+    "failure_reasons": []
+  },
+  "mlflow_run_id": "c520aae186f7439bbf782cdd774022e5",
+  "dataset_version": "3ffbc60e1b-2026-07-18",
+  "feature_version": "67ca844c23-2026-07-18",
+  "created_at": "2026-07-19T15:18:02.303703+00:00"
+}

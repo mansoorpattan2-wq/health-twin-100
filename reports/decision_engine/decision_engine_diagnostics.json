@@ -1,0 +1,230 @@
+{
+  "capacity_report": {
+    "current_occupancy_pct": 0.6502,
+    "available_capacity_beds": 20.99,
+    "capacity_buffer_pct": 0.3498,
+    "rolling_trend_direction": "rising",
+    "rolling_trend_slope": 0.00586,
+    "expected_stress_days": [],
+    "peak_forecast_occupancy_pct": 0.7274,
+    "peak_forecast_date": "2025-02-09",
+    "capacity_status": "normal",
+    "capacity_health_score": 0.9024,
+    "health_subscores": {
+      "current_headroom": 1.0,
+      "forecast_headroom": 1.0,
+      "trend_stability": 0.7071
+    },
+    "operational_summary": "Capacity is NORMAL: current 65.0%, forecast peak 72.7%; trend is rising."
+  },
+  "risk_report": {
+    "overall_score": 0.267,
+    "overall_level": "moderate",
+    "dimensions": [
+      {
+        "name": "capacity_risk",
+        "score": 0.0976,
+        "level": "low",
+        "evidence": {
+          "capacity_health_score": 0.9024
+        }
+      },
+      {
+        "name": "forecast_risk",
+        "score": 0.2885,
+        "level": "moderate",
+        "evidence": {
+          "interval_width_ratio": 0.2885
+        }
+      },
+      {
+        "name": "operational_risk",
+        "score": 0.9,
+        "level": "critical",
+        "evidence": {
+          "drift_severity": "significant"
+        }
+      },
+      {
+        "name": "staffing_risk",
+        "score": 0.0,
+        "level": "low",
+        "evidence": {
+          "staffing_shortfall_ratio": -0.0907
+        }
+      },
+      {
+        "name": "resource_risk",
+        "score": 0.0,
+        "level": "low",
+        "evidence": {
+          "resource_shortfall_ratio": -0.0907
+        }
+      },
+      {
+        "name": "prediction_uncertainty",
+        "score": 0.3033,
+        "level": "moderate",
+        "evidence": {
+          "prediction_stability_cv": 0.3033
+        }
+      }
+    ],
+    "narrative": "Overall risk is MODERATE, driven most by operational_risk (critical, score=0.90). Evidence: {'drift_severity': 'significant'}."
+  },
+  "resource_plan": {
+    "projections": [
+      {
+        "resource_type": "medical_staff_nurses",
+        "current_assumed_count": 12.0,
+        "peak_projected_need": 10.91,
+        "peak_date": "2025-02-09",
+        "shortfall": -1.09,
+        "shortfall_ratio": -0.0907,
+        "recommendation": "Current medical_staff_nurses allocation is adequate for projected need"
+      },
+      {
+        "resource_type": "case_workers",
+        "current_assumed_count": 4.0,
+        "peak_projected_need": 3.64,
+        "peak_date": "2025-02-09",
+        "shortfall": -0.36,
+        "shortfall_ratio": -0.0907,
+        "recommendation": "Current case_workers allocation is adequate for projected need"
+      },
+      {
+        "resource_type": "support_staff",
+        "current_assumed_count": 6.0,
+        "peak_projected_need": 5.46,
+        "peak_date": "2025-02-09",
+        "shortfall": -0.54,
+        "shortfall_ratio": -0.0907,
+        "recommendation": "Current support_staff allocation is adequate for projected need"
+      },
+      {
+        "resource_type": "beds",
+        "current_assumed_count": 60,
+        "peak_projected_need": 43.64,
+        "peak_date": "2025-02-09",
+        "shortfall": -16.36,
+        "shortfall_ratio": -0.2726,
+        "recommendation": "Current beds allocation exceeds projected need by 27.3% \u2014 no action needed"
+      }
+    ],
+    "max_shortfall_ratio": -0.0907,
+    "narrative": "No resource shortages projected within the forecast horizon at current staffing/bed assumptions."
+  },
+  "alerts": [
+    {
+      "alert_type": "admission_surge_detected",
+      "severity": "warning",
+      "message": "Admissions forecast to rise 24.5% above historical average, peaking at 54.0 on 2025-02-07.",
+      "evidence": {
+        "relative_increase": 0.2452,
+        "peak_date": "2025-02-07",
+        "historical_mean": 43.36
+      },
+      "recommended_action": "Verify staffing coverage for the peak date; consider pre-positioning additional resources."
+    },
+    {
+      "alert_type": "feature_drift_detected",
+      "severity": "warning",
+      "message": "119 feature(s) show significant distributional drift versus earlier history.",
+      "evidence": {
+        "n_significant_feature_drifts": 119
+      },
+      "recommended_action": "Review Phase 5's drift report; consider retraining the champion/challenger models."
+    },
+    {
+      "alert_type": "prediction_drift_detected",
+      "severity": "critical",
+      "message": "Model output distribution has shifted significantly between early and late history.",
+      "evidence": {
+        "prediction_drift_severity": "significant"
+      },
+      "recommended_action": "Schedule a model review; do not increase reliance on this forecast until reviewed."
+    }
+  ],
+  "prioritized_recommendations": [
+    {
+      "recommendation": {
+        "action": "review_model",
+        "reason": "operational_risk rated CRITICAL even though overall composite risk is moderate \u2014 an individually critical dimension should not be averaged away by other low-risk dimensions.",
+        "evidence": {
+          "operational_risk": {
+            "drift_severity": "significant"
+          }
+        },
+        "confidence": 0.7,
+        "expected_impact": "Ensures a critical individual risk factor (e.g. significant drift) is not silently masked by an otherwise-moderate overall score.",
+        "severity": "critical"
+      },
+      "priority_score": 77.75,
+      "criticality": "urgent",
+      "execution_timeline": "Immediate (within 24-48 hours)"
+    }
+  ],
+  "confidence_report": {
+    "decision_confidence_score": 71.55,
+    "reliability_level": "Reliable \u2014 recommendations are actionable with routine review",
+    "component_scores": {
+      "forecast_confidence": 0.7115,
+      "trust_score": 0.8061,
+      "interval_width": 0.7115,
+      "drift": 0.2,
+      "data_quality": 0.9968,
+      "explainability_stability": 0.9969
+    },
+    "narrative": "Decision Confidence is 71.5/100 (Reliable \u2014 recommendations are actionable with routine review). The weakest contributing factor is drift (20.0%) \u2014 improving this would raise confidence in this decision cycle's recommendations the most."
+  },
+  "policy_evaluations": [
+    {
+      "policy_name": "capacity_threshold_policy",
+      "triggered": false,
+      "condition_description": "If capacity utilization exceeds the configured stress threshold",
+      "action_required": "Escalate to facility director and activate capacity contingency plan.",
+      "evidence": {
+        "capacity_utilization": 0.6502,
+        "threshold": 0.85
+      }
+    },
+    {
+      "policy_name": "confidence_floor_policy",
+      "triggered": false,
+      "condition_description": "If Decision Confidence Score drops below the autonomy floor",
+      "action_required": "Require human sign-off before acting on any recommendation this cycle.",
+      "evidence": {
+        "decision_confidence_score": 71.55,
+        "threshold": 70.0
+      }
+    },
+    {
+      "policy_name": "drift_review_policy",
+      "triggered": true,
+      "condition_description": "If significant prediction drift is detected",
+      "action_required": "Suspend automated recommendation delivery pending model review.",
+      "evidence": {
+        "prediction_drift_severity": "significant"
+      }
+    },
+    {
+      "policy_name": "staffing_shortage_policy",
+      "triggered": false,
+      "condition_description": "If a staffing shortage is predicted above the configured threshold",
+      "action_required": "Notify staffing coordinator and initiate the shortage response plan.",
+      "evidence": {
+        "staffing_shortfall_ratio": -0.0907,
+        "threshold": 0.1
+      }
+    }
+  ],
+  "triggered_scenarios": [
+    {
+      "scenario_name": "admissions_increase",
+      "description": "Admissions are trending +22.2% above historical average.",
+      "evidence": {
+        "relative_change": 0.2222
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+# Feature Validation Report
+
+- Total features checked: 183
+- Errors: 0
+- Warnings: 1
+
+## Issues
+
+- **[WARNING] constant_feature** (`is_holiday`) — Feature has a single unique value — carries no information for a model
+- **[INFO] high_correlation** (`admissions_rolling_14_std`) — Correlation 0.986 with 'admissions_rolling_14_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`admissions_rolling_30_mean`) — Correlation 0.981 with 'admissions_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`admissions_rolling_30_std`) — Correlation 0.995 with 'admissions_rolling_30_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_rolling_7_std`) — Correlation 0.988 with 'discharges_rolling_7_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_rolling_14_std`) — Correlation 0.995 with 'discharges_rolling_14_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_rolling_30_mean`) — Correlation 0.981 with 'discharges_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_rolling_30_std`) — Correlation 0.998 with 'discharges_rolling_30_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`transfers_rolling_7_std`) — Correlation 0.982 with 'transfers_rolling_7_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`transfers_rolling_14_std`) — Correlation 0.992 with 'transfers_rolling_14_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`transfers_rolling_30_std`) — Correlation 0.996 with 'transfers_rolling_30_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_mean`) — Correlation 0.982 with 'occupancy_rate_rolling_7_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_mean`) — Correlation 0.983 with 'occupancy_rate_rolling_7_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_mean`) — Correlation 0.986 with 'occupancy_rate_rolling_7_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_mean`) — Correlation 0.986 with 'occupancy_rate_rolling_14_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_mean`) — Correlation 0.994 with 'occupancy_rate_ewma_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_median`) — Correlation 0.994 with 'occupancy_rate_rolling_7_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_median`) — Correlation 0.995 with 'occupancy_rate_rolling_7_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_median`) — Correlation 0.984 with 'occupancy_rate_rolling_14_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_median`) — Correlation 0.991 with 'occupancy_rate_rolling_14_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_median`) — Correlation 0.988 with 'occupancy_rate_rolling_14_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_median`) — Correlation 0.990 with 'occupancy_rate_rolling_14_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_median`) — Correlation 0.982 with 'day_of_year_sin' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_std`) — Correlation 0.990 with 'occupancy_rate_rolling_7_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q25`) — Correlation 0.992 with 'occupancy_rate_rolling_7_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q25`) — Correlation 0.983 with 'occupancy_rate_rolling_14_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q25`) — Correlation 0.989 with 'occupancy_rate_rolling_14_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q25`) — Correlation 0.989 with 'occupancy_rate_rolling_14_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q25`) — Correlation 0.988 with 'occupancy_rate_rolling_14_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q25`) — Correlation 0.981 with 'occupancy_rate_ewma_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q25`) — Correlation 0.982 with 'day_of_year_sin' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q75`) — Correlation 0.988 with 'occupancy_rate_rolling_14_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q75`) — Correlation 0.991 with 'occupancy_rate_rolling_14_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q75`) — Correlation 0.988 with 'occupancy_rate_rolling_14_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q75`) — Correlation 0.993 with 'occupancy_rate_rolling_14_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q75`) — Correlation 0.983 with 'occupancy_rate_ewma_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_7_q75`) — Correlation 0.984 with 'day_of_year_sin' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_mean`) — Correlation 0.992 with 'occupancy_rate_rolling_14_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_mean`) — Correlation 0.990 with 'occupancy_rate_rolling_14_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_mean`) — Correlation 0.993 with 'occupancy_rate_rolling_14_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_mean`) — Correlation 0.984 with 'occupancy_rate_rolling_30_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_mean`) — Correlation 0.986 with 'occupancy_rate_ewma_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_mean`) — Correlation 0.988 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_median`) — Correlation 0.996 with 'occupancy_rate_rolling_14_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_median`) — Correlation 0.997 with 'occupancy_rate_rolling_14_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_median`) — Correlation 0.985 with 'occupancy_rate_rolling_30_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_median`) — Correlation 0.986 with 'occupancy_rate_rolling_30_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_median`) — Correlation 0.985 with 'occupancy_rate_rolling_30_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_median`) — Correlation 0.985 with 'occupancy_rate_rolling_30_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_median`) — Correlation 0.987 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_std`) — Correlation 0.994 with 'occupancy_rate_rolling_14_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q25`) — Correlation 0.994 with 'occupancy_rate_rolling_14_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q25`) — Correlation 0.985 with 'occupancy_rate_rolling_30_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q25`) — Correlation 0.986 with 'occupancy_rate_rolling_30_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q25`) — Correlation 0.986 with 'occupancy_rate_rolling_30_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q25`) — Correlation 0.985 with 'occupancy_rate_rolling_30_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q25`) — Correlation 0.987 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q75`) — Correlation 0.987 with 'occupancy_rate_rolling_30_mean' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q75`) — Correlation 0.985 with 'occupancy_rate_rolling_30_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q75`) — Correlation 0.984 with 'occupancy_rate_rolling_30_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q75`) — Correlation 0.986 with 'occupancy_rate_rolling_30_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_14_q75`) — Correlation 0.988 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_mean`) — Correlation 0.996 with 'occupancy_rate_rolling_30_median' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_mean`) — Correlation 0.996 with 'occupancy_rate_rolling_30_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_mean`) — Correlation 0.995 with 'occupancy_rate_rolling_30_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_mean`) — Correlation 0.998 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_median`) — Correlation 0.998 with 'occupancy_rate_rolling_30_q25' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_median`) — Correlation 0.997 with 'occupancy_rate_rolling_30_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_median`) — Correlation 0.996 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_std`) — Correlation 0.996 with 'occupancy_rate_rolling_30_var' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_q25`) — Correlation 0.995 with 'occupancy_rate_rolling_30_q75' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_q25`) — Correlation 0.995 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_rolling_30_q75`) — Correlation 0.994 with 'occupancy_rate_ewma_30' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`admissions_growth_rate_7`) — Correlation 1.000 with 'admissions_roc_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`admissions_momentum_7`) — Correlation 1.000 with 'admissions_diff_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`admissions_cumulative_sum`) — Correlation 1.000 with 'discharges_cumulative_sum' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`admissions_cumulative_sum`) — Correlation 0.999 with 'transfers_cumulative_sum' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`admissions_cumulative_sum`) — Correlation 0.998 with 'occupancy_rate_cumulative_sum' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_growth_rate_7`) — Correlation 1.000 with 'discharges_roc_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_momentum_7`) — Correlation 1.000 with 'discharges_diff_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_cumulative_sum`) — Correlation 0.999 with 'transfers_cumulative_sum' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`discharges_cumulative_sum`) — Correlation 0.999 with 'occupancy_rate_cumulative_sum' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`transfers_growth_rate_7`) — Correlation 1.000 with 'transfers_roc_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`transfers_momentum_7`) — Correlation 1.000 with 'transfers_diff_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`transfers_cumulative_sum`) — Correlation 0.995 with 'occupancy_rate_cumulative_sum' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_growth_rate_7`) — Correlation 1.000 with 'occupancy_rate_roc_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] high_correlation** (`occupancy_rate_momentum_7`) — Correlation 1.000 with 'occupancy_rate_diff_7' exceeds threshold 0.98 — candidate for redundancy removal
+- **[INFO] variance_threshold** (`is_holiday`) — Variance 0.00e+00 is below the configured minimum (1.00e-08) — a candidate for removal by the selector

@@ -1,0 +1,4026 @@
+{
+  "simulation_results": {
+    "baseline": {
+      "scenario": {
+        "name": "baseline",
+        "description": "No changes applied \u2014 current operational trajectory.",
+        "admissions_multiplier": 1.0,
+        "discharges_multiplier": 1.0,
+        "occupancy_delta": 0.0,
+        "bed_capacity_delta": 0,
+        "nurse_delta": 0.0,
+        "case_worker_delta": 0.0,
+        "support_staff_delta": 0.0,
+        "budget_ceiling": null,
+        "emergency_event": false,
+        "holiday_dates": [],
+        "policy_overrides": {},
+        "created_at": "2026-07-26T09:51:10.600521+00:00"
+      },
+      "admissions_forecast": {
+        "metric": "admissions",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0
+        ],
+        "lower_bound": [
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284
+        ],
+        "upper_bound": [
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 43.3649,
+        "historical_std": 9.1564
+      },
+      "discharges_forecast": {
+        "metric": "discharges",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0
+        ],
+        "lower_bound": [
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898
+        ],
+        "upper_bound": [
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 41.1465,
+        "historical_std": 9.086
+      },
+      "occupancy_forecast": {
+        "metric": "occupancy_rate",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825
+        ],
+        "lower_bound": [
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718
+        ],
+        "upper_bound": [
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 0.5998,
+        "historical_std": 0.1207
+      },
+      "effective_bed_capacity": 60,
+      "capacity_report": {
+        "current_occupancy_pct": 0.6502,
+        "available_capacity_beds": 20.99,
+        "capacity_buffer_pct": 0.3498,
+        "rolling_trend_direction": "rising",
+        "rolling_trend_slope": 0.00586,
+        "expected_stress_days": [],
+        "peak_forecast_occupancy_pct": 0.7274,
+        "peak_forecast_date": "2025-02-09",
+        "capacity_status": "normal",
+        "capacity_health_score": 0.9024,
+        "health_subscores": {
+          "current_headroom": 1.0,
+          "forecast_headroom": 1.0,
+          "trend_stability": 0.7071
+        },
+        "operational_summary": "Capacity is NORMAL: current 65.0%, forecast peak 72.7%; trend is rising."
+      },
+      "risk_report": {
+        "overall_score": 0.267,
+        "overall_level": "moderate",
+        "dimensions": [
+          {
+            "name": "capacity_risk",
+            "score": 0.0976,
+            "level": "low",
+            "evidence": {
+              "capacity_health_score": 0.9024
+            }
+          },
+          {
+            "name": "forecast_risk",
+            "score": 0.2885,
+            "level": "moderate",
+            "evidence": {
+              "interval_width_ratio": 0.2885
+            }
+          },
+          {
+            "name": "operational_risk",
+            "score": 0.9,
+            "level": "critical",
+            "evidence": {
+              "drift_severity": "significant"
+            }
+          },
+          {
+            "name": "staffing_risk",
+            "score": 0.0,
+            "level": "low",
+            "evidence": {
+              "staffing_shortfall_ratio": -0.0907
+            }
+          },
+          {
+            "name": "resource_risk",
+            "score": 0.0,
+            "level": "low",
+            "evidence": {
+              "resource_shortfall_ratio": -0.0907
+            }
+          },
+          {
+            "name": "prediction_uncertainty",
+            "score": 0.3033,
+            "level": "moderate",
+            "evidence": {
+              "prediction_stability_cv": 0.3033
+            }
+          }
+        ],
+        "narrative": "Overall risk is MODERATE, driven most by operational_risk (critical, score=0.90). Evidence: {'drift_severity': 'significant'}."
+      },
+      "resource_plan": {
+        "projections": [
+          {
+            "resource_type": "medical_staff_nurses",
+            "current_assumed_count": 12.0,
+            "peak_projected_need": 10.91,
+            "peak_date": "2025-02-09",
+            "shortfall": -1.09,
+            "shortfall_ratio": -0.0907,
+            "recommendation": "Current medical_staff_nurses allocation is adequate for projected need"
+          },
+          {
+            "resource_type": "case_workers",
+            "current_assumed_count": 4.0,
+            "peak_projected_need": 3.64,
+            "peak_date": "2025-02-09",
+            "shortfall": -0.36,
+            "shortfall_ratio": -0.0907,
+            "recommendation": "Current case_workers allocation is adequate for projected need"
+          },
+          {
+            "resource_type": "support_staff",
+            "current_assumed_count": 6.0,
+            "peak_projected_need": 5.46,
+            "peak_date": "2025-02-09",
+            "shortfall": -0.54,
+            "shortfall_ratio": -0.0907,
+            "recommendation": "Current support_staff allocation is adequate for projected need"
+          },
+          {
+            "resource_type": "beds",
+            "current_assumed_count": 60,
+            "peak_projected_need": 43.64,
+            "peak_date": "2025-02-09",
+            "shortfall": -16.36,
+            "shortfall_ratio": -0.2726,
+            "recommendation": "Current beds allocation exceeds projected need by 27.3% \u2014 no action needed"
+          }
+        ],
+        "max_shortfall_ratio": -0.0907,
+        "narrative": "No resource shortages projected within the forecast horizon at current staffing/bed assumptions."
+      },
+      "triggered_scenarios": [
+        {
+          "scenario_name": "admissions_increase",
+          "description": "Admissions are trending +22.2% above historical average.",
+          "evidence": {
+            "relative_change": 0.2222
+          }
+        }
+      ],
+      "alerts": [
+        {
+          "alert_type": "admission_surge_detected",
+          "severity": "warning",
+          "message": "Admissions forecast to rise 24.5% above historical average, peaking at 54.0 on 2025-02-07.",
+          "evidence": {
+            "relative_increase": 0.2452,
+            "peak_date": "2025-02-07",
+            "historical_mean": 43.36
+          },
+          "recommended_action": "Verify staffing coverage for the peak date; consider pre-positioning additional resources."
+        },
+        {
+          "alert_type": "feature_drift_detected",
+          "severity": "warning",
+          "message": "119 feature(s) show significant distributional drift versus earlier history.",
+          "evidence": {
+            "n_significant_feature_drifts": 119
+          },
+          "recommended_action": "Review Phase 5's drift report; consider retraining the champion/challenger models."
+        },
+        {
+          "alert_type": "prediction_drift_detected",
+          "severity": "critical",
+          "message": "Model output distribution has shifted significantly between early and late history.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          },
+          "recommended_action": "Schedule a model review; do not increase reliance on this forecast until reviewed."
+        }
+      ],
+      "prioritized_recommendations": [
+        {
+          "recommendation": {
+            "action": "review_model",
+            "reason": "operational_risk rated CRITICAL even though overall composite risk is moderate \u2014 an individually critical dimension should not be averaged away by other low-risk dimensions.",
+            "evidence": {
+              "operational_risk": {
+                "drift_severity": "significant"
+              }
+            },
+            "confidence": 0.7,
+            "expected_impact": "Ensures a critical individual risk factor (e.g. significant drift) is not silently masked by an otherwise-moderate overall score.",
+            "severity": "critical"
+          },
+          "priority_score": 77.75,
+          "criticality": "urgent",
+          "execution_timeline": "Immediate (within 24-48 hours)"
+        }
+      ],
+      "confidence_report": {
+        "decision_confidence_score": 71.55,
+        "reliability_level": "Reliable \u2014 recommendations are actionable with routine review",
+        "component_scores": {
+          "forecast_confidence": 0.7115,
+          "trust_score": 0.8061,
+          "interval_width": 0.7115,
+          "drift": 0.2,
+          "data_quality": 0.9968,
+          "explainability_stability": 0.9969
+        },
+        "narrative": "Decision Confidence is 71.5/100 (Reliable \u2014 recommendations are actionable with routine review). The weakest contributing factor is drift (20.0%) \u2014 improving this would raise confidence in this decision cycle's recommendations the most."
+      },
+      "policy_evaluations": [
+        {
+          "policy_name": "capacity_threshold_policy",
+          "triggered": false,
+          "condition_description": "If capacity utilization exceeds the configured stress threshold",
+          "action_required": "Escalate to facility director and activate capacity contingency plan.",
+          "evidence": {
+            "capacity_utilization": 0.6502,
+            "threshold": 0.85
+          }
+        },
+        {
+          "policy_name": "confidence_floor_policy",
+          "triggered": false,
+          "condition_description": "If Decision Confidence Score drops below the autonomy floor",
+          "action_required": "Require human sign-off before acting on any recommendation this cycle.",
+          "evidence": {
+            "decision_confidence_score": 71.55,
+            "threshold": 70.0
+          }
+        },
+        {
+          "policy_name": "drift_review_policy",
+          "triggered": true,
+          "condition_description": "If significant prediction drift is detected",
+          "action_required": "Suspend automated recommendation delivery pending model review.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          }
+        },
+        {
+          "policy_name": "staffing_shortage_policy",
+          "triggered": false,
+          "condition_description": "If a staffing shortage is predicted above the configured threshold",
+          "action_required": "Notify staffing coordinator and initiate the shortage response plan.",
+          "evidence": {
+            "staffing_shortfall_ratio": -0.0907,
+            "threshold": 0.1
+          }
+        }
+      ]
+    },
+    "flu_season": {
+      "scenario": {
+        "name": "flu_season",
+        "description": "Seasonal flu surge - sustained admissions increase.",
+        "admissions_multiplier": 1.3,
+        "discharges_multiplier": 0.95,
+        "occupancy_delta": 0.0,
+        "bed_capacity_delta": 0,
+        "nurse_delta": 0.0,
+        "case_worker_delta": 0.0,
+        "support_staff_delta": 0.0,
+        "budget_ceiling": null,
+        "emergency_event": false,
+        "holiday_dates": [],
+        "policy_overrides": {},
+        "created_at": "2026-07-26T09:51:09.912297+00:00"
+      },
+      "admissions_forecast": {
+        "metric": "admissions",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          67.6,
+          68.9,
+          66.3,
+          70.2,
+          46.8,
+          48.1,
+          62.4,
+          67.6,
+          68.9,
+          66.3,
+          70.2,
+          46.8,
+          48.1,
+          62.4,
+          67.6,
+          68.9,
+          66.3,
+          70.2,
+          46.8,
+          48.1,
+          62.4,
+          67.6,
+          68.9,
+          66.3,
+          70.2,
+          46.8,
+          48.1,
+          62.4,
+          67.6,
+          68.9
+        ],
+        "lower_bound": [
+          58.667,
+          59.967,
+          57.367,
+          61.267,
+          37.867,
+          39.167,
+          53.467,
+          58.667,
+          59.967,
+          57.367,
+          61.267,
+          37.867,
+          39.167,
+          53.467,
+          58.667,
+          59.967,
+          57.367,
+          61.267,
+          37.867,
+          39.167,
+          53.467,
+          58.667,
+          59.967,
+          57.367,
+          61.267,
+          37.867,
+          39.167,
+          53.467,
+          58.667,
+          59.967
+        ],
+        "upper_bound": [
+          76.533,
+          77.833,
+          75.233,
+          79.133,
+          55.733,
+          57.033,
+          71.333,
+          76.533,
+          77.833,
+          75.233,
+          79.133,
+          55.733,
+          57.033,
+          71.333,
+          76.533,
+          77.833,
+          75.233,
+          79.133,
+          55.733,
+          57.033,
+          71.333,
+          76.533,
+          77.833,
+          75.233,
+          79.133,
+          55.733,
+          57.033,
+          71.333,
+          76.533,
+          77.833
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 43.3649,
+        "historical_std": 9.1564
+      },
+      "discharges_forecast": {
+        "metric": "discharges",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          48.45,
+          42.75,
+          45.6,
+          51.3,
+          35.15,
+          36.1,
+          43.7,
+          48.45,
+          42.75,
+          45.6,
+          51.3,
+          35.15,
+          36.1,
+          43.7,
+          48.45,
+          42.75,
+          45.6,
+          51.3,
+          35.15,
+          36.1,
+          43.7,
+          48.45,
+          42.75,
+          45.6,
+          51.3,
+          35.15,
+          36.1,
+          43.7,
+          48.45,
+          42.75
+        ],
+        "lower_bound": [
+          39.9853,
+          34.2853,
+          37.1353,
+          42.8353,
+          26.6853,
+          27.6353,
+          35.2353,
+          39.9853,
+          34.2853,
+          37.1353,
+          42.8353,
+          26.6853,
+          27.6353,
+          35.2353,
+          39.9853,
+          34.2853,
+          37.1353,
+          42.8353,
+          26.6853,
+          27.6353,
+          35.2353,
+          39.9853,
+          34.2853,
+          37.1353,
+          42.8353,
+          26.6853,
+          27.6353,
+          35.2353,
+          39.9853,
+          34.2853
+        ],
+        "upper_bound": [
+          56.9147,
+          51.2147,
+          54.0647,
+          59.7647,
+          43.6147,
+          44.5647,
+          52.1647,
+          56.9147,
+          51.2147,
+          54.0647,
+          59.7647,
+          43.6147,
+          44.5647,
+          52.1647,
+          56.9147,
+          51.2147,
+          54.0647,
+          59.7647,
+          43.6147,
+          44.5647,
+          52.1647,
+          56.9147,
+          51.2147,
+          54.0647,
+          59.7647,
+          43.6147,
+          44.5647,
+          52.1647,
+          56.9147,
+          51.2147
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 41.1465,
+        "historical_std": 9.086
+      },
+      "occupancy_forecast": {
+        "metric": "occupancy_rate",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          0.8854,
+          0.9339,
+          0.9401,
+          0.9378,
+          0.9375,
+          0.9954,
+          0.8897,
+          0.8854,
+          0.9339,
+          0.9401,
+          0.9378,
+          0.9375,
+          0.9954,
+          0.8897,
+          0.8854,
+          0.9339,
+          0.9401,
+          0.9378,
+          0.9375,
+          0.9954,
+          0.8897,
+          0.8854,
+          0.9339,
+          0.9401,
+          0.9378,
+          0.9375,
+          0.9954,
+          0.8897,
+          0.8854,
+          0.9339
+        ],
+        "lower_bound": [
+          0.7339,
+          0.7825,
+          0.7887,
+          0.7864,
+          0.7861,
+          0.844,
+          0.7383,
+          0.7339,
+          0.7825,
+          0.7887,
+          0.7864,
+          0.7861,
+          0.844,
+          0.7383,
+          0.7339,
+          0.7825,
+          0.7887,
+          0.7864,
+          0.7861,
+          0.844,
+          0.7383,
+          0.7339,
+          0.7825,
+          0.7887,
+          0.7864,
+          0.7861,
+          0.844,
+          0.7383,
+          0.7339,
+          0.7825
+        ],
+        "upper_bound": [
+          1.0368,
+          1.0854,
+          1.0915,
+          1.0892,
+          1.0889,
+          1.1468,
+          1.0412,
+          1.0368,
+          1.0854,
+          1.0915,
+          1.0892,
+          1.0889,
+          1.1468,
+          1.0412,
+          1.0368,
+          1.0854,
+          1.0915,
+          1.0892,
+          1.0889,
+          1.1468,
+          1.0412,
+          1.0368,
+          1.0854,
+          1.0915,
+          1.0892,
+          1.0889,
+          1.1468,
+          1.0412,
+          1.0368,
+          1.0854
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 0.5998,
+        "historical_std": 0.1207
+      },
+      "effective_bed_capacity": 60,
+      "capacity_report": {
+        "current_occupancy_pct": 0.6502,
+        "available_capacity_beds": 20.99,
+        "capacity_buffer_pct": 0.3498,
+        "rolling_trend_direction": "rising",
+        "rolling_trend_slope": 0.00586,
+        "expected_stress_days": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "peak_forecast_occupancy_pct": 0.9954,
+        "peak_forecast_date": "2025-02-09",
+        "capacity_status": "critical",
+        "capacity_health_score": 0.569,
+        "health_subscores": {
+          "current_headroom": 1.0,
+          "forecast_headroom": 0.0,
+          "trend_stability": 0.7071
+        },
+        "operational_summary": "Capacity is at CRITICAL risk: current occupancy 65.0%, forecast to reach 99.5% by 2025-02-09. The rising trend and 30 forecast day(s) above the warning threshold indicate immediate operational attention is needed."
+      },
+      "risk_report": {
+        "overall_score": 0.4581,
+        "overall_level": "moderate",
+        "dimensions": [
+          {
+            "name": "capacity_risk",
+            "score": 0.431,
+            "level": "moderate",
+            "evidence": {
+              "capacity_health_score": 0.569
+            }
+          },
+          {
+            "name": "forecast_risk",
+            "score": 0.3778,
+            "level": "moderate",
+            "evidence": {
+              "interval_width_ratio": 0.3778
+            }
+          },
+          {
+            "name": "operational_risk",
+            "score": 0.9,
+            "level": "critical",
+            "evidence": {
+              "drift_severity": "significant"
+            }
+          },
+          {
+            "name": "staffing_risk",
+            "score": 0.2442,
+            "level": "low",
+            "evidence": {
+              "staffing_shortfall_ratio": 0.2442
+            }
+          },
+          {
+            "name": "resource_risk",
+            "score": 0.2442,
+            "level": "low",
+            "evidence": {
+              "resource_shortfall_ratio": 0.2442
+            }
+          },
+          {
+            "name": "prediction_uncertainty",
+            "score": 0.3033,
+            "level": "moderate",
+            "evidence": {
+              "prediction_stability_cv": 0.3033
+            }
+          }
+        ],
+        "narrative": "Overall risk is MODERATE, driven most by operational_risk (critical, score=0.90). Evidence: {'drift_severity': 'significant'}."
+      },
+      "resource_plan": {
+        "projections": [
+          {
+            "resource_type": "medical_staff_nurses",
+            "current_assumed_count": 12.0,
+            "peak_projected_need": 14.93,
+            "peak_date": "2025-02-09",
+            "shortfall": 2.93,
+            "shortfall_ratio": 0.2442,
+            "recommendation": "Increase medical_staff_nurses allocation \u2014 projected need exceeds current by 24.4%"
+          },
+          {
+            "resource_type": "case_workers",
+            "current_assumed_count": 4.0,
+            "peak_projected_need": 4.98,
+            "peak_date": "2025-02-09",
+            "shortfall": 0.98,
+            "shortfall_ratio": 0.2442,
+            "recommendation": "Increase case_workers allocation \u2014 projected need exceeds current by 24.4%"
+          },
+          {
+            "resource_type": "support_staff",
+            "current_assumed_count": 6.0,
+            "peak_projected_need": 7.47,
+            "peak_date": "2025-02-09",
+            "shortfall": 1.47,
+            "shortfall_ratio": 0.2442,
+            "recommendation": "Increase support_staff allocation \u2014 projected need exceeds current by 24.4%"
+          },
+          {
+            "resource_type": "beds",
+            "current_assumed_count": 60,
+            "peak_projected_need": 59.72,
+            "peak_date": "2025-02-09",
+            "shortfall": -0.28,
+            "shortfall_ratio": -0.0046,
+            "recommendation": "Current beds allocation is adequate for projected need"
+          }
+        ],
+        "max_shortfall_ratio": 0.2442,
+        "narrative": "Projected shortfalls in: medical_staff_nurses, case_workers, support_staff. Largest relative shortfall: 24.4%."
+      },
+      "triggered_scenarios": [
+        {
+          "scenario_name": "admissions_increase",
+          "description": "Admissions are trending +58.9% above historical average.",
+          "evidence": {
+            "relative_change": 0.5888
+          }
+        },
+        {
+          "scenario_name": "resource_shortage",
+          "description": "Projected resource shortfall of +24.4% detected.",
+          "evidence": {
+            "max_shortfall_ratio": 0.2442
+          }
+        },
+        {
+          "scenario_name": "unexpected_surge",
+          "description": "Forecast peak admissions are +61.9% above historical average \u2014 a significant surge.",
+          "evidence": {
+            "peak_relative_change": 0.6188
+          }
+        }
+      ],
+      "alerts": [
+        {
+          "alert_type": "capacity_stress_expected",
+          "severity": "critical",
+          "message": "Capacity stress expected on 30 day(s) within the forecast horizon: 2025-02-04, 2025-02-05, 2025-02-06...",
+          "evidence": {
+            "stress_days": [
+              "2025-02-04",
+              "2025-02-05",
+              "2025-02-06",
+              "2025-02-07",
+              "2025-02-08",
+              "2025-02-09",
+              "2025-02-10",
+              "2025-02-11",
+              "2025-02-12",
+              "2025-02-13",
+              "2025-02-14",
+              "2025-02-15",
+              "2025-02-16",
+              "2025-02-17",
+              "2025-02-18",
+              "2025-02-19",
+              "2025-02-20",
+              "2025-02-21",
+              "2025-02-22",
+              "2025-02-23",
+              "2025-02-24",
+              "2025-02-25",
+              "2025-02-26",
+              "2025-02-27",
+              "2025-02-28",
+              "2025-03-01",
+              "2025-03-02",
+              "2025-03-03",
+              "2025-03-04",
+              "2025-03-05"
+            ],
+            "status": "critical"
+          },
+          "recommended_action": "Review staffing plan and consider activating overflow protocols ahead of the flagged date(s)."
+        },
+        {
+          "alert_type": "admission_surge_detected",
+          "severity": "warning",
+          "message": "Admissions forecast to rise 61.9% above historical average, peaking at 70.2 on 2025-02-07.",
+          "evidence": {
+            "relative_increase": 0.6188,
+            "peak_date": "2025-02-07",
+            "historical_mean": 43.36
+          },
+          "recommended_action": "Verify staffing coverage for the peak date; consider pre-positioning additional resources."
+        },
+        {
+          "alert_type": "feature_drift_detected",
+          "severity": "warning",
+          "message": "119 feature(s) show significant distributional drift versus earlier history.",
+          "evidence": {
+            "n_significant_feature_drifts": 119
+          },
+          "recommended_action": "Review Phase 5's drift report; consider retraining the champion/challenger models."
+        },
+        {
+          "alert_type": "prediction_drift_detected",
+          "severity": "critical",
+          "message": "Model output distribution has shifted significantly between early and late history.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          },
+          "recommended_action": "Schedule a model review; do not increase reliance on this forecast until reviewed."
+        }
+      ],
+      "prioritized_recommendations": [
+        {
+          "recommendation": {
+            "action": "review_model",
+            "reason": "operational_risk rated CRITICAL even though overall composite risk is moderate \u2014 an individually critical dimension should not be averaged away by other low-risk dimensions.",
+            "evidence": {
+              "operational_risk": {
+                "drift_severity": "significant"
+              }
+            },
+            "confidence": 0.7,
+            "expected_impact": "Ensures a critical individual risk factor (e.g. significant drift) is not silently masked by an otherwise-moderate overall score.",
+            "severity": "critical"
+          },
+          "priority_score": 77.75,
+          "criticality": "urgent",
+          "execution_timeline": "Immediate (within 24-48 hours)"
+        },
+        {
+          "recommendation": {
+            "action": "expand_capacity",
+            "reason": "Capacity status is critical, indicating occupancy at or near operational limits.",
+            "evidence": {
+              "capacity_status": "critical",
+              "overall_risk": "moderate"
+            },
+            "confidence": 0.85,
+            "expected_impact": "Reduces near-term risk of exceeding safe operating capacity.",
+            "severity": "critical"
+          },
+          "priority_score": 72.0,
+          "criticality": "urgent",
+          "execution_timeline": "Immediate (within 24-48 hours)"
+        },
+        {
+          "recommendation": {
+            "action": "prepare_overflow_plan",
+            "reason": "An unexpected admissions surge is forecast.",
+            "evidence": {
+              "peak_relative_change": 0.6188
+            },
+            "confidence": 0.8061,
+            "expected_impact": "Prepares the facility to absorb a surge without exceeding safe capacity.",
+            "severity": "high"
+          },
+          "priority_score": 62.59,
+          "criticality": "high",
+          "execution_timeline": "This week"
+        },
+        {
+          "recommendation": {
+            "action": "increase_staffing",
+            "reason": "Resource planning projects a 24.4% shortfall against current staffing assumptions.",
+            "evidence": {
+              "max_shortfall_ratio": 0.2442
+            },
+            "confidence": 0.8061,
+            "expected_impact": "Aligns staffing with projected patient load, reducing burnout and care-quality risk.",
+            "severity": "high"
+          },
+          "priority_score": 61.59,
+          "criticality": "high",
+          "execution_timeline": "This week"
+        }
+      ],
+      "confidence_report": {
+        "decision_confidence_score": 67.98,
+        "reliability_level": "Reliable \u2014 recommendations are actionable with routine review",
+        "component_scores": {
+          "forecast_confidence": 0.6222,
+          "trust_score": 0.8061,
+          "interval_width": 0.6222,
+          "drift": 0.2,
+          "data_quality": 0.9968,
+          "explainability_stability": 0.9969
+        },
+        "narrative": "Decision Confidence is 68.0/100 (Reliable \u2014 recommendations are actionable with routine review). The weakest contributing factor is drift (20.0%) \u2014 improving this would raise confidence in this decision cycle's recommendations the most."
+      },
+      "policy_evaluations": [
+        {
+          "policy_name": "capacity_threshold_policy",
+          "triggered": false,
+          "condition_description": "If capacity utilization exceeds the configured stress threshold",
+          "action_required": "Escalate to facility director and activate capacity contingency plan.",
+          "evidence": {
+            "capacity_utilization": 0.6502,
+            "threshold": 0.85
+          }
+        },
+        {
+          "policy_name": "confidence_floor_policy",
+          "triggered": true,
+          "condition_description": "If Decision Confidence Score drops below the autonomy floor",
+          "action_required": "Require human sign-off before acting on any recommendation this cycle.",
+          "evidence": {
+            "decision_confidence_score": 67.98,
+            "threshold": 70.0
+          }
+        },
+        {
+          "policy_name": "drift_review_policy",
+          "triggered": true,
+          "condition_description": "If significant prediction drift is detected",
+          "action_required": "Suspend automated recommendation delivery pending model review.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          }
+        },
+        {
+          "policy_name": "staffing_shortage_policy",
+          "triggered": true,
+          "condition_description": "If a staffing shortage is predicted above the configured threshold",
+          "action_required": "Notify staffing coordinator and initiate the shortage response plan.",
+          "evidence": {
+            "staffing_shortfall_ratio": 0.2442,
+            "threshold": 0.1
+          }
+        }
+      ]
+    },
+    "emergency_surge": {
+      "scenario": {
+        "name": "emergency_surge",
+        "description": "Sudden emergency surge event.",
+        "admissions_multiplier": 1.6,
+        "discharges_multiplier": 0.9,
+        "occupancy_delta": 0.0,
+        "bed_capacity_delta": 0,
+        "nurse_delta": 0.0,
+        "case_worker_delta": 0.0,
+        "support_staff_delta": 0.0,
+        "budget_ceiling": null,
+        "emergency_event": true,
+        "holiday_dates": [],
+        "policy_overrides": {},
+        "created_at": "2026-07-26T09:51:09.912311+00:00"
+      },
+      "admissions_forecast": {
+        "metric": "admissions",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          83.2,
+          84.8,
+          81.6,
+          86.4,
+          57.6,
+          59.2,
+          76.8,
+          83.2,
+          84.8,
+          81.6,
+          86.4,
+          57.6,
+          59.2,
+          76.8,
+          83.2,
+          84.8,
+          81.6,
+          86.4,
+          57.6,
+          59.2,
+          76.8,
+          83.2,
+          84.8,
+          81.6,
+          86.4,
+          57.6,
+          59.2,
+          76.8,
+          83.2,
+          84.8
+        ],
+        "lower_bound": [
+          72.2055,
+          73.8055,
+          70.6055,
+          75.4055,
+          46.6055,
+          48.2055,
+          65.8055,
+          72.2055,
+          73.8055,
+          70.6055,
+          75.4055,
+          46.6055,
+          48.2055,
+          65.8055,
+          72.2055,
+          73.8055,
+          70.6055,
+          75.4055,
+          46.6055,
+          48.2055,
+          65.8055,
+          72.2055,
+          73.8055,
+          70.6055,
+          75.4055,
+          46.6055,
+          48.2055,
+          65.8055,
+          72.2055,
+          73.8055
+        ],
+        "upper_bound": [
+          94.1945,
+          95.7945,
+          92.5945,
+          97.3945,
+          68.5945,
+          70.1945,
+          87.7945,
+          94.1945,
+          95.7945,
+          92.5945,
+          97.3945,
+          68.5945,
+          70.1945,
+          87.7945,
+          94.1945,
+          95.7945,
+          92.5945,
+          97.3945,
+          68.5945,
+          70.1945,
+          87.7945,
+          94.1945,
+          95.7945,
+          92.5945,
+          97.3945,
+          68.5945,
+          70.1945,
+          87.7945,
+          94.1945,
+          95.7945
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 43.3649,
+        "historical_std": 9.1564
+      },
+      "discharges_forecast": {
+        "metric": "discharges",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          45.9,
+          40.5,
+          43.2,
+          48.6,
+          33.3,
+          34.2,
+          41.4,
+          45.9,
+          40.5,
+          43.2,
+          48.6,
+          33.3,
+          34.2,
+          41.4,
+          45.9,
+          40.5,
+          43.2,
+          48.6,
+          33.3,
+          34.2,
+          41.4,
+          45.9,
+          40.5,
+          43.2,
+          48.6,
+          33.3,
+          34.2,
+          41.4,
+          45.9,
+          40.5
+        ],
+        "lower_bound": [
+          37.8808,
+          32.4808,
+          35.1808,
+          40.5808,
+          25.2808,
+          26.1808,
+          33.3808,
+          37.8808,
+          32.4808,
+          35.1808,
+          40.5808,
+          25.2808,
+          26.1808,
+          33.3808,
+          37.8808,
+          32.4808,
+          35.1808,
+          40.5808,
+          25.2808,
+          26.1808,
+          33.3808,
+          37.8808,
+          32.4808,
+          35.1808,
+          40.5808,
+          25.2808,
+          26.1808,
+          33.3808,
+          37.8808,
+          32.4808
+        ],
+        "upper_bound": [
+          53.9192,
+          48.5192,
+          51.2192,
+          56.6192,
+          41.3192,
+          42.2192,
+          49.4192,
+          53.9192,
+          48.5192,
+          51.2192,
+          56.6192,
+          41.3192,
+          42.2192,
+          49.4192,
+          53.9192,
+          48.5192,
+          51.2192,
+          56.6192,
+          41.3192,
+          42.2192,
+          49.4192,
+          53.9192,
+          48.5192,
+          51.2192,
+          56.6192,
+          41.3192,
+          42.2192,
+          49.4192,
+          53.9192,
+          48.5192
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 41.1465,
+        "historical_std": 9.086
+      },
+      "occupancy_forecast": {
+        "metric": "occupancy_rate",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          1.1502,
+          1.2133,
+          1.2213,
+          1.2183,
+          1.218,
+          1.2932,
+          1.1559,
+          1.1502,
+          1.2133,
+          1.2213,
+          1.2183,
+          1.218,
+          1.2932,
+          1.1559,
+          1.1502,
+          1.2133,
+          1.2213,
+          1.2183,
+          1.218,
+          1.2932,
+          1.1559,
+          1.1502,
+          1.2133,
+          1.2213,
+          1.2183,
+          1.218,
+          1.2932,
+          1.1559,
+          1.1502,
+          1.2133
+        ],
+        "lower_bound": [
+          0.9535,
+          1.0166,
+          1.0246,
+          1.0216,
+          1.0212,
+          1.0964,
+          0.9592,
+          0.9535,
+          1.0166,
+          1.0246,
+          1.0216,
+          1.0212,
+          1.0964,
+          0.9592,
+          0.9535,
+          1.0166,
+          1.0246,
+          1.0216,
+          1.0212,
+          1.0964,
+          0.9592,
+          0.9535,
+          1.0166,
+          1.0246,
+          1.0216,
+          1.0212,
+          1.0964,
+          0.9592,
+          0.9535,
+          1.0166
+        ],
+        "upper_bound": [
+          1.3469,
+          1.4101,
+          1.4181,
+          1.415,
+          1.4147,
+          1.4899,
+          1.3526,
+          1.3469,
+          1.4101,
+          1.4181,
+          1.415,
+          1.4147,
+          1.4899,
+          1.3526,
+          1.3469,
+          1.4101,
+          1.4181,
+          1.415,
+          1.4147,
+          1.4899,
+          1.3526,
+          1.3469,
+          1.4101,
+          1.4181,
+          1.415,
+          1.4147,
+          1.4899,
+          1.3526,
+          1.3469,
+          1.4101
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 0.5998,
+        "historical_std": 0.1207
+      },
+      "effective_bed_capacity": 60,
+      "capacity_report": {
+        "current_occupancy_pct": 0.6502,
+        "available_capacity_beds": 20.99,
+        "capacity_buffer_pct": 0.3498,
+        "rolling_trend_direction": "rising",
+        "rolling_trend_slope": 0.00586,
+        "expected_stress_days": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "peak_forecast_occupancy_pct": 1.2932,
+        "peak_forecast_date": "2025-02-09",
+        "capacity_status": "critical",
+        "capacity_health_score": 0.569,
+        "health_subscores": {
+          "current_headroom": 1.0,
+          "forecast_headroom": 0.0,
+          "trend_stability": 0.7071
+        },
+        "operational_summary": "Capacity is at CRITICAL risk: current occupancy 65.0%, forecast to reach 129.3% by 2025-02-09. The rising trend and 30 forecast day(s) above the warning threshold indicate immediate operational attention is needed."
+      },
+      "risk_report": {
+        "overall_score": 0.6488,
+        "overall_level": "high",
+        "dimensions": [
+          {
+            "name": "capacity_risk",
+            "score": 0.431,
+            "level": "moderate",
+            "evidence": {
+              "capacity_health_score": 0.569
+            }
+          },
+          {
+            "name": "forecast_risk",
+            "score": 0.773,
+            "level": "critical",
+            "evidence": {
+              "interval_width_ratio": 0.773
+            }
+          },
+          {
+            "name": "operational_risk",
+            "score": 0.9,
+            "level": "critical",
+            "evidence": {
+              "drift_severity": "significant"
+            }
+          },
+          {
+            "name": "staffing_risk",
+            "score": 0.6164,
+            "level": "high",
+            "evidence": {
+              "staffing_shortfall_ratio": 0.6164
+            }
+          },
+          {
+            "name": "resource_risk",
+            "score": 0.6164,
+            "level": "high",
+            "evidence": {
+              "resource_shortfall_ratio": 0.6164
+            }
+          },
+          {
+            "name": "prediction_uncertainty",
+            "score": 0.3033,
+            "level": "moderate",
+            "evidence": {
+              "prediction_stability_cv": 0.3033
+            }
+          }
+        ],
+        "narrative": "Overall risk is HIGH, driven most by operational_risk (critical, score=0.90). Evidence: {'drift_severity': 'significant'}."
+      },
+      "resource_plan": {
+        "projections": [
+          {
+            "resource_type": "medical_staff_nurses",
+            "current_assumed_count": 12.0,
+            "peak_projected_need": 19.4,
+            "peak_date": "2025-02-09",
+            "shortfall": 7.4,
+            "shortfall_ratio": 0.6164,
+            "recommendation": "Increase medical_staff_nurses allocation \u2014 projected need exceeds current by 61.6%"
+          },
+          {
+            "resource_type": "case_workers",
+            "current_assumed_count": 4.0,
+            "peak_projected_need": 6.47,
+            "peak_date": "2025-02-09",
+            "shortfall": 2.47,
+            "shortfall_ratio": 0.6164,
+            "recommendation": "Increase case_workers allocation \u2014 projected need exceeds current by 61.6%"
+          },
+          {
+            "resource_type": "support_staff",
+            "current_assumed_count": 6.0,
+            "peak_projected_need": 9.7,
+            "peak_date": "2025-02-09",
+            "shortfall": 3.7,
+            "shortfall_ratio": 0.6164,
+            "recommendation": "Increase support_staff allocation \u2014 projected need exceeds current by 61.6%"
+          },
+          {
+            "resource_type": "beds",
+            "current_assumed_count": 60,
+            "peak_projected_need": 77.59,
+            "peak_date": "2025-02-09",
+            "shortfall": 17.59,
+            "shortfall_ratio": 0.2932,
+            "recommendation": "Increase beds allocation \u2014 projected need exceeds current by 29.3%"
+          }
+        ],
+        "max_shortfall_ratio": 0.6164,
+        "narrative": "Projected shortfalls in: medical_staff_nurses, case_workers, support_staff, beds. Largest relative shortfall: 61.6%."
+      },
+      "triggered_scenarios": [
+        {
+          "scenario_name": "admissions_increase",
+          "description": "Admissions are trending +95.5% above historical average.",
+          "evidence": {
+            "relative_change": 0.9555
+          }
+        },
+        {
+          "scenario_name": "resource_shortage",
+          "description": "Projected resource shortfall of +61.6% detected.",
+          "evidence": {
+            "max_shortfall_ratio": 0.6164
+          }
+        },
+        {
+          "scenario_name": "unexpected_surge",
+          "description": "Forecast peak admissions are +99.2% above historical average \u2014 a significant surge.",
+          "evidence": {
+            "peak_relative_change": 0.9924
+          }
+        }
+      ],
+      "alerts": [
+        {
+          "alert_type": "capacity_stress_expected",
+          "severity": "critical",
+          "message": "Capacity stress expected on 30 day(s) within the forecast horizon: 2025-02-04, 2025-02-05, 2025-02-06...",
+          "evidence": {
+            "stress_days": [
+              "2025-02-04",
+              "2025-02-05",
+              "2025-02-06",
+              "2025-02-07",
+              "2025-02-08",
+              "2025-02-09",
+              "2025-02-10",
+              "2025-02-11",
+              "2025-02-12",
+              "2025-02-13",
+              "2025-02-14",
+              "2025-02-15",
+              "2025-02-16",
+              "2025-02-17",
+              "2025-02-18",
+              "2025-02-19",
+              "2025-02-20",
+              "2025-02-21",
+              "2025-02-22",
+              "2025-02-23",
+              "2025-02-24",
+              "2025-02-25",
+              "2025-02-26",
+              "2025-02-27",
+              "2025-02-28",
+              "2025-03-01",
+              "2025-03-02",
+              "2025-03-03",
+              "2025-03-04",
+              "2025-03-05"
+            ],
+            "status": "critical"
+          },
+          "recommended_action": "Review staffing plan and consider activating overflow protocols ahead of the flagged date(s)."
+        },
+        {
+          "alert_type": "admission_surge_detected",
+          "severity": "warning",
+          "message": "Admissions forecast to rise 99.2% above historical average, peaking at 86.4 on 2025-02-07.",
+          "evidence": {
+            "relative_increase": 0.9924,
+            "peak_date": "2025-02-07",
+            "historical_mean": 43.36
+          },
+          "recommended_action": "Verify staffing coverage for the peak date; consider pre-positioning additional resources."
+        },
+        {
+          "alert_type": "feature_drift_detected",
+          "severity": "warning",
+          "message": "119 feature(s) show significant distributional drift versus earlier history.",
+          "evidence": {
+            "n_significant_feature_drifts": 119
+          },
+          "recommended_action": "Review Phase 5's drift report; consider retraining the champion/challenger models."
+        },
+        {
+          "alert_type": "prediction_drift_detected",
+          "severity": "critical",
+          "message": "Model output distribution has shifted significantly between early and late history.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          },
+          "recommended_action": "Schedule a model review; do not increase reliance on this forecast until reviewed."
+        },
+        {
+          "alert_type": "emergency_event_simulated",
+          "severity": "critical",
+          "message": "Scenario 'emergency_surge' simulates an active emergency event.",
+          "evidence": {
+            "scenario": "emergency_surge"
+          },
+          "recommended_action": "Activate emergency response protocol and reassess staffing immediately."
+        }
+      ],
+      "prioritized_recommendations": [
+        {
+          "recommendation": {
+            "action": "expand_capacity",
+            "reason": "Capacity status is critical, indicating occupancy at or near operational limits.",
+            "evidence": {
+              "capacity_status": "critical",
+              "overall_risk": "high"
+            },
+            "confidence": 0.85,
+            "expected_impact": "Reduces near-term risk of exceeding safe operating capacity.",
+            "severity": "critical"
+          },
+          "priority_score": 72.0,
+          "criticality": "urgent",
+          "execution_timeline": "Immediate (within 24-48 hours)"
+        },
+        {
+          "recommendation": {
+            "action": "review_model",
+            "reason": "Overall risk is high, driven by Overall risk is HIGH, driven most by operational_risk (critical, score=0.90). Evidence: {'drift_severity': 'significant'}.",
+            "evidence": {
+              "overall_score": 0.6488
+            },
+            "confidence": 0.7,
+            "expected_impact": "Ensures decisions are not made on a degraded or drifting model without review.",
+            "severity": "high"
+          },
+          "priority_score": 64.0,
+          "criticality": "high",
+          "execution_timeline": "This week"
+        },
+        {
+          "recommendation": {
+            "action": "prepare_overflow_plan",
+            "reason": "An unexpected admissions surge is forecast.",
+            "evidence": {
+              "peak_relative_change": 0.9924
+            },
+            "confidence": 0.8061,
+            "expected_impact": "Prepares the facility to absorb a surge without exceeding safe capacity.",
+            "severity": "high"
+          },
+          "priority_score": 62.59,
+          "criticality": "high",
+          "execution_timeline": "This week"
+        },
+        {
+          "recommendation": {
+            "action": "increase_staffing",
+            "reason": "Resource planning projects a 61.6% shortfall against current staffing assumptions.",
+            "evidence": {
+              "max_shortfall_ratio": 0.6164
+            },
+            "confidence": 0.8061,
+            "expected_impact": "Aligns staffing with projected patient load, reducing burnout and care-quality risk.",
+            "severity": "high"
+          },
+          "priority_score": 61.59,
+          "criticality": "high",
+          "execution_timeline": "This week"
+        }
+      ],
+      "confidence_report": {
+        "decision_confidence_score": 52.17,
+        "reliability_level": "Low reliability \u2014 recommendations should be treated as advisory only, pending review",
+        "component_scores": {
+          "forecast_confidence": 0.227,
+          "trust_score": 0.8061,
+          "interval_width": 0.227,
+          "drift": 0.2,
+          "data_quality": 0.9968,
+          "explainability_stability": 0.9969
+        },
+        "narrative": "Decision Confidence is 52.2/100 (Low reliability \u2014 recommendations should be treated as advisory only, pending review). The weakest contributing factor is drift (20.0%) \u2014 improving this would raise confidence in this decision cycle's recommendations the most."
+      },
+      "policy_evaluations": [
+        {
+          "policy_name": "capacity_threshold_policy",
+          "triggered": false,
+          "condition_description": "If capacity utilization exceeds the configured stress threshold",
+          "action_required": "Escalate to facility director and activate capacity contingency plan.",
+          "evidence": {
+            "capacity_utilization": 0.6502,
+            "threshold": 0.85
+          }
+        },
+        {
+          "policy_name": "confidence_floor_policy",
+          "triggered": true,
+          "condition_description": "If Decision Confidence Score drops below the autonomy floor",
+          "action_required": "Require human sign-off before acting on any recommendation this cycle.",
+          "evidence": {
+            "decision_confidence_score": 52.17,
+            "threshold": 70.0
+          }
+        },
+        {
+          "policy_name": "drift_review_policy",
+          "triggered": true,
+          "condition_description": "If significant prediction drift is detected",
+          "action_required": "Suspend automated recommendation delivery pending model review.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          }
+        },
+        {
+          "policy_name": "staffing_shortage_policy",
+          "triggered": true,
+          "condition_description": "If a staffing shortage is predicted above the configured threshold",
+          "action_required": "Notify staffing coordinator and initiate the shortage response plan.",
+          "evidence": {
+            "staffing_shortfall_ratio": 0.6164,
+            "threshold": 0.1
+          }
+        }
+      ]
+    },
+    "resource_expansion": {
+      "scenario": {
+        "name": "resource_expansion",
+        "description": "Facility expands bed capacity and staffing.",
+        "admissions_multiplier": 1.0,
+        "discharges_multiplier": 1.0,
+        "occupancy_delta": 0.0,
+        "bed_capacity_delta": 15,
+        "nurse_delta": 4.0,
+        "case_worker_delta": 2.0,
+        "support_staff_delta": 2.0,
+        "budget_ceiling": null,
+        "emergency_event": false,
+        "holiday_dates": [],
+        "policy_overrides": {},
+        "created_at": "2026-07-26T09:51:09.912325+00:00"
+      },
+      "admissions_forecast": {
+        "metric": "admissions",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0
+        ],
+        "lower_bound": [
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284
+        ],
+        "upper_bound": [
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 43.3649,
+        "historical_std": 9.1564
+      },
+      "discharges_forecast": {
+        "metric": "discharges",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0
+        ],
+        "lower_bound": [
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898
+        ],
+        "upper_bound": [
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 41.1465,
+        "historical_std": 9.086
+      },
+      "occupancy_forecast": {
+        "metric": "occupancy_rate",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          0.5176,
+          0.546,
+          0.5496,
+          0.5482,
+          0.5481,
+          0.5819,
+          0.5202,
+          0.5176,
+          0.546,
+          0.5496,
+          0.5482,
+          0.5481,
+          0.5819,
+          0.5202,
+          0.5176,
+          0.546,
+          0.5496,
+          0.5482,
+          0.5481,
+          0.5819,
+          0.5202,
+          0.5176,
+          0.546,
+          0.5496,
+          0.5482,
+          0.5481,
+          0.5819,
+          0.5202,
+          0.5176,
+          0.546
+        ],
+        "lower_bound": [
+          0.4291,
+          0.4575,
+          0.4611,
+          0.4597,
+          0.4596,
+          0.4934,
+          0.4316,
+          0.4291,
+          0.4575,
+          0.4611,
+          0.4597,
+          0.4596,
+          0.4934,
+          0.4316,
+          0.4291,
+          0.4575,
+          0.4611,
+          0.4597,
+          0.4596,
+          0.4934,
+          0.4316,
+          0.4291,
+          0.4575,
+          0.4611,
+          0.4597,
+          0.4596,
+          0.4934,
+          0.4316,
+          0.4291,
+          0.4575
+        ],
+        "upper_bound": [
+          0.6061,
+          0.6345,
+          0.6381,
+          0.6368,
+          0.6366,
+          0.6704,
+          0.6087,
+          0.6061,
+          0.6345,
+          0.6381,
+          0.6368,
+          0.6366,
+          0.6704,
+          0.6087,
+          0.6061,
+          0.6345,
+          0.6381,
+          0.6368,
+          0.6366,
+          0.6704,
+          0.6087,
+          0.6061,
+          0.6345,
+          0.6381,
+          0.6368,
+          0.6366,
+          0.6704,
+          0.6087,
+          0.6061,
+          0.6345
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 0.5998,
+        "historical_std": 0.1207
+      },
+      "effective_bed_capacity": 75,
+      "capacity_report": {
+        "current_occupancy_pct": 0.6502,
+        "available_capacity_beds": 26.23,
+        "capacity_buffer_pct": 0.3498,
+        "rolling_trend_direction": "rising",
+        "rolling_trend_slope": 0.00586,
+        "expected_stress_days": [],
+        "peak_forecast_occupancy_pct": 0.5819,
+        "peak_forecast_date": "2025-02-09",
+        "capacity_status": "normal",
+        "capacity_health_score": 0.9024,
+        "health_subscores": {
+          "current_headroom": 1.0,
+          "forecast_headroom": 1.0,
+          "trend_stability": 0.7071
+        },
+        "operational_summary": "Capacity is NORMAL: current 65.0%, forecast peak 58.2%; trend is rising."
+      },
+      "risk_report": {
+        "overall_score": 0.267,
+        "overall_level": "moderate",
+        "dimensions": [
+          {
+            "name": "capacity_risk",
+            "score": 0.0976,
+            "level": "low",
+            "evidence": {
+              "capacity_health_score": 0.9024
+            }
+          },
+          {
+            "name": "forecast_risk",
+            "score": 0.2885,
+            "level": "moderate",
+            "evidence": {
+              "interval_width_ratio": 0.2885
+            }
+          },
+          {
+            "name": "operational_risk",
+            "score": 0.9,
+            "level": "critical",
+            "evidence": {
+              "drift_severity": "significant"
+            }
+          },
+          {
+            "name": "staffing_risk",
+            "score": 0.0,
+            "level": "low",
+            "evidence": {
+              "staffing_shortfall_ratio": -0.3181
+            }
+          },
+          {
+            "name": "resource_risk",
+            "score": 0.0,
+            "level": "low",
+            "evidence": {
+              "resource_shortfall_ratio": -0.3181
+            }
+          },
+          {
+            "name": "prediction_uncertainty",
+            "score": 0.3033,
+            "level": "moderate",
+            "evidence": {
+              "prediction_stability_cv": 0.3033
+            }
+          }
+        ],
+        "narrative": "Overall risk is MODERATE, driven most by operational_risk (critical, score=0.90). Evidence: {'drift_severity': 'significant'}."
+      },
+      "resource_plan": {
+        "projections": [
+          {
+            "resource_type": "medical_staff_nurses",
+            "current_assumed_count": 16.0,
+            "peak_projected_need": 10.91,
+            "peak_date": "2025-02-09",
+            "shortfall": -5.09,
+            "shortfall_ratio": -0.3181,
+            "recommendation": "Current medical_staff_nurses allocation exceeds projected need by 31.8% \u2014 no action needed"
+          },
+          {
+            "resource_type": "case_workers",
+            "current_assumed_count": 6.0,
+            "peak_projected_need": 3.64,
+            "peak_date": "2025-02-09",
+            "shortfall": -2.36,
+            "shortfall_ratio": -0.3938,
+            "recommendation": "Current case_workers allocation exceeds projected need by 39.4% \u2014 no action needed"
+          },
+          {
+            "resource_type": "support_staff",
+            "current_assumed_count": 8.0,
+            "peak_projected_need": 5.46,
+            "peak_date": "2025-02-09",
+            "shortfall": -2.54,
+            "shortfall_ratio": -0.3181,
+            "recommendation": "Current support_staff allocation exceeds projected need by 31.8% \u2014 no action needed"
+          },
+          {
+            "resource_type": "beds",
+            "current_assumed_count": 75,
+            "peak_projected_need": 43.64,
+            "peak_date": "2025-02-09",
+            "shortfall": -31.36,
+            "shortfall_ratio": -0.4181,
+            "recommendation": "Current beds allocation exceeds projected need by 41.8% \u2014 no action needed"
+          }
+        ],
+        "max_shortfall_ratio": -0.3181,
+        "narrative": "No resource shortages projected within the forecast horizon at current staffing/bed assumptions."
+      },
+      "triggered_scenarios": [
+        {
+          "scenario_name": "admissions_increase",
+          "description": "Admissions are trending +22.2% above historical average.",
+          "evidence": {
+            "relative_change": 0.2222
+          }
+        }
+      ],
+      "alerts": [
+        {
+          "alert_type": "admission_surge_detected",
+          "severity": "warning",
+          "message": "Admissions forecast to rise 24.5% above historical average, peaking at 54.0 on 2025-02-07.",
+          "evidence": {
+            "relative_increase": 0.2452,
+            "peak_date": "2025-02-07",
+            "historical_mean": 43.36
+          },
+          "recommended_action": "Verify staffing coverage for the peak date; consider pre-positioning additional resources."
+        },
+        {
+          "alert_type": "feature_drift_detected",
+          "severity": "warning",
+          "message": "119 feature(s) show significant distributional drift versus earlier history.",
+          "evidence": {
+            "n_significant_feature_drifts": 119
+          },
+          "recommended_action": "Review Phase 5's drift report; consider retraining the champion/challenger models."
+        },
+        {
+          "alert_type": "prediction_drift_detected",
+          "severity": "critical",
+          "message": "Model output distribution has shifted significantly between early and late history.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          },
+          "recommended_action": "Schedule a model review; do not increase reliance on this forecast until reviewed."
+        }
+      ],
+      "prioritized_recommendations": [
+        {
+          "recommendation": {
+            "action": "review_model",
+            "reason": "operational_risk rated CRITICAL even though overall composite risk is moderate \u2014 an individually critical dimension should not be averaged away by other low-risk dimensions.",
+            "evidence": {
+              "operational_risk": {
+                "drift_severity": "significant"
+              }
+            },
+            "confidence": 0.7,
+            "expected_impact": "Ensures a critical individual risk factor (e.g. significant drift) is not silently masked by an otherwise-moderate overall score.",
+            "severity": "critical"
+          },
+          "priority_score": 77.75,
+          "criticality": "urgent",
+          "execution_timeline": "Immediate (within 24-48 hours)"
+        }
+      ],
+      "confidence_report": {
+        "decision_confidence_score": 71.55,
+        "reliability_level": "Reliable \u2014 recommendations are actionable with routine review",
+        "component_scores": {
+          "forecast_confidence": 0.7115,
+          "trust_score": 0.8061,
+          "interval_width": 0.7115,
+          "drift": 0.2,
+          "data_quality": 0.9968,
+          "explainability_stability": 0.9969
+        },
+        "narrative": "Decision Confidence is 71.5/100 (Reliable \u2014 recommendations are actionable with routine review). The weakest contributing factor is drift (20.0%) \u2014 improving this would raise confidence in this decision cycle's recommendations the most."
+      },
+      "policy_evaluations": [
+        {
+          "policy_name": "capacity_threshold_policy",
+          "triggered": false,
+          "condition_description": "If capacity utilization exceeds the configured stress threshold",
+          "action_required": "Escalate to facility director and activate capacity contingency plan.",
+          "evidence": {
+            "capacity_utilization": 0.6502,
+            "threshold": 0.85
+          }
+        },
+        {
+          "policy_name": "confidence_floor_policy",
+          "triggered": false,
+          "condition_description": "If Decision Confidence Score drops below the autonomy floor",
+          "action_required": "Require human sign-off before acting on any recommendation this cycle.",
+          "evidence": {
+            "decision_confidence_score": 71.55,
+            "threshold": 70.0
+          }
+        },
+        {
+          "policy_name": "drift_review_policy",
+          "triggered": true,
+          "condition_description": "If significant prediction drift is detected",
+          "action_required": "Suspend automated recommendation delivery pending model review.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          }
+        },
+        {
+          "policy_name": "staffing_shortage_policy",
+          "triggered": false,
+          "condition_description": "If a staffing shortage is predicted above the configured threshold",
+          "action_required": "Notify staffing coordinator and initiate the shortage response plan.",
+          "evidence": {
+            "staffing_shortfall_ratio": -0.3181,
+            "threshold": 0.1
+          }
+        }
+      ]
+    },
+    "staff_shortage": {
+      "scenario": {
+        "name": "staff_shortage",
+        "description": "Unplanned staff shortage (illness, attrition).",
+        "admissions_multiplier": 1.0,
+        "discharges_multiplier": 1.0,
+        "occupancy_delta": 0.0,
+        "bed_capacity_delta": 0,
+        "nurse_delta": -4.0,
+        "case_worker_delta": 0.0,
+        "support_staff_delta": -2.0,
+        "budget_ceiling": null,
+        "emergency_event": false,
+        "holiday_dates": [],
+        "policy_overrides": {},
+        "created_at": "2026-07-26T09:51:09.912337+00:00"
+      },
+      "admissions_forecast": {
+        "metric": "admissions",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0,
+          51.0,
+          54.0,
+          36.0,
+          37.0,
+          48.0,
+          52.0,
+          53.0
+        ],
+        "lower_bound": [
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284,
+          44.1284,
+          47.1284,
+          29.1284,
+          30.1284,
+          41.1284,
+          45.1284,
+          46.1284
+        ],
+        "upper_bound": [
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716,
+          57.8716,
+          60.8716,
+          42.8716,
+          43.8716,
+          54.8716,
+          58.8716,
+          59.8716
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 43.3649,
+        "historical_std": 9.1564
+      },
+      "discharges_forecast": {
+        "metric": "discharges",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0,
+          48.0,
+          54.0,
+          37.0,
+          38.0,
+          46.0,
+          51.0,
+          45.0
+        ],
+        "lower_bound": [
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898,
+          39.0898,
+          45.0898,
+          28.0898,
+          29.0898,
+          37.0898,
+          42.0898,
+          36.0898
+        ],
+        "upper_bound": [
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102,
+          56.9102,
+          62.9102,
+          45.9102,
+          46.9102,
+          54.9102,
+          59.9102,
+          53.9102
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 41.1465,
+        "historical_std": 9.086
+      },
+      "occupancy_forecast": {
+        "metric": "occupancy_rate",
+        "model_name": "seasonal_naive",
+        "dates": [
+          "2025-02-04",
+          "2025-02-05",
+          "2025-02-06",
+          "2025-02-07",
+          "2025-02-08",
+          "2025-02-09",
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28",
+          "2025-03-01",
+          "2025-03-02",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05"
+        ],
+        "point_forecast": [
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825,
+          0.687,
+          0.6853,
+          0.6851,
+          0.7274,
+          0.6502,
+          0.647,
+          0.6825
+        ],
+        "lower_bound": [
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718,
+          0.5763,
+          0.5746,
+          0.5744,
+          0.6167,
+          0.5395,
+          0.5363,
+          0.5718
+        ],
+        "upper_bound": [
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932,
+          0.7977,
+          0.796,
+          0.7958,
+          0.8381,
+          0.7609,
+          0.7577,
+          0.7932
+        ],
+        "interval_is_approximate": true,
+        "historical_mean": 0.5998,
+        "historical_std": 0.1207
+      },
+      "effective_bed_capacity": 60,
+      "capacity_report": {
+        "current_occupancy_pct": 0.6502,
+        "available_capacity_beds": 20.99,
+        "capacity_buffer_pct": 0.3498,
+        "rolling_trend_direction": "rising",
+        "rolling_trend_slope": 0.00586,
+        "expected_stress_days": [],
+        "peak_forecast_occupancy_pct": 0.7274,
+        "peak_forecast_date": "2025-02-09",
+        "capacity_status": "normal",
+        "capacity_health_score": 0.9024,
+        "health_subscores": {
+          "current_headroom": 1.0,
+          "forecast_headroom": 1.0,
+          "trend_stability": 0.7071
+        },
+        "operational_summary": "Capacity is NORMAL: current 65.0%, forecast peak 72.7%; trend is rising."
+      },
+      "risk_report": {
+        "overall_score": 0.3971,
+        "overall_level": "moderate",
+        "dimensions": [
+          {
+            "name": "capacity_risk",
+            "score": 0.0976,
+            "level": "low",
+            "evidence": {
+              "capacity_health_score": 0.9024
+            }
+          },
+          {
+            "name": "forecast_risk",
+            "score": 0.3935,
+            "level": "moderate",
+            "evidence": {
+              "interval_width_ratio": 0.3935
+            }
+          },
+          {
+            "name": "operational_risk",
+            "score": 0.9,
+            "level": "critical",
+            "evidence": {
+              "drift_severity": "significant"
+            }
+          },
+          {
+            "name": "staffing_risk",
+            "score": 0.3639,
+            "level": "moderate",
+            "evidence": {
+              "staffing_shortfall_ratio": 0.3639
+            }
+          },
+          {
+            "name": "resource_risk",
+            "score": 0.3639,
+            "level": "moderate",
+            "evidence": {
+              "resource_shortfall_ratio": 0.3639
+            }
+          },
+          {
+            "name": "prediction_uncertainty",
+            "score": 0.3033,
+            "level": "moderate",
+            "evidence": {
+              "prediction_stability_cv": 0.3033
+            }
+          }
+        ],
+        "narrative": "Overall risk is MODERATE, driven most by operational_risk (critical, score=0.90). Evidence: {'drift_severity': 'significant'}."
+      },
+      "resource_plan": {
+        "projections": [
+          {
+            "resource_type": "medical_staff_nurses",
+            "current_assumed_count": 8.0,
+            "peak_projected_need": 10.91,
+            "peak_date": "2025-02-09",
+            "shortfall": 2.91,
+            "shortfall_ratio": 0.3639,
+            "recommendation": "Increase medical_staff_nurses allocation \u2014 projected need exceeds current by 36.4%"
+          },
+          {
+            "resource_type": "case_workers",
+            "current_assumed_count": 4.0,
+            "peak_projected_need": 3.64,
+            "peak_date": "2025-02-09",
+            "shortfall": -0.36,
+            "shortfall_ratio": -0.0907,
+            "recommendation": "Current case_workers allocation is adequate for projected need"
+          },
+          {
+            "resource_type": "support_staff",
+            "current_assumed_count": 4.0,
+            "peak_projected_need": 5.46,
+            "peak_date": "2025-02-09",
+            "shortfall": 1.46,
+            "shortfall_ratio": 0.3639,
+            "recommendation": "Increase support_staff allocation \u2014 projected need exceeds current by 36.4%"
+          },
+          {
+            "resource_type": "beds",
+            "current_assumed_count": 60,
+            "peak_projected_need": 43.64,
+            "peak_date": "2025-02-09",
+            "shortfall": -16.36,
+            "shortfall_ratio": -0.2726,
+            "recommendation": "Current beds allocation exceeds projected need by 27.3% \u2014 no action needed"
+          }
+        ],
+        "max_shortfall_ratio": 0.3639,
+        "narrative": "Projected shortfalls in: medical_staff_nurses, support_staff. Largest relative shortfall: 36.4%."
+      },
+      "triggered_scenarios": [
+        {
+          "scenario_name": "admissions_increase",
+          "description": "Admissions are trending +22.2% above historical average.",
+          "evidence": {
+            "relative_change": 0.2222
+          }
+        },
+        {
+          "scenario_name": "resource_shortage",
+          "description": "Projected resource shortfall of +36.4% detected.",
+          "evidence": {
+            "max_shortfall_ratio": 0.3639
+          }
+        }
+      ],
+      "alerts": [
+        {
+          "alert_type": "admission_surge_detected",
+          "severity": "warning",
+          "message": "Admissions forecast to rise 24.5% above historical average, peaking at 54.0 on 2025-02-07.",
+          "evidence": {
+            "relative_increase": 0.2452,
+            "peak_date": "2025-02-07",
+            "historical_mean": 43.36
+          },
+          "recommended_action": "Verify staffing coverage for the peak date; consider pre-positioning additional resources."
+        },
+        {
+          "alert_type": "feature_drift_detected",
+          "severity": "warning",
+          "message": "119 feature(s) show significant distributional drift versus earlier history.",
+          "evidence": {
+            "n_significant_feature_drifts": 119
+          },
+          "recommended_action": "Review Phase 5's drift report; consider retraining the champion/challenger models."
+        },
+        {
+          "alert_type": "prediction_drift_detected",
+          "severity": "critical",
+          "message": "Model output distribution has shifted significantly between early and late history.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          },
+          "recommended_action": "Schedule a model review; do not increase reliance on this forecast until reviewed."
+        }
+      ],
+      "prioritized_recommendations": [
+        {
+          "recommendation": {
+            "action": "review_model",
+            "reason": "operational_risk rated CRITICAL even though overall composite risk is moderate \u2014 an individually critical dimension should not be averaged away by other low-risk dimensions.",
+            "evidence": {
+              "operational_risk": {
+                "drift_severity": "significant"
+              }
+            },
+            "confidence": 0.7,
+            "expected_impact": "Ensures a critical individual risk factor (e.g. significant drift) is not silently masked by an otherwise-moderate overall score.",
+            "severity": "critical"
+          },
+          "priority_score": 77.75,
+          "criticality": "urgent",
+          "execution_timeline": "Immediate (within 24-48 hours)"
+        },
+        {
+          "recommendation": {
+            "action": "increase_staffing",
+            "reason": "Resource planning projects a 36.4% shortfall against current staffing assumptions.",
+            "evidence": {
+              "max_shortfall_ratio": 0.3639
+            },
+            "confidence": 0.8061,
+            "expected_impact": "Aligns staffing with projected patient load, reducing burnout and care-quality risk.",
+            "severity": "high"
+          },
+          "priority_score": 61.59,
+          "criticality": "high",
+          "execution_timeline": "This week"
+        }
+      ],
+      "confidence_report": {
+        "decision_confidence_score": 67.35,
+        "reliability_level": "Reliable \u2014 recommendations are actionable with routine review",
+        "component_scores": {
+          "forecast_confidence": 0.6065,
+          "trust_score": 0.8061,
+          "interval_width": 0.6065,
+          "drift": 0.2,
+          "data_quality": 0.9968,
+          "explainability_stability": 0.9969
+        },
+        "narrative": "Decision Confidence is 67.3/100 (Reliable \u2014 recommendations are actionable with routine review). The weakest contributing factor is drift (20.0%) \u2014 improving this would raise confidence in this decision cycle's recommendations the most."
+      },
+      "policy_evaluations": [
+        {
+          "policy_name": "capacity_threshold_policy",
+          "triggered": false,
+          "condition_description": "If capacity utilization exceeds the configured stress threshold",
+          "action_required": "Escalate to facility director and activate capacity contingency plan.",
+          "evidence": {
+            "capacity_utilization": 0.6502,
+            "threshold": 0.85
+          }
+        },
+        {
+          "policy_name": "confidence_floor_policy",
+          "triggered": true,
+          "condition_description": "If Decision Confidence Score drops below the autonomy floor",
+          "action_required": "Require human sign-off before acting on any recommendation this cycle.",
+          "evidence": {
+            "decision_confidence_score": 67.35,
+            "threshold": 70.0
+          }
+        },
+        {
+          "policy_name": "drift_review_policy",
+          "triggered": true,
+          "condition_description": "If significant prediction drift is detected",
+          "action_required": "Suspend automated recommendation delivery pending model review.",
+          "evidence": {
+            "prediction_drift_severity": "significant"
+          }
+        },
+        {
+          "policy_name": "staffing_shortage_policy",
+          "triggered": true,
+          "condition_description": "If a staffing shortage is predicted above the configured threshold",
+          "action_required": "Notify staffing coordinator and initiate the shortage response plan.",
+          "evidence": {
+            "staffing_shortfall_ratio": 0.3639,
+            "threshold": 0.1
+          }
+        }
+      ]
+    }
+  },
+  "costs": {
+    "baseline": {
+      "scenario_name": "baseline",
+      "staffing_cost": 8300.0,
+      "expansion_cost": 0.0,
+      "emergency_cost": 0.0,
+      "shortfall_penalty_cost": 0.0,
+      "total_cost": 8300.0,
+      "cost_per_occupied_bed": 203.56
+    },
+    "flu_season": {
+      "scenario_name": "flu_season",
+      "staffing_cost": 8300.0,
+      "expansion_cost": 0.0,
+      "emergency_cost": 0.0,
+      "shortfall_penalty_cost": 6447.85,
+      "total_cost": 14747.85,
+      "cost_per_occupied_bed": 264.31
+    },
+    "emergency_surge": {
+      "scenario_name": "emergency_surge",
+      "staffing_cost": 8300.0,
+      "expansion_cost": 0.0,
+      "emergency_cost": 15000.0,
+      "shortfall_penalty_cost": 37381.33,
+      "total_cost": 60681.33,
+      "cost_per_occupied_bed": 837.11
+    },
+    "resource_expansion": {
+      "scenario_name": "resource_expansion",
+      "staffing_cost": 11300.0,
+      "expansion_cost": 12000.0,
+      "emergency_cost": 0.0,
+      "shortfall_penalty_cost": 0.0,
+      "total_cost": 23300.0,
+      "cost_per_occupied_bed": 571.43
+    },
+    "staff_shortage": {
+      "scenario_name": "staff_shortage",
+      "staffing_cost": 6000.0,
+      "expansion_cost": 0.0,
+      "emergency_cost": 0.0,
+      "shortfall_penalty_cost": 5239.8,
+      "total_cost": 11239.8,
+      "cost_per_occupied_bed": 275.65
+    }
+  },
+  "impacts": [
+    {
+      "scenario_name": "flu_season",
+      "forecast_change_admissions_pct": 0.3,
+      "forecast_change_occupancy_pct_points": 0.2504,
+      "capacity_health_delta": -0.3333,
+      "capacity_status_changed": true,
+      "risk_score_delta": 0.1911,
+      "risk_level_changed": false,
+      "confidence_score_delta": -3.57,
+      "cost_delta": 6447.85,
+      "resource_shortfall_delta": 0.335,
+      "n_new_alerts": 1,
+      "n_new_recommendations": 3,
+      "operational_impact_narrative": "**Operational impact:** A 30.0% increase in admissions demand shifts average occupancy by +0.3 percentage points. Capacity status shifts to **CRITICAL**.",
+      "decision_impact_narrative": "**Decision impact:** Decision Confidence decreases by 3.6 points. 3 additional recommendation(s) are triggered relative to baseline."
+    },
+    {
+      "scenario_name": "emergency_surge",
+      "forecast_change_admissions_pct": 0.6,
+      "forecast_change_occupancy_pct_points": 0.5286,
+      "capacity_health_delta": -0.3333,
+      "capacity_status_changed": true,
+      "risk_score_delta": 0.3818,
+      "risk_level_changed": true,
+      "confidence_score_delta": -19.38,
+      "cost_delta": 52381.33,
+      "resource_shortfall_delta": 0.7072,
+      "n_new_alerts": 2,
+      "n_new_recommendations": 3,
+      "operational_impact_narrative": "**Operational impact:** A 60.0% increase in admissions demand shifts average occupancy by +0.5 percentage points. Capacity status shifts to **CRITICAL**.",
+      "decision_impact_narrative": "**Decision impact:** Decision Confidence decreases by 19.4 points. Overall risk level changes to **HIGH**. 3 additional recommendation(s) are triggered relative to baseline."
+    },
+    {
+      "scenario_name": "resource_expansion",
+      "forecast_change_admissions_pct": 0.0,
+      "forecast_change_occupancy_pct_points": -0.1359,
+      "capacity_health_delta": 0.0,
+      "capacity_status_changed": false,
+      "risk_score_delta": 0.0,
+      "risk_level_changed": false,
+      "confidence_score_delta": 0.0,
+      "cost_delta": 15000.0,
+      "resource_shortfall_delta": -0.2273,
+      "n_new_alerts": 0,
+      "n_new_recommendations": 0,
+      "operational_impact_narrative": "**Operational impact:** A 0.0% no change in admissions demand shifts average occupancy by -0.1 percentage points.",
+      "decision_impact_narrative": "**Decision impact:** Decision Confidence is unchanged by 0.0 points. 0 additional recommendation(s) are triggered relative to baseline."
+    },
+    {
+      "scenario_name": "staff_shortage",
+      "forecast_change_admissions_pct": 0.0,
+      "forecast_change_occupancy_pct_points": 0.0,
+      "capacity_health_delta": 0.0,
+      "capacity_status_changed": false,
+      "risk_score_delta": 0.1302,
+      "risk_level_changed": false,
+      "confidence_score_delta": -4.2,
+      "cost_delta": 2939.8,
+      "resource_shortfall_delta": 0.4546,
+      "n_new_alerts": 0,
+      "n_new_recommendations": 1,
+      "operational_impact_narrative": "**Operational impact:** A 0.0% no change in admissions demand shifts average occupancy by +0.0 percentage points.",
+      "decision_impact_narrative": "**Decision impact:** Decision Confidence decreases by 4.2 points. 1 additional recommendation(s) are triggered relative to baseline."
+    }
+  ],
+  "comparison_table": {
+    "rows": [
+      {
+        "scenario_name": "baseline",
+        "avg_admissions_forecast": 47.63,
+        "avg_occupancy_forecast": 0.6796,
+        "capacity_status": "normal",
+        "capacity_health_score": 0.9024,
+        "risk_level": "moderate",
+        "risk_score": 0.267,
+        "confidence_score": 71.55,
+        "total_cost": 8300.0,
+        "max_resource_shortfall_ratio": -0.0907,
+        "n_recommendations": 1,
+        "n_alerts": 3
+      },
+      {
+        "scenario_name": "flu_season",
+        "avg_admissions_forecast": 61.92,
+        "avg_occupancy_forecast": 0.93,
+        "capacity_status": "critical",
+        "capacity_health_score": 0.569,
+        "risk_level": "moderate",
+        "risk_score": 0.4581,
+        "confidence_score": 67.98,
+        "total_cost": 14747.85,
+        "max_resource_shortfall_ratio": 0.2442,
+        "n_recommendations": 4,
+        "n_alerts": 4
+      },
+      {
+        "scenario_name": "emergency_surge",
+        "avg_admissions_forecast": 76.21,
+        "avg_occupancy_forecast": 1.2081,
+        "capacity_status": "critical",
+        "capacity_health_score": 0.569,
+        "risk_level": "high",
+        "risk_score": 0.6488,
+        "confidence_score": 52.17,
+        "total_cost": 60681.33,
+        "max_resource_shortfall_ratio": 0.6164,
+        "n_recommendations": 4,
+        "n_alerts": 5
+      },
+      {
+        "scenario_name": "resource_expansion",
+        "avg_admissions_forecast": 47.63,
+        "avg_occupancy_forecast": 0.5437,
+        "capacity_status": "normal",
+        "capacity_health_score": 0.9024,
+        "risk_level": "moderate",
+        "risk_score": 0.267,
+        "confidence_score": 71.55,
+        "total_cost": 23300.0,
+        "max_resource_shortfall_ratio": -0.3181,
+        "n_recommendations": 1,
+        "n_alerts": 3
+      },
+      {
+        "scenario_name": "staff_shortage",
+        "avg_admissions_forecast": 47.63,
+        "avg_occupancy_forecast": 0.6796,
+        "capacity_status": "normal",
+        "capacity_health_score": 0.9024,
+        "risk_level": "moderate",
+        "risk_score": 0.3971,
+        "confidence_score": 67.35,
+        "total_cost": 11239.8,
+        "max_resource_shortfall_ratio": 0.3639,
+        "n_recommendations": 2,
+        "n_alerts": 3
+      }
+    ]
+  },
+  "optimization_report": {
+    "best": {
+      "scenario_name": "baseline",
+      "composite_score": 0.7874,
+      "component_scores": {
+        "risk": 0.5885,
+        "cost": 0.8632,
+        "confidence": 0.7155,
+        "capacity": 0.9024,
+        "feasibility": 1.0,
+        "policy_compliance": 0.75
+      },
+      "status": "best",
+      "rationale": "Highest composite score (0.787) among viable scenarios; strongest component: feasibility."
+    },
+    "runners_up": [
+      {
+        "scenario_name": "resource_expansion",
+        "composite_score": 0.738,
+        "component_scores": {
+          "risk": 0.5885,
+          "cost": 0.616,
+          "confidence": 0.7155,
+          "capacity": 0.9024,
+          "feasibility": 1.0,
+          "policy_compliance": 0.75
+        },
+        "status": "runner_up",
+        "rationale": "Viable (score=0.738) but below the top-ranked scenario."
+      },
+      {
+        "scenario_name": "staff_shortage",
+        "composite_score": 0.6713,
+        "component_scores": {
+          "risk": 0.3879,
+          "cost": 0.8148,
+          "confidence": 0.6735,
+          "capacity": 0.9024,
+          "feasibility": 1.0,
+          "policy_compliance": 0.25
+        },
+        "status": "runner_up",
+        "rationale": "Viable (score=0.671) but below the top-ranked scenario."
+      },
+      {
+        "scenario_name": "flu_season",
+        "composite_score": 0.5872,
+        "component_scores": {
+          "risk": 0.2939,
+          "cost": 0.757,
+          "confidence": 0.6798,
+          "capacity": 0.569,
+          "feasibility": 1.0,
+          "policy_compliance": 0.25
+        },
+        "status": "runner_up",
+        "rationale": "Viable (score=0.587) but below the top-ranked scenario."
+      }
+    ],
+    "rejected": [
+      {
+        "scenario_name": "emergency_surge",
+        "composite_score": 0.3386,
+        "component_scores": {
+          "risk": 0.0,
+          "cost": 0.0,
+          "confidence": 0.5217,
+          "capacity": 0.569,
+          "feasibility": 1.0,
+          "policy_compliance": 0.25
+        },
+        "status": "rejected",
+        "rationale": "Composite score 0.339 falls below the rejection threshold (0.35); weakest component: risk."
+      }
+    ]
+  },
+  "uncertainty_reports": [
+    {
+      "scenario_name": "baseline",
+      "prediction_interval_uncertainty": 0.2885,
+      "scenario_assumption_uncertainty": 0.0,
+      "decision_uncertainty": 0.2845,
+      "recommendation_margin": 0.0494,
+      "narrative": "The dominant source of uncertainty is prediction interval (28.9%). This scenario is the top-ranked recommendation with a margin of 0.049 over the runner-up \u2014 a narrow lead, worth treating as a close call."
+    },
+    {
+      "scenario_name": "flu_season",
+      "prediction_interval_uncertainty": 0.2885,
+      "scenario_assumption_uncertainty": 0.0525,
+      "decision_uncertainty": 0.3202,
+      "recommendation_margin": null,
+      "narrative": "The dominant source of uncertainty is decision confidence (32.0%)."
+    },
+    {
+      "scenario_name": "emergency_surge",
+      "prediction_interval_uncertainty": 0.2885,
+      "scenario_assumption_uncertainty": 0.1575,
+      "decision_uncertainty": 0.4783,
+      "recommendation_margin": null,
+      "narrative": "The dominant source of uncertainty is decision confidence (47.8%)."
+    },
+    {
+      "scenario_name": "resource_expansion",
+      "prediction_interval_uncertainty": 0.2885,
+      "scenario_assumption_uncertainty": 0.0,
+      "decision_uncertainty": 0.2845,
+      "recommendation_margin": null,
+      "narrative": "The dominant source of uncertainty is prediction interval (28.9%)."
+    },
+    {
+      "scenario_name": "staff_shortage",
+      "prediction_interval_uncertainty": 0.2885,
+      "scenario_assumption_uncertainty": 0.0,
+      "decision_uncertainty": 0.3265,
+      "recommendation_margin": null,
+      "narrative": "The dominant source of uncertainty is decision confidence (32.7%)."
+    }
+  ],
+  "policy_report": {
+    "rows": [
+      {
+        "scenario_name": "baseline",
+        "n_triggered": 1,
+        "n_total": 4,
+        "triggered_names": [
+          "drift_review_policy"
+        ]
+      },
+      {
+        "scenario_name": "flu_season",
+        "n_triggered": 3,
+        "n_total": 4,
+        "triggered_names": [
+          "confidence_floor_policy",
+          "drift_review_policy",
+          "staffing_shortage_policy"
+        ]
+      },
+      {
+        "scenario_name": "emergency_surge",
+        "n_triggered": 3,
+        "n_total": 4,
+        "triggered_names": [
+          "confidence_floor_policy",
+          "drift_review_policy",
+          "staffing_shortage_policy"
+        ]
+      },
+      {
+        "scenario_name": "resource_expansion",
+        "n_triggered": 1,
+        "n_total": 4,
+        "triggered_names": [
+          "drift_review_policy"
+        ]
+      },
+      {
+        "scenario_name": "staff_shortage",
+        "n_triggered": 3,
+        "n_total": 4,
+        "triggered_names": [
+          "confidence_floor_policy",
+          "drift_review_policy",
+          "staffing_shortage_policy"
+        ]
+      }
+    ]
+  },
+  "resource_simulations": [
+    {
+      "scenario_name": "baseline",
+      "utilization_by_resource": {
+        "medical_staff_nurses": 0.9093,
+        "case_workers": 0.9093,
+        "support_staff": 0.9093,
+        "beds": 0.7274
+      },
+      "suggestions": [],
+      "narrative": "All resource types are adequately provisioned for projected peak demand."
+    },
+    {
+      "scenario_name": "flu_season",
+      "utilization_by_resource": {
+        "medical_staff_nurses": 1.2442,
+        "case_workers": 1.2442,
+        "support_staff": 1.2442,
+        "beds": 0.9954
+      },
+      "suggestions": [
+        {
+          "resource_type": "medical_staff_nurses",
+          "current_shortfall": 2.93,
+          "minimal_delta_to_resolve": 2.93,
+          "projected_utilization_after_fix": 1.0
+        },
+        {
+          "resource_type": "case_workers",
+          "current_shortfall": 0.98,
+          "minimal_delta_to_resolve": 0.98,
+          "projected_utilization_after_fix": 1.0
+        },
+        {
+          "resource_type": "support_staff",
+          "current_shortfall": 1.47,
+          "minimal_delta_to_resolve": 1.47,
+          "projected_utilization_after_fix": 1.0
+        }
+      ],
+      "narrative": "3 resource type(s) require adjustment to fully meet projected peak demand."
+    },
+    {
+      "scenario_name": "emergency_surge",
+      "utilization_by_resource": {
+        "medical_staff_nurses": 1.6164,
+        "case_workers": 1.6164,
+        "support_staff": 1.6164,
+        "beds": 1.2932
+      },
+      "suggestions": [
+        {
+          "resource_type": "medical_staff_nurses",
+          "current_shortfall": 7.4,
+          "minimal_delta_to_resolve": 7.4,
+          "projected_utilization_after_fix": 1.0
+        },
+        {
+          "resource_type": "case_workers",
+          "current_shortfall": 2.47,
+          "minimal_delta_to_resolve": 2.47,
+          "projected_utilization_after_fix": 1.0
+        },
+        {
+          "resource_type": "support_staff",
+          "current_shortfall": 3.7,
+          "minimal_delta_to_resolve": 3.7,
+          "projected_utilization_after_fix": 1.0
+        },
+        {
+          "resource_type": "beds",
+          "current_shortfall": 17.59,
+          "minimal_delta_to_resolve": 17.59,
+          "projected_utilization_after_fix": 1.0
+        }
+      ],
+      "narrative": "4 resource type(s) require adjustment to fully meet projected peak demand."
+    },
+    {
+      "scenario_name": "resource_expansion",
+      "utilization_by_resource": {
+        "medical_staff_nurses": 0.6819,
+        "case_workers": 0.6062,
+        "support_staff": 0.6819,
+        "beds": 0.5819
+      },
+      "suggestions": [],
+      "narrative": "All resource types are adequately provisioned for projected peak demand."
+    },
+    {
+      "scenario_name": "staff_shortage",
+      "utilization_by_resource": {
+        "medical_staff_nurses": 1.3639,
+        "case_workers": 0.9093,
+        "support_staff": 1.3639,
+        "beds": 0.7274
+      },
+      "suggestions": [
+        {
+          "resource_type": "medical_staff_nurses",
+          "current_shortfall": 2.91,
+          "minimal_delta_to_resolve": 2.91,
+          "projected_utilization_after_fix": 1.0
+        },
+        {
+          "resource_type": "support_staff",
+          "current_shortfall": 1.46,
+          "minimal_delta_to_resolve": 1.46,
+          "projected_utilization_after_fix": 1.0
+        }
+      ],
+      "narrative": "2 resource type(s) require adjustment to fully meet projected peak demand."
+    }
+  ]
+}

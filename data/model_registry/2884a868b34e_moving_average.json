@@ -1,0 +1,67 @@
+{
+  "run_id": "2884a868b34e",
+  "model_name": "moving_average",
+  "category": "baseline",
+  "params": {
+    "window": 7
+  },
+  "validation_result": {
+    "model_name": "moving_average",
+    "category": "baseline",
+    "horizon_results": {
+      "7": {
+        "horizon": 7,
+        "metrics": {
+          "mae": 7.8571,
+          "rmse": 9.1334,
+          "mape": 20.2887,
+          "mape_unreliable_reason": null,
+          "smape": 19.4305,
+          "r_squared": null,
+          "training_time_seconds": 4e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.2182
+      },
+      "14": {
+        "horizon": 14,
+        "metrics": {
+          "mae": 8.1301,
+          "rmse": 9.3438,
+          "mape": 21.1435,
+          "mape_unreliable_reason": null,
+          "smape": 20.1924,
+          "r_squared": null,
+          "training_time_seconds": 4e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.1082
+      },
+      "30": {
+        "horizon": 30,
+        "metrics": {
+          "mae": 7.7173,
+          "rmse": 9.0096,
+          "mape": 21.059,
+          "mape_unreliable_reason": null,
+          "smape": 19.5905,
+          "r_squared": null,
+          "training_time_seconds": 4e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.1097
+      }
+    },
+    "total_training_time_seconds": 0.0004,
+    "n_folds_attempted": 8,
+    "n_folds_succeeded": 8,
+    "failure_reasons": []
+  },
+  "mlflow_run_id": "dc2d79ade3e94e00b31b095175a0ec8f",
+  "dataset_version": "3ffbc60e1b-2026-07-18",
+  "feature_version": "67ca844c23-2026-07-18",
+  "created_at": "2026-07-19T15:18:00.011008+00:00"
+}

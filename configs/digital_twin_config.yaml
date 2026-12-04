@@ -1,0 +1,33 @@
+pipeline_version: "1.0.0"
+
+paths:
+  processed_data_path: "data/processed/processed_latest.csv"
+  feature_store_dir: "data/feature_store"
+  benchmark_diagnostics_path: "reports/benchmark_suite/benchmark_suite_diagnostics.json"
+  explainability_diagnostics_path: "reports/explainability/explainability_diagnostics.json"
+  research_diagnostics_path: "reports/forecast_lab/forecast_lab_diagnostics.json"
+  decision_engine_config_path: "configs/decision_engine_config.yaml"
+  scenarios_dir: "data/scenarios"
+  reports_dir: "reports/digital_twin"
+  figures_dir: "reports/digital_twin/figures"
+
+cost:
+  cost_per_nurse_day: 450.0
+  cost_per_case_worker_day: 350.0
+  cost_per_support_staff_day: 250.0
+  cost_per_expanded_bed_day: 800.0
+  emergency_response_cost_flat: 15000.0
+  cost_per_unmet_shortfall_unit: 1200.0
+
+optimization:
+  risk_weight: 0.25
+  cost_weight: 0.20
+  confidence_weight: 0.15
+  capacity_weight: 0.15
+  feasibility_weight: 0.15
+  policy_compliance_weight: 0.10
+  rejection_score_threshold: 0.35
+
+uncertainty:
+  emergency_event_uncertainty_multiplier: 1.5
+  per_multiplier_uncertainty_gain: 0.15

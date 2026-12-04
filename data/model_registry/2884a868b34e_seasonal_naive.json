@@ -1,0 +1,67 @@
+{
+  "run_id": "2884a868b34e",
+  "model_name": "seasonal_naive",
+  "category": "baseline",
+  "params": {
+    "seasonal_period": 7
+  },
+  "validation_result": {
+    "model_name": "seasonal_naive",
+    "category": "baseline",
+    "horizon_results": {
+      "7": {
+        "horizon": 7,
+        "metrics": {
+          "mae": 4.0357,
+          "rmse": 5.3619,
+          "mape": 9.7025,
+          "mape_unreliable_reason": null,
+          "smape": 10.0792,
+          "r_squared": null,
+          "training_time_seconds": 1e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.3033
+      },
+      "14": {
+        "horizon": 14,
+        "metrics": {
+          "mae": 4.5536,
+          "rmse": 5.7368,
+          "mape": 10.9749,
+          "mape_unreliable_reason": null,
+          "smape": 11.3035,
+          "r_squared": null,
+          "training_time_seconds": 1e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.1676
+      },
+      "30": {
+        "horizon": 30,
+        "metrics": {
+          "mae": 4.6417,
+          "rmse": 5.9104,
+          "mape": 11.7175,
+          "mape_unreliable_reason": null,
+          "smape": 11.8421,
+          "r_squared": null,
+          "training_time_seconds": 1e-05,
+          "inference_time_seconds": 0.0
+        },
+        "n_folds": 8,
+        "prediction_stability_cv": 0.1297
+      }
+    },
+    "total_training_time_seconds": 0.0001,
+    "n_folds_attempted": 8,
+    "n_folds_succeeded": 8,
+    "failure_reasons": []
+  },
+  "mlflow_run_id": "a93bc7275458499e98c710c3f349cb2d",
+  "dataset_version": "3ffbc60e1b-2026-07-18",
+  "feature_version": "67ca844c23-2026-07-18",
+  "created_at": "2026-07-19T15:17:59.828491+00:00"
+}

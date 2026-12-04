@@ -1,0 +1,4389 @@
+{
+  "validation_results": {
+    "last_value": {
+      "model_name": "last_value",
+      "category": "baseline",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 11.1964,
+            "rmse": 14.1036,
+            "mape": 28.461,
+            "mape_unreliable_reason": null,
+            "smape": 29.2599,
+            "r_squared": null,
+            "training_time_seconds": 2e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.4065
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 11.6071,
+            "rmse": 14.5006,
+            "mape": 29.4705,
+            "mape_unreliable_reason": null,
+            "smape": 30.1018,
+            "r_squared": null,
+            "training_time_seconds": 2e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3825
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 11.6625,
+            "rmse": 14.2687,
+            "mape": 30.404,
+            "mape_unreliable_reason": null,
+            "smape": 30.448,
+            "r_squared": null,
+            "training_time_seconds": 2e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3382
+        }
+      },
+      "total_training_time_seconds": 0.0002,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "seasonal_naive": {
+      "model_name": "seasonal_naive",
+      "category": "baseline",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 4.0357,
+            "rmse": 5.3619,
+            "mape": 9.7025,
+            "mape_unreliable_reason": null,
+            "smape": 10.0792,
+            "r_squared": null,
+            "training_time_seconds": 1e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3033
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 4.5536,
+            "rmse": 5.7368,
+            "mape": 10.9749,
+            "mape_unreliable_reason": null,
+            "smape": 11.3035,
+            "r_squared": null,
+            "training_time_seconds": 1e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1676
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 4.6417,
+            "rmse": 5.9104,
+            "mape": 11.7175,
+            "mape_unreliable_reason": null,
+            "smape": 11.8421,
+            "r_squared": null,
+            "training_time_seconds": 1e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1297
+        }
+      },
+      "total_training_time_seconds": 0.0001,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "moving_average": {
+      "model_name": "moving_average",
+      "category": "baseline",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 7.8571,
+            "rmse": 9.1334,
+            "mape": 20.2887,
+            "mape_unreliable_reason": null,
+            "smape": 19.4305,
+            "r_squared": null,
+            "training_time_seconds": 4e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.2182
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 8.1301,
+            "rmse": 9.3438,
+            "mape": 21.1435,
+            "mape_unreliable_reason": null,
+            "smape": 20.1924,
+            "r_squared": null,
+            "training_time_seconds": 4e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1082
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 7.7173,
+            "rmse": 9.0096,
+            "mape": 21.059,
+            "mape_unreliable_reason": null,
+            "smape": 19.5905,
+            "r_squared": null,
+            "training_time_seconds": 4e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1097
+        }
+      },
+      "total_training_time_seconds": 0.0004,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "drift": {
+      "model_name": "drift",
+      "category": "baseline",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 11.2996,
+            "rmse": 14.2526,
+            "mape": 28.6807,
+            "mape_unreliable_reason": null,
+            "smape": 29.6338,
+            "r_squared": null,
+            "training_time_seconds": 2e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.4131
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 11.8738,
+            "rmse": 14.8024,
+            "mape": 30.0718,
+            "mape_unreliable_reason": null,
+            "smape": 31.0157,
+            "r_squared": null,
+            "training_time_seconds": 2e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3937
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 12.1774,
+            "rmse": 14.8941,
+            "mape": 31.5377,
+            "mape_unreliable_reason": null,
+            "smape": 32.2926,
+            "r_squared": null,
+            "training_time_seconds": 2e-05,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3682
+        }
+      },
+      "total_training_time_seconds": 0.0001,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "arima": {
+      "model_name": "arima",
+      "category": "classical",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 6.8661,
+            "rmse": 8.2389,
+            "mape": 18.4449,
+            "mape_unreliable_reason": null,
+            "smape": 17.1938,
+            "r_squared": null,
+            "training_time_seconds": 0.09037,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.2113
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 7.4232,
+            "rmse": 8.7651,
+            "mape": 19.9236,
+            "mape_unreliable_reason": null,
+            "smape": 18.5612,
+            "r_squared": null,
+            "training_time_seconds": 0.09037,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1184
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 7.1942,
+            "rmse": 8.733,
+            "mape": 20.2953,
+            "mape_unreliable_reason": null,
+            "smape": 18.3604,
+            "r_squared": null,
+            "training_time_seconds": 0.09037,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1227
+        }
+      },
+      "total_training_time_seconds": 0.723,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "sarima": {
+      "model_name": "sarima",
+      "category": "classical",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 3.895,
+            "rmse": 5.1566,
+            "mape": 9.8537,
+            "mape_unreliable_reason": null,
+            "smape": 9.6603,
+            "r_squared": null,
+            "training_time_seconds": 0.15868,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.4571
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 4.1921,
+            "rmse": 5.3377,
+            "mape": 10.4699,
+            "mape_unreliable_reason": null,
+            "smape": 10.2613,
+            "r_squared": null,
+            "training_time_seconds": 0.15868,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.2451
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 4.3324,
+            "rmse": 5.5874,
+            "mape": 11.6666,
+            "mape_unreliable_reason": null,
+            "smape": 11.0004,
+            "r_squared": null,
+            "training_time_seconds": 0.15868,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.206
+        }
+      },
+      "total_training_time_seconds": 1.2695,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "ets": {
+      "model_name": "ets",
+      "category": "classical",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 3.8519,
+            "rmse": 5.0392,
+            "mape": 9.7597,
+            "mape_unreliable_reason": null,
+            "smape": 9.6958,
+            "r_squared": null,
+            "training_time_seconds": 0.07773,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.4093
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 4.0372,
+            "rmse": 5.0759,
+            "mape": 9.9376,
+            "mape_unreliable_reason": null,
+            "smape": 9.9043,
+            "r_squared": null,
+            "training_time_seconds": 0.07773,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.2511
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 4.1581,
+            "rmse": 5.2517,
+            "mape": 10.7903,
+            "mape_unreliable_reason": null,
+            "smape": 10.5468,
+            "r_squared": null,
+            "training_time_seconds": 0.07773,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1774
+        }
+      },
+      "total_training_time_seconds": 0.6218,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "linear_regression": {
+      "model_name": "linear_regression",
+      "category": "machine_learning",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 8.7831,
+            "rmse": 12.1581,
+            "mape": 20.3838,
+            "mape_unreliable_reason": null,
+            "smape": 20.9928,
+            "r_squared": -0.8089,
+            "training_time_seconds": 0.02731,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.5213
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 8.3059,
+            "rmse": 11.0761,
+            "mape": 19.649,
+            "mape_unreliable_reason": null,
+            "smape": 20.7156,
+            "r_squared": -0.4384,
+            "training_time_seconds": 0.02731,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.4663
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 8.2937,
+            "rmse": 10.8663,
+            "mape": 20.584,
+            "mape_unreliable_reason": null,
+            "smape": 21.7232,
+            "r_squared": -0.4561,
+            "training_time_seconds": 0.02731,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.4012
+        }
+      },
+      "total_training_time_seconds": 0.2185,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "category": "machine_learning",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 3.6843,
+            "rmse": 4.5254,
+            "mape": 9.0385,
+            "mape_unreliable_reason": null,
+            "smape": 9.1503,
+            "r_squared": 0.7494,
+            "training_time_seconds": 1.30252,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.2964
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 3.7833,
+            "rmse": 4.7585,
+            "mape": 9.3752,
+            "mape_unreliable_reason": null,
+            "smape": 9.312,
+            "r_squared": 0.7345,
+            "training_time_seconds": 1.30252,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1539
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 3.788,
+            "rmse": 4.7817,
+            "mape": 9.9986,
+            "mape_unreliable_reason": null,
+            "smape": 9.725,
+            "r_squared": 0.718,
+            "training_time_seconds": 1.30252,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.105
+        }
+      },
+      "total_training_time_seconds": 10.4202,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "xgboost": {
+      "model_name": "xgboost",
+      "category": "machine_learning",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 3.5275,
+            "rmse": 4.2862,
+            "mape": 8.8056,
+            "mape_unreliable_reason": null,
+            "smape": 8.753,
+            "r_squared": 0.7752,
+            "training_time_seconds": 0.53703,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3085
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 3.8941,
+            "rmse": 5.0828,
+            "mape": 9.8467,
+            "mape_unreliable_reason": null,
+            "smape": 9.6824,
+            "r_squared": 0.6971,
+            "training_time_seconds": 0.53703,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.2096
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 3.8556,
+            "rmse": 4.9503,
+            "mape": 10.2977,
+            "mape_unreliable_reason": null,
+            "smape": 9.8813,
+            "r_squared": 0.6978,
+            "training_time_seconds": 0.53703,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1561
+        }
+      },
+      "total_training_time_seconds": 4.2962,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "lightgbm": {
+      "model_name": "lightgbm",
+      "category": "machine_learning",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 3.8891,
+            "rmse": 4.9391,
+            "mape": 9.3732,
+            "mape_unreliable_reason": null,
+            "smape": 9.4726,
+            "r_squared": 0.7015,
+            "training_time_seconds": 0.16412,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3856
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 3.9701,
+            "rmse": 5.3008,
+            "mape": 9.6705,
+            "mape_unreliable_reason": null,
+            "smape": 9.7873,
+            "r_squared": 0.6705,
+            "training_time_seconds": 0.16412,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1762
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 4.0701,
+            "rmse": 5.2746,
+            "mape": 10.5168,
+            "mape_unreliable_reason": null,
+            "smape": 10.336,
+            "r_squared": 0.6569,
+            "training_time_seconds": 0.16412,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.2016
+        }
+      },
+      "total_training_time_seconds": 1.313,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    },
+    "catboost": {
+      "model_name": "catboost",
+      "category": "machine_learning",
+      "horizon_results": {
+        "7": {
+          "horizon": 7,
+          "metrics": {
+            "mae": 3.7056,
+            "rmse": 4.6217,
+            "mape": 9.4527,
+            "mape_unreliable_reason": null,
+            "smape": 9.3118,
+            "r_squared": 0.7386,
+            "training_time_seconds": 0.57075,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.3265
+        },
+        "14": {
+          "horizon": 14,
+          "metrics": {
+            "mae": 3.9978,
+            "rmse": 5.0773,
+            "mape": 10.1174,
+            "mape_unreliable_reason": null,
+            "smape": 9.8964,
+            "r_squared": 0.6977,
+            "training_time_seconds": 0.57075,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1645
+        },
+        "30": {
+          "horizon": 30,
+          "metrics": {
+            "mae": 4.0824,
+            "rmse": 5.2608,
+            "mape": 10.9424,
+            "mape_unreliable_reason": null,
+            "smape": 10.4157,
+            "r_squared": 0.6587,
+            "training_time_seconds": 0.57075,
+            "inference_time_seconds": 0.0
+          },
+          "n_folds": 8,
+          "prediction_stability_cv": 0.1363
+        }
+      },
+      "total_training_time_seconds": 4.566,
+      "n_folds_attempted": 8,
+      "n_folds_succeeded": 8,
+      "failure_reasons": []
+    }
+  },
+  "champion_selection": {
+    "reference_horizon": 7,
+    "champion": {
+      "model_name": "seasonal_naive",
+      "category": "baseline",
+      "composite_score": 0.7408,
+      "component_scores": {
+        "accuracy": 0.6428,
+        "stability": 0.4181,
+        "interpretability": 1.0,
+        "runtime": 1.0,
+        "readiness_alignment": 1.0
+      },
+      "reference_mae": 4.0357,
+      "status": "champion",
+      "reason": "Highest composite score (0.741) among evaluable models at the 7-day horizon: MAE=4.036 (best among candidates), stability_component=0.42, readiness_alignment=1.00."
+    },
+    "challengers": [
+      {
+        "model_name": "ets",
+        "category": "classical",
+        "composite_score": 0.7007,
+        "component_scores": {
+          "accuracy": 0.6591,
+          "stability": 0.2149,
+          "interpretability": 1.0,
+          "runtime": 0.9403,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 3.8519,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.701 vs champion 0.741) \u2014 retained for ongoing comparison."
+      },
+      {
+        "model_name": "sarima",
+        "category": "classical",
+        "composite_score": 0.6746,
+        "component_scores": {
+          "accuracy": 0.6553,
+          "stability": 0.1233,
+          "interpretability": 1.0,
+          "runtime": 0.8782,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 3.895,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.675 vs champion 0.741) \u2014 retained for ongoing comparison."
+      },
+      {
+        "model_name": "arima",
+        "category": "classical",
+        "composite_score": 0.6689,
+        "component_scores": {
+          "accuracy": 0.3924,
+          "stability": 0.5946,
+          "interpretability": 1.0,
+          "runtime": 0.9306,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 6.8661,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.669 vs champion 0.741) \u2014 retained for ongoing comparison."
+      },
+      {
+        "model_name": "xgboost",
+        "category": "machine_learning",
+        "composite_score": 0.6556,
+        "component_scores": {
+          "accuracy": 0.6878,
+          "stability": 0.4083,
+          "interpretability": 0.6,
+          "runtime": 0.5877,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 3.5275,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.656 vs champion 0.741) \u2014 retained for ongoing comparison."
+      },
+      {
+        "model_name": "lightgbm",
+        "category": "machine_learning",
+        "composite_score": 0.6418,
+        "component_scores": {
+          "accuracy": 0.6558,
+          "stability": 0.2603,
+          "interpretability": 0.6,
+          "runtime": 0.874,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 3.8891,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.642 vs champion 0.741) \u2014 retained for ongoing comparison."
+      },
+      {
+        "model_name": "catboost",
+        "category": "machine_learning",
+        "composite_score": 0.6397,
+        "component_scores": {
+          "accuracy": 0.6721,
+          "stability": 0.3737,
+          "interpretability": 0.6,
+          "runtime": 0.5618,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 3.7056,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.640 vs champion 0.741) \u2014 retained for ongoing comparison."
+      },
+      {
+        "model_name": "moving_average",
+        "category": "baseline",
+        "composite_score": 0.6382,
+        "component_scores": {
+          "accuracy": 0.3047,
+          "stability": 0.5815,
+          "interpretability": 1.0,
+          "runtime": 1.0,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 7.8571,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.638 vs champion 0.741) \u2014 retained for ongoing comparison."
+      },
+      {
+        "model_name": "random_forest",
+        "category": "machine_learning",
+        "composite_score": 0.5959,
+        "component_scores": {
+          "accuracy": 0.6739,
+          "stability": 0.4314,
+          "interpretability": 0.6,
+          "runtime": 0.0,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 3.6843,
+        "status": "challenger",
+        "reason": "Within the 15% challenger margin of the champion (score=0.596 vs champion 0.741) \u2014 retained for ongoing comparison."
+      }
+    ],
+    "rejected": [
+      {
+        "model_name": "last_value",
+        "category": "baseline",
+        "composite_score": 0.4477,
+        "component_scores": {
+          "accuracy": 0.0091,
+          "stability": 0.2203,
+          "interpretability": 1.0,
+          "runtime": 1.0,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 11.1964,
+        "status": "rejected",
+        "reason": "Composite score (0.448) falls outside the challenger margin of the champion (0.741)."
+      },
+      {
+        "model_name": "drift",
+        "category": "baseline",
+        "composite_score": 0.4415,
+        "component_scores": {
+          "accuracy": 0.0,
+          "stability": 0.2075,
+          "interpretability": 1.0,
+          "runtime": 1.0,
+          "readiness_alignment": 1.0
+        },
+        "reference_mae": 11.2996,
+        "status": "rejected",
+        "reason": "Composite score (0.442) falls outside the challenger margin of the champion (0.741)."
+      },
+      {
+        "model_name": "linear_regression",
+        "category": "machine_learning",
+        "composite_score": 0.397,
+        "component_scores": {
+          "accuracy": 0.2227,
+          "stability": 0.0,
+          "interpretability": 1.0,
+          "runtime": 0.979,
+          "readiness_alignment": 0.4
+        },
+        "reference_mae": 8.7831,
+        "status": "rejected",
+        "reason": "Composite score (0.397) falls outside the challenger margin of the champion (0.741)."
+      }
+    ]
+  },
+  "reliability_reports": [
+    {
+      "model_name": "last_value",
+      "horizon": 7,
+      "residual_mean": 3.125,
+      "residual_std": 13.753,
+      "residual_skewness": -0.0254,
+      "residual_kurtosis": -0.5155,
+      "rolling_error_trend": [
+        15.0,
+        9.0,
+        4.8571,
+        18.5714,
+        11.2857,
+        7.0,
+        7.8571,
+        16.0
+      ],
+      "error_trend_direction": "stable \u2014 no meaningful drift in error across folds",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.4065
+    },
+    {
+      "model_name": "seasonal_naive",
+      "horizon": 7,
+      "residual_mean": 1.8929,
+      "residual_std": 5.0167,
+      "residual_skewness": 0.5198,
+      "residual_kurtosis": 0.8415,
+      "rolling_error_trend": [
+        5.2857,
+        5.0,
+        3.4286,
+        6.1429,
+        3.1429,
+        4.0,
+        2.5714,
+        2.7143
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.3033
+    },
+    {
+      "model_name": "moving_average",
+      "horizon": 7,
+      "residual_mean": 1.8929,
+      "residual_std": 8.9351,
+      "residual_skewness": -0.5635,
+      "residual_kurtosis": -0.5146,
+      "rolling_error_trend": [
+        10.7143,
+        10.3469,
+        6.3673,
+        7.5306,
+        5.7959,
+        7.7959,
+        8.0408,
+        6.2653
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.2182
+    },
+    {
+      "model_name": "drift",
+      "horizon": 7,
+      "residual_mean": 3.2915,
+      "residual_std": 13.8674,
+      "residual_skewness": -0.0247,
+      "residual_kurtosis": -0.5119,
+      "rolling_error_trend": [
+        15.0326,
+        8.9952,
+        4.8776,
+        19.0233,
+        11.3155,
+        7.0334,
+        7.8849,
+        16.234
+      ],
+      "error_trend_direction": "stable \u2014 no meaningful drift in error across folds",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.4131
+    },
+    {
+      "model_name": "arima",
+      "horizon": 7,
+      "residual_mean": 0.5463,
+      "residual_std": 8.2207,
+      "residual_skewness": -0.5702,
+      "residual_kurtosis": -0.3386,
+      "rolling_error_trend": [
+        6.861,
+        9.8524,
+        5.2806,
+        7.3144,
+        5.2379,
+        7.7488,
+        7.0843,
+        5.5495
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Approximate normal-assumption check: a 80% interval would have captured ~82.1% of observed residuals (well-calibrated). This is an approximation based on pooled residual spread, not an exact empirical calibration curve from per-fold interval bounds.",
+      "prediction_stability_cv": 0.2113
+    },
+    {
+      "model_name": "sarima",
+      "horizon": 7,
+      "residual_mean": 0.8996,
+      "residual_std": 5.0775,
+      "residual_skewness": -0.4117,
+      "residual_kurtosis": 0.6553,
+      "rolling_error_trend": [
+        7.065,
+        5.5471,
+        1.7712,
+        5.2227,
+        2.629,
+        4.159,
+        2.5525,
+        2.2132
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Approximate normal-assumption check: a 80% interval would have captured ~78.6% of observed residuals (well-calibrated). This is an approximation based on pooled residual spread, not an exact empirical calibration curve from per-fold interval bounds.",
+      "prediction_stability_cv": 0.4571
+    },
+    {
+      "model_name": "ets",
+      "horizon": 7,
+      "residual_mean": 0.9912,
+      "residual_std": 4.9408,
+      "residual_skewness": -0.5135,
+      "residual_kurtosis": 1.309,
+      "rolling_error_trend": [
+        6.9321,
+        4.0998,
+        2.4961,
+        5.634,
+        3.3013,
+        3.8083,
+        2.163,
+        2.3809
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.4093
+    },
+    {
+      "model_name": "linear_regression",
+      "horizon": 7,
+      "residual_mean": 1.487,
+      "residual_std": 12.0668,
+      "residual_skewness": -0.8414,
+      "residual_kurtosis": 2.611,
+      "rolling_error_trend": [
+        14.788,
+        4.7292,
+        3.8009,
+        8.0775,
+        7.2522,
+        9.4856,
+        4.8744,
+        17.2573
+      ],
+      "error_trend_direction": "worsening over time \u2014 investigate potential drift",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.5213
+    },
+    {
+      "model_name": "random_forest",
+      "horizon": 7,
+      "residual_mean": 0.926,
+      "residual_std": 4.4297,
+      "residual_skewness": 0.3218,
+      "residual_kurtosis": -0.429,
+      "rolling_error_trend": [
+        3.5313,
+        4.3705,
+        2.3631,
+        6.0365,
+        3.2703,
+        4.1064,
+        3.2017,
+        2.5947
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.2964
+    },
+    {
+      "model_name": "xgboost",
+      "horizon": 7,
+      "residual_mean": 0.4731,
+      "residual_std": 4.26,
+      "residual_skewness": 0.3153,
+      "residual_kurtosis": -0.1703,
+      "rolling_error_trend": [
+        3.6406,
+        4.8484,
+        2.1379,
+        5.5775,
+        2.7846,
+        3.603,
+        2.8741,
+        2.754
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.3085
+    },
+    {
+      "model_name": "lightgbm",
+      "horizon": 7,
+      "residual_mean": 0.6755,
+      "residual_std": 4.8927,
+      "residual_skewness": 0.4069,
+      "residual_kurtosis": 0.0811,
+      "rolling_error_trend": [
+        4.2352,
+        5.4051,
+        2.3546,
+        6.2184,
+        3.8204,
+        4.7498,
+        2.9066,
+        1.4224
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.3856
+    },
+    {
+      "model_name": "catboost",
+      "horizon": 7,
+      "residual_mean": 0.1401,
+      "residual_std": 4.6195,
+      "residual_skewness": 0.5029,
+      "residual_kurtosis": 0.5623,
+      "rolling_error_trend": [
+        4.5678,
+        3.3558,
+        2.4971,
+        6.1377,
+        2.5157,
+        3.9245,
+        4.2492,
+        2.3974
+      ],
+      "error_trend_direction": "improving over time \u2014 later folds show lower error",
+      "calibration_summary": "Not applicable \u2014 this model family does not natively produce confidence intervals.",
+      "prediction_stability_cv": 0.3265
+    }
+  ],
+  "explainability_reports": [
+    {
+      "model_name": "random_forest",
+      "global_importance": [
+        {
+          "feature": "day_of_week",
+          "mean_abs_shap": 3.63248
+        },
+        {
+          "feature": "day_of_week_sin",
+          "mean_abs_shap": 1.82037
+        },
+        {
+          "feature": "is_weekend",
+          "mean_abs_shap": 1.26816
+        },
+        {
+          "feature": "occupancy_rate_lag_1",
+          "mean_abs_shap": 0.48504
+        },
+        {
+          "feature": "day_of_year_sin",
+          "mean_abs_shap": 0.43049
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_max",
+          "mean_abs_shap": 0.28791
+        },
+        {
+          "feature": "occupancy_rate_lag_3",
+          "mean_abs_shap": 0.22001
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_max",
+          "mean_abs_shap": 0.16788
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q25",
+          "mean_abs_shap": 0.15885
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_mean",
+          "mean_abs_shap": 0.14949
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_min",
+          "mean_abs_shap": 0.11734
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q75",
+          "mean_abs_shap": 0.10432
+        },
+        {
+          "feature": "discharges_rolling_14_q75",
+          "mean_abs_shap": 0.09602
+        },
+        {
+          "feature": "occupancy_rate_lag_7",
+          "mean_abs_shap": 0.08439
+        },
+        {
+          "feature": "discharges_rolling_14_mean",
+          "mean_abs_shap": 0.07141
+        },
+        {
+          "feature": "discharges_volatility_14",
+          "mean_abs_shap": 0.06702
+        },
+        {
+          "feature": "discharges_rolling_7_median",
+          "mean_abs_shap": 0.067
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_mean",
+          "mean_abs_shap": 0.06546
+        },
+        {
+          "feature": "discharges_rolling_14_var",
+          "mean_abs_shap": 0.05968
+        },
+        {
+          "feature": "admissions_trend_slope_14",
+          "mean_abs_shap": 0.05908
+        },
+        {
+          "feature": "transfers_acceleration_7",
+          "mean_abs_shap": 0.0579
+        },
+        {
+          "feature": "occupancy_rate_ewma_7",
+          "mean_abs_shap": 0.057
+        },
+        {
+          "feature": "transfers_rolling_14_q75",
+          "mean_abs_shap": 0.05644
+        },
+        {
+          "feature": "transfers_rolling_zscore_14",
+          "mean_abs_shap": 0.05299
+        },
+        {
+          "feature": "occupancy_rate_rolling_zscore_14",
+          "mean_abs_shap": 0.05137
+        },
+        {
+          "feature": "discharges_roc_1",
+          "mean_abs_shap": 0.04881
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_min",
+          "mean_abs_shap": 0.04854
+        },
+        {
+          "feature": "occupancy_rate_volatility_14",
+          "mean_abs_shap": 0.04842
+        },
+        {
+          "feature": "occupancy_rate_trend_slope_14",
+          "mean_abs_shap": 0.04302
+        },
+        {
+          "feature": "discharges_rolling_14_std",
+          "mean_abs_shap": 0.04134
+        },
+        {
+          "feature": "admissions_roc_1",
+          "mean_abs_shap": 0.04074
+        },
+        {
+          "feature": "transfers_cumulative_sum",
+          "mean_abs_shap": 0.0396
+        },
+        {
+          "feature": "admissions_volatility_14",
+          "mean_abs_shap": 0.03916
+        },
+        {
+          "feature": "admissions_cumulative_sum",
+          "mean_abs_shap": 0.03846
+        },
+        {
+          "feature": "discharges_diff_1",
+          "mean_abs_shap": 0.03477
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q25",
+          "mean_abs_shap": 0.03476
+        },
+        {
+          "feature": "admissions_lag_30",
+          "mean_abs_shap": 0.03468
+        },
+        {
+          "feature": "occupancy_rate_lag_14",
+          "mean_abs_shap": 0.03452
+        },
+        {
+          "feature": "discharges_acceleration_7",
+          "mean_abs_shap": 0.03414
+        },
+        {
+          "feature": "day_of_year_cos",
+          "mean_abs_shap": 0.03231
+        },
+        {
+          "feature": "admissions_acceleration_7",
+          "mean_abs_shap": 0.03144
+        },
+        {
+          "feature": "occupancy_rate_cumulative_sum",
+          "mean_abs_shap": 0.03132
+        },
+        {
+          "feature": "discharges_lag_7",
+          "mean_abs_shap": 0.03065
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_var",
+          "mean_abs_shap": 0.02989
+        },
+        {
+          "feature": "occupancy_rate_diff_1",
+          "mean_abs_shap": 0.02966
+        },
+        {
+          "feature": "transfers_trend_slope_14",
+          "mean_abs_shap": 0.02927
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_median",
+          "mean_abs_shap": 0.02834
+        },
+        {
+          "feature": "occupancy_rate_lag_30",
+          "mean_abs_shap": 0.028
+        },
+        {
+          "feature": "admissions_lag_1",
+          "mean_abs_shap": 0.02719
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_var",
+          "mean_abs_shap": 0.02672
+        },
+        {
+          "feature": "admissions_rolling_14_mean",
+          "mean_abs_shap": 0.02663
+        },
+        {
+          "feature": "occupancy_rate_diff_7",
+          "mean_abs_shap": 0.02657
+        },
+        {
+          "feature": "admissions_diff_1",
+          "mean_abs_shap": 0.02648
+        },
+        {
+          "feature": "admissions_ewma_7",
+          "mean_abs_shap": 0.0263
+        },
+        {
+          "feature": "discharges_cumulative_sum",
+          "mean_abs_shap": 0.02581
+        },
+        {
+          "feature": "admissions_ewma_30",
+          "mean_abs_shap": 0.02571
+        },
+        {
+          "feature": "occupancy_rate_roc_1",
+          "mean_abs_shap": 0.02529
+        },
+        {
+          "feature": "discharges_lag_30",
+          "mean_abs_shap": 0.02524
+        },
+        {
+          "feature": "occupancy_rate_acceleration_7",
+          "mean_abs_shap": 0.02425
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_min",
+          "mean_abs_shap": 0.0238
+        },
+        {
+          "feature": "week_of_year",
+          "mean_abs_shap": 0.02363
+        },
+        {
+          "feature": "transfers_rolling_14_median",
+          "mean_abs_shap": 0.02355
+        },
+        {
+          "feature": "discharges_rolling_7_max",
+          "mean_abs_shap": 0.02335
+        },
+        {
+          "feature": "transfers_rolling_14_var",
+          "mean_abs_shap": 0.02311
+        },
+        {
+          "feature": "admissions_lag_3",
+          "mean_abs_shap": 0.02303
+        },
+        {
+          "feature": "transfers_volatility_14",
+          "mean_abs_shap": 0.02286
+        },
+        {
+          "feature": "discharges_lag_1",
+          "mean_abs_shap": 0.0228
+        },
+        {
+          "feature": "discharges_trend_slope_14",
+          "mean_abs_shap": 0.02218
+        },
+        {
+          "feature": "admissions_rolling_30_q25",
+          "mean_abs_shap": 0.02187
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q75",
+          "mean_abs_shap": 0.02147
+        },
+        {
+          "feature": "admissions_rolling_30_mean",
+          "mean_abs_shap": 0.0205
+        },
+        {
+          "feature": "discharges_ewma_7",
+          "mean_abs_shap": 0.02039
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_std",
+          "mean_abs_shap": 0.01997
+        },
+        {
+          "feature": "discharges_rolling_7_q25",
+          "mean_abs_shap": 0.01951
+        },
+        {
+          "feature": "transfers_rolling_14_std",
+          "mean_abs_shap": 0.01936
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_var",
+          "mean_abs_shap": 0.01931
+        },
+        {
+          "feature": "transfers_rolling_30_std",
+          "mean_abs_shap": 0.01929
+        },
+        {
+          "feature": "transfers_rolling_30_mean",
+          "mean_abs_shap": 0.0191
+        },
+        {
+          "feature": "admissions_rolling_7_median",
+          "mean_abs_shap": 0.01879
+        },
+        {
+          "feature": "discharges_rolling_zscore_14",
+          "mean_abs_shap": 0.01842
+        },
+        {
+          "feature": "transfers_roc_7",
+          "mean_abs_shap": 0.01826
+        },
+        {
+          "feature": "admissions_lag_7",
+          "mean_abs_shap": 0.01801
+        },
+        {
+          "feature": "occupancy_rate_momentum_7",
+          "mean_abs_shap": 0.01772
+        },
+        {
+          "feature": "transfers_rolling_7_var",
+          "mean_abs_shap": 0.01758
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_std",
+          "mean_abs_shap": 0.01722
+        },
+        {
+          "feature": "occupancy_rate_growth_rate_7",
+          "mean_abs_shap": 0.01683
+        },
+        {
+          "feature": "transfers_rolling_7_mean",
+          "mean_abs_shap": 0.01683
+        },
+        {
+          "feature": "transfers_rolling_30_var",
+          "mean_abs_shap": 0.01676
+        },
+        {
+          "feature": "admissions_rolling_zscore_14",
+          "mean_abs_shap": 0.01673
+        },
+        {
+          "feature": "admissions_rolling_14_std",
+          "mean_abs_shap": 0.01643
+        },
+        {
+          "feature": "transfers_roc_1",
+          "mean_abs_shap": 0.01635
+        },
+        {
+          "feature": "transfers_lag_14",
+          "mean_abs_shap": 0.01625
+        },
+        {
+          "feature": "transfers_ewma_7",
+          "mean_abs_shap": 0.01618
+        },
+        {
+          "feature": "transfers_lag_30",
+          "mean_abs_shap": 0.01608
+        },
+        {
+          "feature": "admissions_lag_14",
+          "mean_abs_shap": 0.01604
+        },
+        {
+          "feature": "admissions_rolling_14_q25",
+          "mean_abs_shap": 0.01599
+        },
+        {
+          "feature": "discharges_ewma_30",
+          "mean_abs_shap": 0.01551
+        },
+        {
+          "feature": "admissions_rolling_14_q75",
+          "mean_abs_shap": 0.0155
+        },
+        {
+          "feature": "transfers_rolling_14_mean",
+          "mean_abs_shap": 0.01537
+        },
+        {
+          "feature": "occupancy_rate_ewma_30",
+          "mean_abs_shap": 0.01535
+        },
+        {
+          "feature": "transfers_rolling_7_std",
+          "mean_abs_shap": 0.01532
+        },
+        {
+          "feature": "discharges_rolling_30_std",
+          "mean_abs_shap": 0.01502
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q25",
+          "mean_abs_shap": 0.01502
+        },
+        {
+          "feature": "discharges_rolling_7_min",
+          "mean_abs_shap": 0.01463
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_std",
+          "mean_abs_shap": 0.01451
+        },
+        {
+          "feature": "transfers_rolling_14_q25",
+          "mean_abs_shap": 0.01433
+        },
+        {
+          "feature": "discharges_rolling_30_mean",
+          "mean_abs_shap": 0.01433
+        },
+        {
+          "feature": "discharges_rolling_7_mean",
+          "mean_abs_shap": 0.01433
+        },
+        {
+          "feature": "admissions_rolling_7_mean",
+          "mean_abs_shap": 0.01418
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_median",
+          "mean_abs_shap": 0.01413
+        },
+        {
+          "feature": "occupancy_rate_roc_7",
+          "mean_abs_shap": 0.01397
+        },
+        {
+          "feature": "admissions_rolling_7_var",
+          "mean_abs_shap": 0.01367
+        },
+        {
+          "feature": "discharges_lag_14",
+          "mean_abs_shap": 0.01356
+        },
+        {
+          "feature": "admissions_rolling_7_std",
+          "mean_abs_shap": 0.0133
+        },
+        {
+          "feature": "admissions_rolling_14_var",
+          "mean_abs_shap": 0.0132
+        },
+        {
+          "feature": "transfers_rolling_7_q75",
+          "mean_abs_shap": 0.01317
+        },
+        {
+          "feature": "transfers_growth_rate_7",
+          "mean_abs_shap": 0.01297
+        },
+        {
+          "feature": "discharges_roc_7",
+          "mean_abs_shap": 0.01253
+        },
+        {
+          "feature": "discharges_rolling_14_q25",
+          "mean_abs_shap": 0.01231
+        },
+        {
+          "feature": "discharges_lag_3",
+          "mean_abs_shap": 0.01228
+        },
+        {
+          "feature": "discharges_rolling_14_median",
+          "mean_abs_shap": 0.0121
+        },
+        {
+          "feature": "discharges_rolling_30_var",
+          "mean_abs_shap": 0.01209
+        },
+        {
+          "feature": "admissions_rolling_7_max",
+          "mean_abs_shap": 0.01176
+        },
+        {
+          "feature": "discharges_rolling_7_var",
+          "mean_abs_shap": 0.01175
+        },
+        {
+          "feature": "admissions_rolling_7_q25",
+          "mean_abs_shap": 0.01151
+        },
+        {
+          "feature": "admissions_rolling_7_q75",
+          "mean_abs_shap": 0.0115
+        },
+        {
+          "feature": "discharges_rolling_14_min",
+          "mean_abs_shap": 0.01131
+        },
+        {
+          "feature": "admissions_diff_7",
+          "mean_abs_shap": 0.01125
+        },
+        {
+          "feature": "admissions_roc_7",
+          "mean_abs_shap": 0.01104
+        },
+        {
+          "feature": "admissions_growth_rate_7",
+          "mean_abs_shap": 0.0109
+        },
+        {
+          "feature": "discharges_momentum_7",
+          "mean_abs_shap": 0.0109
+        },
+        {
+          "feature": "discharges_rolling_7_std",
+          "mean_abs_shap": 0.01079
+        },
+        {
+          "feature": "transfers_lag_7",
+          "mean_abs_shap": 0.01074
+        },
+        {
+          "feature": "discharges_rolling_30_q25",
+          "mean_abs_shap": 0.01071
+        },
+        {
+          "feature": "discharges_rolling_7_q75",
+          "mean_abs_shap": 0.01064
+        },
+        {
+          "feature": "admissions_rolling_30_std",
+          "mean_abs_shap": 0.01059
+        },
+        {
+          "feature": "transfers_ewma_30",
+          "mean_abs_shap": 0.01039
+        },
+        {
+          "feature": "discharges_growth_rate_7",
+          "mean_abs_shap": 0.01024
+        },
+        {
+          "feature": "transfers_rolling_30_min",
+          "mean_abs_shap": 0.00998
+        },
+        {
+          "feature": "transfers_rolling_30_median",
+          "mean_abs_shap": 0.00938
+        },
+        {
+          "feature": "admissions_rolling_30_var",
+          "mean_abs_shap": 0.00914
+        },
+        {
+          "feature": "discharges_diff_7",
+          "mean_abs_shap": 0.00913
+        },
+        {
+          "feature": "admissions_momentum_7",
+          "mean_abs_shap": 0.00912
+        },
+        {
+          "feature": "transfers_lag_3",
+          "mean_abs_shap": 0.00898
+        },
+        {
+          "feature": "transfers_rolling_7_min",
+          "mean_abs_shap": 0.00842
+        },
+        {
+          "feature": "admissions_rolling_30_min",
+          "mean_abs_shap": 0.00835
+        },
+        {
+          "feature": "admissions_rolling_14_min",
+          "mean_abs_shap": 0.0083
+        },
+        {
+          "feature": "transfers_rolling_7_median",
+          "mean_abs_shap": 0.00823
+        },
+        {
+          "feature": "transfers_lag_1",
+          "mean_abs_shap": 0.00822
+        },
+        {
+          "feature": "transfers_diff_1",
+          "mean_abs_shap": 0.00798
+        },
+        {
+          "feature": "transfers_rolling_7_q25",
+          "mean_abs_shap": 0.00754
+        },
+        {
+          "feature": "transfers_rolling_30_q75",
+          "mean_abs_shap": 0.00736
+        },
+        {
+          "feature": "admissions_rolling_14_max",
+          "mean_abs_shap": 0.00717
+        },
+        {
+          "feature": "transfers_rolling_7_max",
+          "mean_abs_shap": 0.00717
+        },
+        {
+          "feature": "admissions_rolling_30_max",
+          "mean_abs_shap": 0.00652
+        },
+        {
+          "feature": "transfers_momentum_7",
+          "mean_abs_shap": 0.00637
+        },
+        {
+          "feature": "transfers_rolling_30_max",
+          "mean_abs_shap": 0.00617
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_mean",
+          "mean_abs_shap": 0.00596
+        },
+        {
+          "feature": "discharges_rolling_30_median",
+          "mean_abs_shap": 0.00594
+        },
+        {
+          "feature": "admissions_rolling_14_median",
+          "mean_abs_shap": 0.00592
+        },
+        {
+          "feature": "admissions_rolling_7_min",
+          "mean_abs_shap": 0.00544
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_median",
+          "mean_abs_shap": 0.00513
+        },
+        {
+          "feature": "transfers_diff_7",
+          "mean_abs_shap": 0.00509
+        },
+        {
+          "feature": "discharges_rolling_14_max",
+          "mean_abs_shap": 0.00488
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q75",
+          "mean_abs_shap": 0.00487
+        },
+        {
+          "feature": "transfers_rolling_14_min",
+          "mean_abs_shap": 0.00476
+        },
+        {
+          "feature": "admissions_rolling_30_q75",
+          "mean_abs_shap": 0.00407
+        },
+        {
+          "feature": "discharges_rolling_30_min",
+          "mean_abs_shap": 0.00402
+        },
+        {
+          "feature": "transfers_rolling_14_max",
+          "mean_abs_shap": 0.00402
+        },
+        {
+          "feature": "month",
+          "mean_abs_shap": 0.0035
+        },
+        {
+          "feature": "discharges_rolling_30_q75",
+          "mean_abs_shap": 0.00301
+        },
+        {
+          "feature": "transfers_rolling_30_q25",
+          "mean_abs_shap": 0.00272
+        },
+        {
+          "feature": "day_of_week_cos",
+          "mean_abs_shap": 0.00241
+        },
+        {
+          "feature": "discharges_rolling_30_max",
+          "mean_abs_shap": 0.00137
+        },
+        {
+          "feature": "admissions_rolling_30_median",
+          "mean_abs_shap": 0.00134
+        },
+        {
+          "feature": "is_month_end",
+          "mean_abs_shap": 0.00129
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_max",
+          "mean_abs_shap": 0.00127
+        },
+        {
+          "feature": "quarter",
+          "mean_abs_shap": 0.00084
+        },
+        {
+          "feature": "is_quarter_start",
+          "mean_abs_shap": 0.00025
+        },
+        {
+          "feature": "year",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_month_start",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_quarter_end",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_holiday",
+          "mean_abs_shap": 0.0
+        }
+      ],
+      "local_explanations": [
+        {
+          "row_index": 0,
+          "predicted_value": 31.314,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": -5.36097
+            },
+            {
+              "feature": "day_of_week_sin",
+              "shap_value": -2.63669
+            },
+            {
+              "feature": "is_weekend",
+              "shap_value": -1.80092
+            },
+            {
+              "feature": "occupancy_rate_rolling_14_max",
+              "shap_value": -0.6022
+            },
+            {
+              "feature": "day_of_year_sin",
+              "shap_value": -0.39942
+            }
+          ]
+        },
+        {
+          "row_index": 1,
+          "predicted_value": 39.186,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": 2.14925
+            },
+            {
+              "feature": "day_of_year_sin",
+              "shap_value": -1.0137
+            },
+            {
+              "feature": "day_of_week_sin",
+              "shap_value": 0.99128
+            },
+            {
+              "feature": "occupancy_rate_rolling_7_max",
+              "shap_value": -0.80756
+            },
+            {
+              "feature": "is_weekend",
+              "shap_value": 0.70925
+            }
+          ]
+        },
+        {
+          "row_index": 2,
+          "predicted_value": 45.386,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": 2.45161
+            },
+            {
+              "feature": "day_of_week_sin",
+              "shap_value": 1.24722
+            },
+            {
+              "feature": "is_weekend",
+              "shap_value": 0.83222
+            },
+            {
+              "feature": "day_of_year_sin",
+              "shap_value": -0.68019
+            },
+            {
+              "feature": "occupancy_rate_rolling_7_max",
+              "shap_value": -0.54239
+            }
+          ]
+        }
+      ],
+      "business_interpretation": "The model relies most heavily on `day_of_week`, consistent with what an operations manager would expect: recent/seasonal patterns in the target metric dominate the forecast, rather than an opaque combination of unrelated signals \u2014 this supports trusting the model's forecasts as operationally grounded rather than a black box."
+    },
+    {
+      "model_name": "xgboost",
+      "global_importance": [
+        {
+          "feature": "day_of_week",
+          "mean_abs_shap": "6.12323"
+        },
+        {
+          "feature": "occupancy_rate_lag_1",
+          "mean_abs_shap": "0.4316"
+        },
+        {
+          "feature": "occupancy_rate_lag_3",
+          "mean_abs_shap": "0.30244"
+        },
+        {
+          "feature": "transfers_acceleration_7",
+          "mean_abs_shap": "0.24293"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_min",
+          "mean_abs_shap": "0.20587"
+        },
+        {
+          "feature": "occupancy_rate_lag_7",
+          "mean_abs_shap": "0.20194"
+        },
+        {
+          "feature": "discharges_lag_7",
+          "mean_abs_shap": "0.20147"
+        },
+        {
+          "feature": "discharges_rolling_7_median",
+          "mean_abs_shap": "0.18176"
+        },
+        {
+          "feature": "occupancy_rate_volatility_14",
+          "mean_abs_shap": "0.17968"
+        },
+        {
+          "feature": "admissions_cumulative_sum",
+          "mean_abs_shap": "0.17669"
+        },
+        {
+          "feature": "discharges_rolling_14_q75",
+          "mean_abs_shap": "0.16973"
+        },
+        {
+          "feature": "discharges_rolling_14_std",
+          "mean_abs_shap": "0.14473"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_max",
+          "mean_abs_shap": "0.14412"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q75",
+          "mean_abs_shap": "0.13603"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_max",
+          "mean_abs_shap": "0.11067"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_mean",
+          "mean_abs_shap": "0.10181"
+        },
+        {
+          "feature": "admissions_roc_1",
+          "mean_abs_shap": "0.09924"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_min",
+          "mean_abs_shap": "0.09721"
+        },
+        {
+          "feature": "admissions_lag_7",
+          "mean_abs_shap": "0.09721"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q75",
+          "mean_abs_shap": "0.094"
+        },
+        {
+          "feature": "day_of_year_sin",
+          "mean_abs_shap": "0.08662"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_mean",
+          "mean_abs_shap": "0.08204"
+        },
+        {
+          "feature": "discharges_trend_slope_14",
+          "mean_abs_shap": "0.07696"
+        },
+        {
+          "feature": "transfers_rolling_14_q75",
+          "mean_abs_shap": "0.07522"
+        },
+        {
+          "feature": "transfers_rolling_7_std",
+          "mean_abs_shap": "0.07513"
+        },
+        {
+          "feature": "discharges_volatility_14",
+          "mean_abs_shap": "0.06935"
+        },
+        {
+          "feature": "admissions_rolling_14_q25",
+          "mean_abs_shap": "0.06934"
+        },
+        {
+          "feature": "occupancy_rate_roc_1",
+          "mean_abs_shap": "0.06028"
+        },
+        {
+          "feature": "admissions_volatility_14",
+          "mean_abs_shap": "0.05973"
+        },
+        {
+          "feature": "admissions_trend_slope_14",
+          "mean_abs_shap": "0.05961"
+        },
+        {
+          "feature": "transfers_rolling_zscore_14",
+          "mean_abs_shap": "0.05704"
+        },
+        {
+          "feature": "admissions_acceleration_7",
+          "mean_abs_shap": "0.05663"
+        },
+        {
+          "feature": "admissions_lag_14",
+          "mean_abs_shap": "0.05412"
+        },
+        {
+          "feature": "admissions_lag_3",
+          "mean_abs_shap": "0.05214"
+        },
+        {
+          "feature": "transfers_lag_3",
+          "mean_abs_shap": "0.05208"
+        },
+        {
+          "feature": "occupancy_rate_lag_30",
+          "mean_abs_shap": "0.051"
+        },
+        {
+          "feature": "discharges_rolling_7_q25",
+          "mean_abs_shap": "0.04921"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q25",
+          "mean_abs_shap": "0.04915"
+        },
+        {
+          "feature": "discharges_rolling_14_mean",
+          "mean_abs_shap": "0.04833"
+        },
+        {
+          "feature": "admissions_lag_1",
+          "mean_abs_shap": "0.04669"
+        },
+        {
+          "feature": "discharges_lag_1",
+          "mean_abs_shap": "0.04633"
+        },
+        {
+          "feature": "transfers_roc_1",
+          "mean_abs_shap": "0.04578"
+        },
+        {
+          "feature": "occupancy_rate_lag_14",
+          "mean_abs_shap": "0.04577"
+        },
+        {
+          "feature": "admissions_lag_30",
+          "mean_abs_shap": "0.04479"
+        },
+        {
+          "feature": "admissions_ewma_30",
+          "mean_abs_shap": "0.04431"
+        },
+        {
+          "feature": "occupancy_rate_rolling_zscore_14",
+          "mean_abs_shap": "0.04333"
+        },
+        {
+          "feature": "admissions_rolling_zscore_14",
+          "mean_abs_shap": "0.04175"
+        },
+        {
+          "feature": "occupancy_rate_trend_slope_14",
+          "mean_abs_shap": "0.04092"
+        },
+        {
+          "feature": "discharges_rolling_7_max",
+          "mean_abs_shap": "0.04087"
+        },
+        {
+          "feature": "transfers_growth_rate_7",
+          "mean_abs_shap": "0.03926"
+        },
+        {
+          "feature": "admissions_rolling_14_std",
+          "mean_abs_shap": "0.03852"
+        },
+        {
+          "feature": "admissions_rolling_7_q25",
+          "mean_abs_shap": "0.0362"
+        },
+        {
+          "feature": "discharges_growth_rate_7",
+          "mean_abs_shap": "0.03501"
+        },
+        {
+          "feature": "occupancy_rate_diff_1",
+          "mean_abs_shap": "0.03425"
+        },
+        {
+          "feature": "occupancy_rate_acceleration_7",
+          "mean_abs_shap": "0.03339"
+        },
+        {
+          "feature": "day_of_year_cos",
+          "mean_abs_shap": "0.03327"
+        },
+        {
+          "feature": "occupancy_rate_growth_rate_7",
+          "mean_abs_shap": "0.03312"
+        },
+        {
+          "feature": "discharges_roc_1",
+          "mean_abs_shap": "0.03217"
+        },
+        {
+          "feature": "discharges_lag_14",
+          "mean_abs_shap": "0.032"
+        },
+        {
+          "feature": "occupancy_rate_momentum_7",
+          "mean_abs_shap": "0.03169"
+        },
+        {
+          "feature": "discharges_ewma_30",
+          "mean_abs_shap": "0.03065"
+        },
+        {
+          "feature": "transfers_lag_30",
+          "mean_abs_shap": "0.02969"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_median",
+          "mean_abs_shap": "0.0288"
+        },
+        {
+          "feature": "transfers_rolling_30_std",
+          "mean_abs_shap": "0.02749"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_std",
+          "mean_abs_shap": "0.02708"
+        },
+        {
+          "feature": "transfers_rolling_14_mean",
+          "mean_abs_shap": "0.02633"
+        },
+        {
+          "feature": "discharges_ewma_7",
+          "mean_abs_shap": "0.02611"
+        },
+        {
+          "feature": "transfers_ewma_30",
+          "mean_abs_shap": "0.02581"
+        },
+        {
+          "feature": "transfers_rolling_14_median",
+          "mean_abs_shap": "0.02462"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_std",
+          "mean_abs_shap": "0.02442"
+        },
+        {
+          "feature": "occupancy_rate_ewma_7",
+          "mean_abs_shap": "0.02415"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_std",
+          "mean_abs_shap": "0.02397"
+        },
+        {
+          "feature": "transfers_rolling_30_q75",
+          "mean_abs_shap": "0.02334"
+        },
+        {
+          "feature": "admissions_rolling_7_mean",
+          "mean_abs_shap": "0.02317"
+        },
+        {
+          "feature": "discharges_rolling_30_median",
+          "mean_abs_shap": "0.02294"
+        },
+        {
+          "feature": "admissions_rolling_7_std",
+          "mean_abs_shap": "0.02232"
+        },
+        {
+          "feature": "transfers_rolling_7_q25",
+          "mean_abs_shap": "0.02163"
+        },
+        {
+          "feature": "discharges_acceleration_7",
+          "mean_abs_shap": "0.02074"
+        },
+        {
+          "feature": "admissions_diff_1",
+          "mean_abs_shap": "0.01977"
+        },
+        {
+          "feature": "transfers_trend_slope_14",
+          "mean_abs_shap": "0.01933"
+        },
+        {
+          "feature": "transfers_volatility_14",
+          "mean_abs_shap": "0.01912"
+        },
+        {
+          "feature": "discharges_rolling_30_std",
+          "mean_abs_shap": "0.0187"
+        },
+        {
+          "feature": "discharges_momentum_7",
+          "mean_abs_shap": "0.0185"
+        },
+        {
+          "feature": "admissions_growth_rate_7",
+          "mean_abs_shap": "0.01841"
+        },
+        {
+          "feature": "admissions_rolling_30_std",
+          "mean_abs_shap": "0.01812"
+        },
+        {
+          "feature": "discharges_lag_30",
+          "mean_abs_shap": "0.01671"
+        },
+        {
+          "feature": "admissions_rolling_7_median",
+          "mean_abs_shap": "0.0159"
+        },
+        {
+          "feature": "admissions_ewma_7",
+          "mean_abs_shap": "0.01548"
+        },
+        {
+          "feature": "discharges_rolling_7_std",
+          "mean_abs_shap": "0.01508"
+        },
+        {
+          "feature": "admissions_rolling_30_q25",
+          "mean_abs_shap": "0.01469"
+        },
+        {
+          "feature": "discharges_rolling_7_q75",
+          "mean_abs_shap": "0.01434"
+        },
+        {
+          "feature": "discharges_rolling_30_min",
+          "mean_abs_shap": "0.01407"
+        },
+        {
+          "feature": "transfers_rolling_14_std",
+          "mean_abs_shap": "0.0137"
+        },
+        {
+          "feature": "transfers_diff_1",
+          "mean_abs_shap": "0.01357"
+        },
+        {
+          "feature": "discharges_rolling_zscore_14",
+          "mean_abs_shap": "0.01314"
+        },
+        {
+          "feature": "discharges_rolling_14_min",
+          "mean_abs_shap": "0.01298"
+        },
+        {
+          "feature": "admissions_rolling_30_mean",
+          "mean_abs_shap": "0.01282"
+        },
+        {
+          "feature": "day_of_week_sin",
+          "mean_abs_shap": "0.01246"
+        },
+        {
+          "feature": "transfers_rolling_30_mean",
+          "mean_abs_shap": "0.01244"
+        },
+        {
+          "feature": "transfers_ewma_7",
+          "mean_abs_shap": "0.0123"
+        },
+        {
+          "feature": "discharges_rolling_7_mean",
+          "mean_abs_shap": "0.01164"
+        },
+        {
+          "feature": "transfers_lag_1",
+          "mean_abs_shap": "0.01146"
+        },
+        {
+          "feature": "admissions_rolling_14_q75",
+          "mean_abs_shap": "0.01086"
+        },
+        {
+          "feature": "transfers_rolling_7_mean",
+          "mean_abs_shap": "0.01001"
+        },
+        {
+          "feature": "admissions_rolling_7_q75",
+          "mean_abs_shap": "0.00972"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_min",
+          "mean_abs_shap": "0.00972"
+        },
+        {
+          "feature": "week_of_year",
+          "mean_abs_shap": "0.00944"
+        },
+        {
+          "feature": "transfers_rolling_7_median",
+          "mean_abs_shap": "0.00887"
+        },
+        {
+          "feature": "transfers_lag_7",
+          "mean_abs_shap": "0.00887"
+        },
+        {
+          "feature": "discharges_rolling_30_q25",
+          "mean_abs_shap": "0.00851"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_median",
+          "mean_abs_shap": "0.00848"
+        },
+        {
+          "feature": "transfers_rolling_30_min",
+          "mean_abs_shap": "0.00807"
+        },
+        {
+          "feature": "discharges_diff_1",
+          "mean_abs_shap": "0.008"
+        },
+        {
+          "feature": "admissions_rolling_30_q75",
+          "mean_abs_shap": "0.00796"
+        },
+        {
+          "feature": "admissions_rolling_14_min",
+          "mean_abs_shap": "0.00792"
+        },
+        {
+          "feature": "transfers_rolling_14_max",
+          "mean_abs_shap": "0.00776"
+        },
+        {
+          "feature": "discharges_rolling_14_median",
+          "mean_abs_shap": "0.00742"
+        },
+        {
+          "feature": "discharges_lag_3",
+          "mean_abs_shap": "0.00727"
+        },
+        {
+          "feature": "discharges_rolling_14_max",
+          "mean_abs_shap": "0.0071"
+        },
+        {
+          "feature": "admissions_momentum_7",
+          "mean_abs_shap": "0.00682"
+        },
+        {
+          "feature": "transfers_rolling_14_q25",
+          "mean_abs_shap": "0.00654"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_mean",
+          "mean_abs_shap": "0.00649"
+        },
+        {
+          "feature": "transfers_lag_14",
+          "mean_abs_shap": "0.00645"
+        },
+        {
+          "feature": "admissions_rolling_30_median",
+          "mean_abs_shap": "0.00567"
+        },
+        {
+          "feature": "transfers_rolling_7_q75",
+          "mean_abs_shap": "0.00532"
+        },
+        {
+          "feature": "admissions_rolling_14_mean",
+          "mean_abs_shap": "0.0053"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q25",
+          "mean_abs_shap": "0.00521"
+        },
+        {
+          "feature": "admissions_rolling_14_median",
+          "mean_abs_shap": "0.00441"
+        },
+        {
+          "feature": "transfers_rolling_7_min",
+          "mean_abs_shap": "0.00391"
+        },
+        {
+          "feature": "admissions_rolling_7_min",
+          "mean_abs_shap": "0.00366"
+        },
+        {
+          "feature": "discharges_rolling_14_q25",
+          "mean_abs_shap": "0.00346"
+        },
+        {
+          "feature": "admissions_rolling_14_max",
+          "mean_abs_shap": "0.00344"
+        },
+        {
+          "feature": "transfers_rolling_30_q25",
+          "mean_abs_shap": "0.00308"
+        },
+        {
+          "feature": "discharges_rolling_30_mean",
+          "mean_abs_shap": "0.00111"
+        },
+        {
+          "feature": "transfers_rolling_14_min",
+          "mean_abs_shap": "0.00104"
+        },
+        {
+          "feature": "discharges_rolling_7_min",
+          "mean_abs_shap": "0.00099"
+        },
+        {
+          "feature": "transfers_momentum_7",
+          "mean_abs_shap": "0.00083"
+        },
+        {
+          "feature": "discharges_rolling_30_q75",
+          "mean_abs_shap": "0.0008"
+        },
+        {
+          "feature": "admissions_rolling_7_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "admissions_rolling_7_max",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "admissions_rolling_14_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "admissions_rolling_30_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "admissions_rolling_30_min",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "admissions_rolling_30_max",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "discharges_rolling_7_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "discharges_rolling_14_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "discharges_rolling_30_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "discharges_rolling_30_max",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_rolling_7_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_rolling_7_max",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_rolling_14_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_rolling_30_median",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_rolling_30_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_rolling_30_max",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_median",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_var",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_max",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q25",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q75",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_ewma_30",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "admissions_roc_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "admissions_diff_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "discharges_roc_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "discharges_cumulative_sum",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "discharges_diff_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_roc_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_cumulative_sum",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "transfers_diff_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_roc_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_cumulative_sum",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "occupancy_rate_diff_7",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "month",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "quarter",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "year",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "is_weekend",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "is_month_start",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "is_month_end",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "is_quarter_start",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "is_quarter_end",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "day_of_week_cos",
+          "mean_abs_shap": "0.0"
+        },
+        {
+          "feature": "is_holiday",
+          "mean_abs_shap": "0.0"
+        }
+      ],
+      "local_explanations": [
+        {
+          "row_index": 0,
+          "predicted_value": 32.85,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": -8.88386
+            },
+            {
+              "feature": "admissions_ewma_30",
+              "shap_value": 0.64909
+            },
+            {
+              "feature": "admissions_cumulative_sum",
+              "shap_value": -0.58431
+            },
+            {
+              "feature": "discharges_lag_7",
+              "shap_value": -0.42911
+            },
+            {
+              "feature": "transfers_acceleration_7",
+              "shap_value": 0.38482
+            }
+          ]
+        },
+        {
+          "row_index": 1,
+          "predicted_value": 40.613,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": 3.53138
+            },
+            {
+              "feature": "occupancy_rate_lag_3",
+              "shap_value": -0.61896
+            },
+            {
+              "feature": "occupancy_rate_rolling_7_max",
+              "shap_value": -0.52013
+            },
+            {
+              "feature": "discharges_lag_7",
+              "shap_value": -0.44447
+            },
+            {
+              "feature": "occupancy_rate_lag_1",
+              "shap_value": -0.43074
+            }
+          ]
+        },
+        {
+          "row_index": 2,
+          "predicted_value": 44.461,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": 3.76726
+            },
+            {
+              "feature": "occupancy_rate_lag_3",
+              "shap_value": -0.52716
+            },
+            {
+              "feature": "occupancy_rate_rolling_7_max",
+              "shap_value": -0.42535
+            },
+            {
+              "feature": "occupancy_rate_lag_1",
+              "shap_value": -0.37829
+            },
+            {
+              "feature": "occupancy_rate_lag_7",
+              "shap_value": -0.33495
+            }
+          ]
+        }
+      ],
+      "business_interpretation": "The model relies most heavily on `day_of_week`, consistent with what an operations manager would expect: recent/seasonal patterns in the target metric dominate the forecast, rather than an opaque combination of unrelated signals \u2014 this supports trusting the model's forecasts as operationally grounded rather than a black box."
+    },
+    {
+      "model_name": "lightgbm",
+      "global_importance": [
+        {
+          "feature": "day_of_week",
+          "mean_abs_shap": 6.17112
+        },
+        {
+          "feature": "transfers_acceleration_7",
+          "mean_abs_shap": 0.63526
+        },
+        {
+          "feature": "occupancy_rate_lag_1",
+          "mean_abs_shap": 0.51134
+        },
+        {
+          "feature": "day_of_year_sin",
+          "mean_abs_shap": 0.47073
+        },
+        {
+          "feature": "discharges_trend_slope_14",
+          "mean_abs_shap": 0.4705
+        },
+        {
+          "feature": "transfers_roc_1",
+          "mean_abs_shap": 0.40505
+        },
+        {
+          "feature": "discharges_rolling_14_q75",
+          "mean_abs_shap": 0.39737
+        },
+        {
+          "feature": "occupancy_rate_volatility_14",
+          "mean_abs_shap": 0.38003
+        },
+        {
+          "feature": "discharges_rolling_14_std",
+          "mean_abs_shap": 0.37531
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_min",
+          "mean_abs_shap": 0.30297
+        },
+        {
+          "feature": "discharges_lag_3",
+          "mean_abs_shap": 0.30059
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_std",
+          "mean_abs_shap": 0.29929
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_mean",
+          "mean_abs_shap": 0.2641
+        },
+        {
+          "feature": "admissions_roc_1",
+          "mean_abs_shap": 0.24341
+        },
+        {
+          "feature": "occupancy_rate_trend_slope_14",
+          "mean_abs_shap": 0.22989
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_min",
+          "mean_abs_shap": 0.22962
+        },
+        {
+          "feature": "admissions_diff_1",
+          "mean_abs_shap": 0.22803
+        },
+        {
+          "feature": "discharges_ewma_7",
+          "mean_abs_shap": 0.22642
+        },
+        {
+          "feature": "discharges_rolling_7_q25",
+          "mean_abs_shap": 0.22512
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_max",
+          "mean_abs_shap": 0.21812
+        },
+        {
+          "feature": "discharges_roc_1",
+          "mean_abs_shap": 0.21765
+        },
+        {
+          "feature": "admissions_rolling_7_q25",
+          "mean_abs_shap": 0.21437
+        },
+        {
+          "feature": "admissions_cumulative_sum",
+          "mean_abs_shap": 0.20202
+        },
+        {
+          "feature": "transfers_rolling_zscore_14",
+          "mean_abs_shap": 0.19971
+        },
+        {
+          "feature": "occupancy_rate_lag_7",
+          "mean_abs_shap": 0.19373
+        },
+        {
+          "feature": "discharges_rolling_7_median",
+          "mean_abs_shap": 0.19182
+        },
+        {
+          "feature": "discharges_lag_30",
+          "mean_abs_shap": 0.19046
+        },
+        {
+          "feature": "admissions_rolling_14_std",
+          "mean_abs_shap": 0.18902
+        },
+        {
+          "feature": "day_of_week_sin",
+          "mean_abs_shap": 0.17966
+        },
+        {
+          "feature": "admissions_acceleration_7",
+          "mean_abs_shap": 0.17396
+        },
+        {
+          "feature": "occupancy_rate_lag_30",
+          "mean_abs_shap": 0.15564
+        },
+        {
+          "feature": "discharges_lag_7",
+          "mean_abs_shap": 0.15052
+        },
+        {
+          "feature": "transfers_volatility_14",
+          "mean_abs_shap": 0.1496
+        },
+        {
+          "feature": "transfers_rolling_14_mean",
+          "mean_abs_shap": 0.14932
+        },
+        {
+          "feature": "discharges_lag_1",
+          "mean_abs_shap": 0.14838
+        },
+        {
+          "feature": "transfers_rolling_30_std",
+          "mean_abs_shap": 0.14407
+        },
+        {
+          "feature": "discharges_rolling_7_max",
+          "mean_abs_shap": 0.14347
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_max",
+          "mean_abs_shap": 0.14115
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_std",
+          "mean_abs_shap": 0.1405
+        },
+        {
+          "feature": "admissions_rolling_14_median",
+          "mean_abs_shap": 0.13526
+        },
+        {
+          "feature": "admissions_ewma_30",
+          "mean_abs_shap": 0.13505
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_mean",
+          "mean_abs_shap": 0.13364
+        },
+        {
+          "feature": "transfers_growth_rate_7",
+          "mean_abs_shap": 0.13177
+        },
+        {
+          "feature": "occupancy_rate_roc_1",
+          "mean_abs_shap": 0.13061
+        },
+        {
+          "feature": "occupancy_rate_acceleration_7",
+          "mean_abs_shap": 0.12976
+        },
+        {
+          "feature": "admissions_ewma_7",
+          "mean_abs_shap": 0.12921
+        },
+        {
+          "feature": "transfers_ewma_30",
+          "mean_abs_shap": 0.12848
+        },
+        {
+          "feature": "transfers_lag_30",
+          "mean_abs_shap": 0.12818
+        },
+        {
+          "feature": "occupancy_rate_growth_rate_7",
+          "mean_abs_shap": 0.12648
+        },
+        {
+          "feature": "admissions_lag_1",
+          "mean_abs_shap": 0.12484
+        },
+        {
+          "feature": "occupancy_rate_momentum_7",
+          "mean_abs_shap": 0.12437
+        },
+        {
+          "feature": "discharges_acceleration_7",
+          "mean_abs_shap": 0.12415
+        },
+        {
+          "feature": "admissions_lag_30",
+          "mean_abs_shap": 0.12272
+        },
+        {
+          "feature": "admissions_rolling_7_mean",
+          "mean_abs_shap": 0.11764
+        },
+        {
+          "feature": "occupancy_rate_diff_1",
+          "mean_abs_shap": 0.11548
+        },
+        {
+          "feature": "admissions_growth_rate_7",
+          "mean_abs_shap": 0.11203
+        },
+        {
+          "feature": "transfers_rolling_7_q25",
+          "mean_abs_shap": 0.10937
+        },
+        {
+          "feature": "admissions_lag_7",
+          "mean_abs_shap": 0.10445
+        },
+        {
+          "feature": "occupancy_rate_lag_3",
+          "mean_abs_shap": 0.10024
+        },
+        {
+          "feature": "discharges_rolling_7_mean",
+          "mean_abs_shap": 0.09335
+        },
+        {
+          "feature": "transfers_rolling_7_std",
+          "mean_abs_shap": 0.09274
+        },
+        {
+          "feature": "admissions_rolling_7_std",
+          "mean_abs_shap": 0.09204
+        },
+        {
+          "feature": "discharges_lag_14",
+          "mean_abs_shap": 0.09033
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q75",
+          "mean_abs_shap": 0.08724
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_std",
+          "mean_abs_shap": 0.08561
+        },
+        {
+          "feature": "occupancy_rate_rolling_zscore_14",
+          "mean_abs_shap": 0.08525
+        },
+        {
+          "feature": "admissions_trend_slope_14",
+          "mean_abs_shap": 0.07839
+        },
+        {
+          "feature": "admissions_volatility_14",
+          "mean_abs_shap": 0.07703
+        },
+        {
+          "feature": "admissions_rolling_zscore_14",
+          "mean_abs_shap": 0.0765
+        },
+        {
+          "feature": "discharges_rolling_30_std",
+          "mean_abs_shap": 0.07484
+        },
+        {
+          "feature": "admissions_rolling_14_min",
+          "mean_abs_shap": 0.07474
+        },
+        {
+          "feature": "transfers_rolling_7_var",
+          "mean_abs_shap": 0.07461
+        },
+        {
+          "feature": "admissions_rolling_14_mean",
+          "mean_abs_shap": 0.07339
+        },
+        {
+          "feature": "discharges_growth_rate_7",
+          "mean_abs_shap": 0.06936
+        },
+        {
+          "feature": "transfers_momentum_7",
+          "mean_abs_shap": 0.06874
+        },
+        {
+          "feature": "transfers_rolling_7_mean",
+          "mean_abs_shap": 0.06856
+        },
+        {
+          "feature": "discharges_diff_1",
+          "mean_abs_shap": 0.0659
+        },
+        {
+          "feature": "admissions_momentum_7",
+          "mean_abs_shap": 0.06322
+        },
+        {
+          "feature": "discharges_momentum_7",
+          "mean_abs_shap": 0.06322
+        },
+        {
+          "feature": "transfers_ewma_7",
+          "mean_abs_shap": 0.06019
+        },
+        {
+          "feature": "discharges_rolling_zscore_14",
+          "mean_abs_shap": 0.05761
+        },
+        {
+          "feature": "transfers_lag_1",
+          "mean_abs_shap": 0.05611
+        },
+        {
+          "feature": "discharges_rolling_30_q25",
+          "mean_abs_shap": 0.05598
+        },
+        {
+          "feature": "occupancy_rate_lag_14",
+          "mean_abs_shap": 0.05523
+        },
+        {
+          "feature": "day_of_week_cos",
+          "mean_abs_shap": 0.05469
+        },
+        {
+          "feature": "discharges_rolling_14_median",
+          "mean_abs_shap": 0.05179
+        },
+        {
+          "feature": "discharges_rolling_7_std",
+          "mean_abs_shap": 0.05053
+        },
+        {
+          "feature": "transfers_trend_slope_14",
+          "mean_abs_shap": 0.04928
+        },
+        {
+          "feature": "transfers_rolling_7_q75",
+          "mean_abs_shap": 0.04848
+        },
+        {
+          "feature": "transfers_rolling_30_var",
+          "mean_abs_shap": 0.0476
+        },
+        {
+          "feature": "discharges_volatility_14",
+          "mean_abs_shap": 0.04717
+        },
+        {
+          "feature": "admissions_rolling_14_q75",
+          "mean_abs_shap": 0.0462
+        },
+        {
+          "feature": "transfers_rolling_14_q75",
+          "mean_abs_shap": 0.04602
+        },
+        {
+          "feature": "discharges_ewma_30",
+          "mean_abs_shap": 0.04598
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q25",
+          "mean_abs_shap": 0.04482
+        },
+        {
+          "feature": "admissions_lag_14",
+          "mean_abs_shap": 0.04412
+        },
+        {
+          "feature": "transfers_rolling_7_median",
+          "mean_abs_shap": 0.04326
+        },
+        {
+          "feature": "discharges_rolling_7_var",
+          "mean_abs_shap": 0.042
+        },
+        {
+          "feature": "admissions_rolling_30_std",
+          "mean_abs_shap": 0.04186
+        },
+        {
+          "feature": "transfers_lag_7",
+          "mean_abs_shap": 0.0411
+        },
+        {
+          "feature": "day_of_year_cos",
+          "mean_abs_shap": 0.03868
+        },
+        {
+          "feature": "transfers_rolling_14_std",
+          "mean_abs_shap": 0.03731
+        },
+        {
+          "feature": "admissions_rolling_7_median",
+          "mean_abs_shap": 0.03555
+        },
+        {
+          "feature": "transfers_lag_3",
+          "mean_abs_shap": 0.03551
+        },
+        {
+          "feature": "discharges_rolling_7_min",
+          "mean_abs_shap": 0.03331
+        },
+        {
+          "feature": "transfers_rolling_14_q25",
+          "mean_abs_shap": 0.03206
+        },
+        {
+          "feature": "admissions_rolling_30_mean",
+          "mean_abs_shap": 0.03149
+        },
+        {
+          "feature": "admissions_rolling_7_max",
+          "mean_abs_shap": 0.03095
+        },
+        {
+          "feature": "transfers_rolling_30_mean",
+          "mean_abs_shap": 0.02896
+        },
+        {
+          "feature": "admissions_rolling_30_q25",
+          "mean_abs_shap": 0.02847
+        },
+        {
+          "feature": "transfers_rolling_30_q75",
+          "mean_abs_shap": 0.02479
+        },
+        {
+          "feature": "transfers_lag_14",
+          "mean_abs_shap": 0.024
+        },
+        {
+          "feature": "admissions_rolling_14_max",
+          "mean_abs_shap": 0.01996
+        },
+        {
+          "feature": "admissions_rolling_30_max",
+          "mean_abs_shap": 0.01965
+        },
+        {
+          "feature": "occupancy_rate_ewma_30",
+          "mean_abs_shap": 0.01669
+        },
+        {
+          "feature": "admissions_lag_3",
+          "mean_abs_shap": 0.01375
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q25",
+          "mean_abs_shap": 0.01364
+        },
+        {
+          "feature": "discharges_rolling_30_mean",
+          "mean_abs_shap": 0.01319
+        },
+        {
+          "feature": "transfers_rolling_30_q25",
+          "mean_abs_shap": 0.01135
+        },
+        {
+          "feature": "transfers_rolling_14_median",
+          "mean_abs_shap": 0.01023
+        },
+        {
+          "feature": "admissions_rolling_7_min",
+          "mean_abs_shap": 0.00897
+        },
+        {
+          "feature": "transfers_rolling_14_var",
+          "mean_abs_shap": 0.00843
+        },
+        {
+          "feature": "transfers_cumulative_sum",
+          "mean_abs_shap": 0.0084
+        },
+        {
+          "feature": "discharges_rolling_14_q25",
+          "mean_abs_shap": 0.00779
+        },
+        {
+          "feature": "discharges_rolling_7_q75",
+          "mean_abs_shap": 0.00725
+        },
+        {
+          "feature": "occupancy_rate_ewma_7",
+          "mean_abs_shap": 0.0066
+        },
+        {
+          "feature": "discharges_rolling_30_min",
+          "mean_abs_shap": 0.00634
+        },
+        {
+          "feature": "transfers_rolling_30_max",
+          "mean_abs_shap": 0.00601
+        },
+        {
+          "feature": "admissions_rolling_14_q25",
+          "mean_abs_shap": 0.00579
+        },
+        {
+          "feature": "transfers_rolling_7_min",
+          "mean_abs_shap": 0.0053
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_mean",
+          "mean_abs_shap": 0.00457
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_median",
+          "mean_abs_shap": 0.00455
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q75",
+          "mean_abs_shap": 0.00412
+        },
+        {
+          "feature": "admissions_rolling_7_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_7_q75",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_14_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_q75",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_14_mean",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_14_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_14_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_14_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_30_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_30_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_30_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_30_q75",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_7_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_14_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_14_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_30_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_30_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q25",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q75",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_roc_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_diff_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_roc_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_cumulative_sum",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_diff_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_roc_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_diff_1",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_diff_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_roc_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_cumulative_sum",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_diff_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "week_of_year",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "month",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "quarter",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "year",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_weekend",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_month_start",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_month_end",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_quarter_start",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_quarter_end",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_holiday",
+          "mean_abs_shap": 0.0
+        }
+      ],
+      "local_explanations": [
+        {
+          "row_index": 0,
+          "predicted_value": 33.601,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": -9.74615
+            },
+            {
+              "feature": "transfers_acceleration_7",
+              "shap_value": 1.25917
+            },
+            {
+              "feature": "discharges_trend_slope_14",
+              "shap_value": 0.81941
+            },
+            {
+              "feature": "occupancy_rate_rolling_14_max",
+              "shap_value": -0.62305
+            },
+            {
+              "feature": "day_of_year_sin",
+              "shap_value": -0.51481
+            }
+          ]
+        },
+        {
+          "row_index": 1,
+          "predicted_value": 37.345,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": 3.75781
+            },
+            {
+              "feature": "day_of_year_sin",
+              "shap_value": -0.96061
+            },
+            {
+              "feature": "transfers_acceleration_7",
+              "shap_value": -0.7555
+            },
+            {
+              "feature": "discharges_rolling_14_q75",
+              "shap_value": -0.7421
+            },
+            {
+              "feature": "discharges_trend_slope_14",
+              "shap_value": 0.71725
+            }
+          ]
+        },
+        {
+          "row_index": 2,
+          "predicted_value": 46.593,
+          "top_features": [
+            {
+              "feature": "day_of_week",
+              "shap_value": 4.01258
+            },
+            {
+              "feature": "day_of_year_sin",
+              "shap_value": -0.95681
+            },
+            {
+              "feature": "discharges_trend_slope_14",
+              "shap_value": 0.91064
+            },
+            {
+              "feature": "transfers_acceleration_7",
+              "shap_value": -0.68444
+            },
+            {
+              "feature": "occupancy_rate_rolling_14_min",
+              "shap_value": -0.66014
+            }
+          ]
+        }
+      ],
+      "business_interpretation": "The model relies most heavily on `day_of_week`, consistent with what an operations manager would expect: recent/seasonal patterns in the target metric dominate the forecast, rather than an opaque combination of unrelated signals \u2014 this supports trusting the model's forecasts as operationally grounded rather than a black box."
+    },
+    {
+      "model_name": "catboost",
+      "global_importance": [
+        {
+          "feature": "day_of_week_sin",
+          "mean_abs_shap": 3.60723
+        },
+        {
+          "feature": "is_weekend",
+          "mean_abs_shap": 1.70516
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_max",
+          "mean_abs_shap": 0.70496
+        },
+        {
+          "feature": "admissions_lag_14",
+          "mean_abs_shap": 0.62301
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_min",
+          "mean_abs_shap": 0.50859
+        },
+        {
+          "feature": "transfers_acceleration_7",
+          "mean_abs_shap": 0.46067
+        },
+        {
+          "feature": "discharges_trend_slope_14",
+          "mean_abs_shap": 0.37425
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q25",
+          "mean_abs_shap": 0.33367
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_min",
+          "mean_abs_shap": 0.29545
+        },
+        {
+          "feature": "transfers_roc_1",
+          "mean_abs_shap": 0.28439
+        },
+        {
+          "feature": "discharges_rolling_14_mean",
+          "mean_abs_shap": 0.27249
+        },
+        {
+          "feature": "discharges_lag_14",
+          "mean_abs_shap": 0.26758
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_max",
+          "mean_abs_shap": 0.25607
+        },
+        {
+          "feature": "discharges_lag_7",
+          "mean_abs_shap": 0.2016
+        },
+        {
+          "feature": "admissions_volatility_14",
+          "mean_abs_shap": 0.18819
+        },
+        {
+          "feature": "occupancy_rate_trend_slope_14",
+          "mean_abs_shap": 0.18663
+        },
+        {
+          "feature": "day_of_year_sin",
+          "mean_abs_shap": 0.18358
+        },
+        {
+          "feature": "occupancy_rate_lag_30",
+          "mean_abs_shap": 0.17768
+        },
+        {
+          "feature": "transfers_rolling_7_var",
+          "mean_abs_shap": 0.16751
+        },
+        {
+          "feature": "admissions_diff_1",
+          "mean_abs_shap": 0.16547
+        },
+        {
+          "feature": "admissions_roc_1",
+          "mean_abs_shap": 0.16336
+        },
+        {
+          "feature": "occupancy_rate_roc_1",
+          "mean_abs_shap": 0.16335
+        },
+        {
+          "feature": "discharges_lag_3",
+          "mean_abs_shap": 0.15283
+        },
+        {
+          "feature": "discharges_rolling_30_q75",
+          "mean_abs_shap": 0.15077
+        },
+        {
+          "feature": "transfers_roc_7",
+          "mean_abs_shap": 0.14941
+        },
+        {
+          "feature": "admissions_lag_1",
+          "mean_abs_shap": 0.14818
+        },
+        {
+          "feature": "occupancy_rate_diff_1",
+          "mean_abs_shap": 0.14818
+        },
+        {
+          "feature": "admissions_rolling_7_std",
+          "mean_abs_shap": 0.147
+        },
+        {
+          "feature": "discharges_rolling_zscore_14",
+          "mean_abs_shap": 0.14476
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q25",
+          "mean_abs_shap": 0.14233
+        },
+        {
+          "feature": "admissions_lag_30",
+          "mean_abs_shap": 0.13732
+        },
+        {
+          "feature": "admissions_acceleration_7",
+          "mean_abs_shap": 0.13167
+        },
+        {
+          "feature": "transfers_rolling_zscore_14",
+          "mean_abs_shap": 0.13159
+        },
+        {
+          "feature": "admissions_lag_3",
+          "mean_abs_shap": 0.1295
+        },
+        {
+          "feature": "transfers_volatility_14",
+          "mean_abs_shap": 0.12641
+        },
+        {
+          "feature": "occupancy_rate_lag_1",
+          "mean_abs_shap": 0.12608
+        },
+        {
+          "feature": "transfers_rolling_7_q25",
+          "mean_abs_shap": 0.12543
+        },
+        {
+          "feature": "occupancy_rate_momentum_7",
+          "mean_abs_shap": 0.12404
+        },
+        {
+          "feature": "occupancy_rate_volatility_14",
+          "mean_abs_shap": 0.12393
+        },
+        {
+          "feature": "transfers_rolling_7_median",
+          "mean_abs_shap": 0.1233
+        },
+        {
+          "feature": "discharges_rolling_7_max",
+          "mean_abs_shap": 0.12178
+        },
+        {
+          "feature": "discharges_rolling_7_q25",
+          "mean_abs_shap": 0.12083
+        },
+        {
+          "feature": "occupancy_rate_acceleration_7",
+          "mean_abs_shap": 0.11935
+        },
+        {
+          "feature": "admissions_trend_slope_14",
+          "mean_abs_shap": 0.11342
+        },
+        {
+          "feature": "discharges_rolling_14_var",
+          "mean_abs_shap": 0.11325
+        },
+        {
+          "feature": "occupancy_rate_lag_14",
+          "mean_abs_shap": 0.10342
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_min",
+          "mean_abs_shap": 0.10219
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_var",
+          "mean_abs_shap": 0.10022
+        },
+        {
+          "feature": "occupancy_rate_lag_3",
+          "mean_abs_shap": 0.09928
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_mean",
+          "mean_abs_shap": 0.09905
+        },
+        {
+          "feature": "transfers_rolling_14_mean",
+          "mean_abs_shap": 0.08178
+        },
+        {
+          "feature": "occupancy_rate_lag_7",
+          "mean_abs_shap": 0.08169
+        },
+        {
+          "feature": "discharges_rolling_30_median",
+          "mean_abs_shap": 0.07629
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_var",
+          "mean_abs_shap": 0.07594
+        },
+        {
+          "feature": "transfers_growth_rate_7",
+          "mean_abs_shap": 0.07471
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_std",
+          "mean_abs_shap": 0.07168
+        },
+        {
+          "feature": "transfers_rolling_14_q25",
+          "mean_abs_shap": 0.0711
+        },
+        {
+          "feature": "occupancy_rate_rolling_zscore_14",
+          "mean_abs_shap": 0.07082
+        },
+        {
+          "feature": "admissions_ewma_7",
+          "mean_abs_shap": 0.0699
+        },
+        {
+          "feature": "discharges_growth_rate_7",
+          "mean_abs_shap": 0.06954
+        },
+        {
+          "feature": "transfers_rolling_14_std",
+          "mean_abs_shap": 0.06646
+        },
+        {
+          "feature": "transfers_trend_slope_14",
+          "mean_abs_shap": 0.06156
+        },
+        {
+          "feature": "discharges_rolling_30_std",
+          "mean_abs_shap": 0.06026
+        },
+        {
+          "feature": "discharges_rolling_14_std",
+          "mean_abs_shap": 0.05993
+        },
+        {
+          "feature": "occupancy_rate_growth_rate_7",
+          "mean_abs_shap": 0.05718
+        },
+        {
+          "feature": "admissions_rolling_14_median",
+          "mean_abs_shap": 0.05666
+        },
+        {
+          "feature": "occupancy_rate_diff_7",
+          "mean_abs_shap": 0.05479
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_std",
+          "mean_abs_shap": 0.05469
+        },
+        {
+          "feature": "admissions_rolling_30_mean",
+          "mean_abs_shap": 0.05409
+        },
+        {
+          "feature": "transfers_ewma_30",
+          "mean_abs_shap": 0.0537
+        },
+        {
+          "feature": "transfers_lag_7",
+          "mean_abs_shap": 0.05268
+        },
+        {
+          "feature": "transfers_rolling_30_var",
+          "mean_abs_shap": 0.0516
+        },
+        {
+          "feature": "discharges_diff_1",
+          "mean_abs_shap": 0.05118
+        },
+        {
+          "feature": "discharges_ewma_30",
+          "mean_abs_shap": 0.04938
+        },
+        {
+          "feature": "discharges_rolling_14_q75",
+          "mean_abs_shap": 0.04859
+        },
+        {
+          "feature": "admissions_rolling_zscore_14",
+          "mean_abs_shap": 0.04802
+        },
+        {
+          "feature": "admissions_rolling_14_var",
+          "mean_abs_shap": 0.04745
+        },
+        {
+          "feature": "admissions_rolling_7_var",
+          "mean_abs_shap": 0.04711
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_std",
+          "mean_abs_shap": 0.04687
+        },
+        {
+          "feature": "admissions_rolling_7_mean",
+          "mean_abs_shap": 0.04475
+        },
+        {
+          "feature": "discharges_rolling_7_mean",
+          "mean_abs_shap": 0.04444
+        },
+        {
+          "feature": "transfers_rolling_7_std",
+          "mean_abs_shap": 0.04437
+        },
+        {
+          "feature": "discharges_rolling_30_max",
+          "mean_abs_shap": 0.04279
+        },
+        {
+          "feature": "discharges_lag_1",
+          "mean_abs_shap": 0.04213
+        },
+        {
+          "feature": "discharges_rolling_30_mean",
+          "mean_abs_shap": 0.04186
+        },
+        {
+          "feature": "discharges_rolling_7_min",
+          "mean_abs_shap": 0.04129
+        },
+        {
+          "feature": "discharges_rolling_7_var",
+          "mean_abs_shap": 0.03504
+        },
+        {
+          "feature": "admissions_rolling_14_mean",
+          "mean_abs_shap": 0.03347
+        },
+        {
+          "feature": "transfers_diff_1",
+          "mean_abs_shap": 0.0329
+        },
+        {
+          "feature": "discharges_rolling_14_q25",
+          "mean_abs_shap": 0.03159
+        },
+        {
+          "feature": "transfers_rolling_14_q75",
+          "mean_abs_shap": 0.03009
+        },
+        {
+          "feature": "transfers_rolling_30_std",
+          "mean_abs_shap": 0.02974
+        },
+        {
+          "feature": "occupancy_rate_roc_7",
+          "mean_abs_shap": 0.02971
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_var",
+          "mean_abs_shap": 0.0295
+        },
+        {
+          "feature": "admissions_roc_7",
+          "mean_abs_shap": 0.02943
+        },
+        {
+          "feature": "admissions_lag_7",
+          "mean_abs_shap": 0.02893
+        },
+        {
+          "feature": "transfers_rolling_30_q75",
+          "mean_abs_shap": 0.0269
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_q75",
+          "mean_abs_shap": 0.02667
+        },
+        {
+          "feature": "discharges_roc_1",
+          "mean_abs_shap": 0.02607
+        },
+        {
+          "feature": "admissions_rolling_14_q75",
+          "mean_abs_shap": 0.02565
+        },
+        {
+          "feature": "admissions_momentum_7",
+          "mean_abs_shap": 0.02423
+        },
+        {
+          "feature": "transfers_lag_14",
+          "mean_abs_shap": 0.02351
+        },
+        {
+          "feature": "discharges_rolling_30_var",
+          "mean_abs_shap": 0.02244
+        },
+        {
+          "feature": "admissions_ewma_30",
+          "mean_abs_shap": 0.02193
+        },
+        {
+          "feature": "admissions_growth_rate_7",
+          "mean_abs_shap": 0.02097
+        },
+        {
+          "feature": "transfers_rolling_30_min",
+          "mean_abs_shap": 0.02043
+        },
+        {
+          "feature": "transfers_rolling_7_mean",
+          "mean_abs_shap": 0.01976
+        },
+        {
+          "feature": "discharges_lag_30",
+          "mean_abs_shap": 0.01974
+        },
+        {
+          "feature": "transfers_diff_7",
+          "mean_abs_shap": 0.01874
+        },
+        {
+          "feature": "admissions_rolling_30_q25",
+          "mean_abs_shap": 0.01804
+        },
+        {
+          "feature": "transfers_ewma_7",
+          "mean_abs_shap": 0.01785
+        },
+        {
+          "feature": "admissions_cumulative_sum",
+          "mean_abs_shap": 0.01756
+        },
+        {
+          "feature": "discharges_volatility_14",
+          "mean_abs_shap": 0.01724
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_median",
+          "mean_abs_shap": 0.01658
+        },
+        {
+          "feature": "discharges_diff_7",
+          "mean_abs_shap": 0.01556
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q75",
+          "mean_abs_shap": 0.01514
+        },
+        {
+          "feature": "discharges_rolling_7_std",
+          "mean_abs_shap": 0.01328
+        },
+        {
+          "feature": "discharges_acceleration_7",
+          "mean_abs_shap": 0.01301
+        },
+        {
+          "feature": "day_of_year_cos",
+          "mean_abs_shap": 0.01148
+        },
+        {
+          "feature": "discharges_ewma_7",
+          "mean_abs_shap": 0.01135
+        },
+        {
+          "feature": "admissions_rolling_7_q25",
+          "mean_abs_shap": 0.01082
+        },
+        {
+          "feature": "discharges_rolling_7_q75",
+          "mean_abs_shap": 0.01078
+        },
+        {
+          "feature": "admissions_rolling_7_q75",
+          "mean_abs_shap": 0.00992
+        },
+        {
+          "feature": "admissions_rolling_30_std",
+          "mean_abs_shap": 0.00757
+        },
+        {
+          "feature": "transfers_lag_1",
+          "mean_abs_shap": 0.00735
+        },
+        {
+          "feature": "transfers_lag_30",
+          "mean_abs_shap": 0.00339
+        },
+        {
+          "feature": "occupancy_rate_cumulative_sum",
+          "mean_abs_shap": 0.00246
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_mean",
+          "mean_abs_shap": 0.00216
+        },
+        {
+          "feature": "discharges_cumulative_sum",
+          "mean_abs_shap": 0.00185
+        },
+        {
+          "feature": "admissions_rolling_30_q75",
+          "mean_abs_shap": 0.00165
+        },
+        {
+          "feature": "discharges_rolling_30_q25",
+          "mean_abs_shap": 0.00124
+        },
+        {
+          "feature": "transfers_cumulative_sum",
+          "mean_abs_shap": 6e-05
+        },
+        {
+          "feature": "transfers_lag_3",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_7_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_7_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_7_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_14_std",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_14_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_14_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_14_q25",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_rolling_30_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_7_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_14_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_14_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_14_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_rolling_30_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_7_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_7_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_7_q75",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_14_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_14_var",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_14_min",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_14_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_30_mean",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_30_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_30_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_rolling_30_q25",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_7_q75",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_mean",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_14_q25",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_median",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_rolling_30_max",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_ewma_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "occupancy_rate_ewma_30",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "admissions_diff_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_momentum_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "discharges_roc_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "transfers_momentum_7",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "day_of_week",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "week_of_year",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "month",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "quarter",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "year",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_month_start",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_month_end",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_quarter_start",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_quarter_end",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "day_of_week_cos",
+          "mean_abs_shap": 0.0
+        },
+        {
+          "feature": "is_holiday",
+          "mean_abs_shap": 0.0
+        }
+      ],
+      "local_explanations": [
+        {
+          "row_index": 0,
+          "predicted_value": 32.192,
+          "top_features": [
+            {
+              "feature": "day_of_week_sin",
+              "shap_value": -6.12712
+            },
+            {
+              "feature": "is_weekend",
+              "shap_value": -2.19209
+            },
+            {
+              "feature": "discharges_ewma_30",
+              "shap_value": 1.82225
+            },
+            {
+              "feature": "admissions_lag_14",
+              "shap_value": -1.66327
+            },
+            {
+              "feature": "occupancy_rate_rolling_7_min",
+              "shap_value": -0.87877
+            }
+          ]
+        },
+        {
+          "row_index": 1,
+          "predicted_value": 37.772,
+          "top_features": [
+            {
+              "feature": "day_of_week_sin",
+              "shap_value": 2.48176
+            },
+            {
+              "feature": "is_weekend",
+              "shap_value": 0.97625
+            },
+            {
+              "feature": "occupancy_rate_rolling_7_max",
+              "shap_value": -0.93387
+            },
+            {
+              "feature": "occupancy_rate_rolling_14_max",
+              "shap_value": -0.8357
+            },
+            {
+              "feature": "occupancy_rate_rolling_7_mean",
+              "shap_value": -0.65653
+            }
+          ]
+        },
+        {
+          "row_index": 2,
+          "predicted_value": 46.464,
+          "top_features": [
+            {
+              "feature": "day_of_week_sin",
+              "shap_value": 2.48087
+            },
+            {
+              "feature": "discharges_ewma_30",
+              "shap_value": 1.6991
+            },
+            {
+              "feature": "is_weekend",
+              "shap_value": 1.10582
+            },
+            {
+              "feature": "occupancy_rate_rolling_14_max",
+              "shap_value": -0.8357
+            },
+            {
+              "feature": "transfers_rolling_7_var",
+              "shap_value": 0.60873
+            }
+          ]
+        }
+      ],
+      "business_interpretation": "The model relies most heavily on `day_of_week_sin`, consistent with what an operations manager would expect: recent/seasonal patterns in the target metric dominate the forecast, rather than an opaque combination of unrelated signals \u2014 this supports trusting the model's forecasts as operationally grounded rather than a black box."
+    }
+  ],
+  "deep_learning_gate_decision": {
+    "should_train": false,
+    "reason": "Deep learning training is SKIPPED for this dataset: historical coverage 399d < required 730d. Recurrent architectures (LSTM/GRU) are data-hungry and prone to overfitting on a single facility's daily series at this scale; classical and gradient-boosted models are expected to generalize better with the data currently available. This decision will be automatically re-evaluated as more history accumulates.",
+    "evidence": {
+      "historical_coverage_days": 399,
+      "min_history_days_required": 730,
+      "readiness_score": 0.767,
+      "min_readiness_score_required": 0.7
+    }
+  }
+}

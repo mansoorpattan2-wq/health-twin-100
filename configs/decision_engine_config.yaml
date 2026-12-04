@@ -1,0 +1,74 @@
+# HealthTwin AI — Phase 6 Decision Intelligence Engine Configuration
+#
+# Consumes Phase 1's processed dataset, Phase 4's champion/benchmark
+# diagnostics, and Phase 5's explainability diagnostics directly. Does
+# not retrain, re-benchmark, or re-explain any model.
+
+pipeline_version: "1.0.0"
+
+paths:
+  processed_data_path: "data/processed/processed_latest.csv"
+  feature_store_dir: "data/feature_store"
+  benchmark_diagnostics_path: "reports/benchmark_suite/benchmark_suite_diagnostics.json"
+  explainability_diagnostics_path: "reports/explainability/explainability_diagnostics.json"
+  research_diagnostics_path: "reports/forecast_lab/forecast_lab_diagnostics.json"
+  reports_dir: "reports/decision_engine"
+  figures_dir: "reports/decision_engine/figures"
+  dashboard_api_dir: "reports/decision_engine/dashboard_api"
+
+schema:
+  date_column: "date"
+  admissions_column: "admissions"
+  discharges_column: "discharges"
+  transfers_column: "transfers"
+  occupancy_column: "occupancy_rate"
+  forecast_horizons: [7, 14, 30]
+
+capacity:
+  total_bed_capacity: 60
+  buffer_target_pct: 0.15
+  stress_warning_threshold: 0.85
+  stress_critical_threshold: 0.95
+  trend_window_days: 14
+
+risk:
+  capacity_risk_weight: 0.30
+  forecast_risk_weight: 0.20
+  operational_risk_weight: 0.20
+  staffing_risk_weight: 0.15
+  resource_risk_weight: 0.15
+  low_threshold: 0.25
+  moderate_threshold: 0.50
+  high_threshold: 0.75
+
+resources:
+  patients_per_nurse: 4.0
+  patients_per_case_worker: 12.0
+  beds_per_support_staff: 8.0
+  shortage_buffer_pct: 0.10
+  current_nurses: 12.0
+  current_case_workers: 4.0
+  current_support_staff: 6.0
+
+alerts:
+  surge_relative_threshold: 0.20
+  slowdown_relative_threshold: -0.20
+  high_uncertainty_relative_width: 0.30
+  trust_decline_threshold: 70.0
+  lookahead_days: 7
+
+priority:
+  risk_weight: 0.30
+  urgency_weight: 0.25
+  confidence_weight: 0.15
+  business_impact_weight: 0.20
+  operational_cost_weight: 0.10
+
+confidence:
+  forecast_confidence_weight: 0.25
+  trust_score_weight: 0.25
+  interval_width_weight: 0.15
+  drift_weight: 0.15
+  data_quality_weight: 0.10
+  explainability_stability_weight: 0.10
+  min_reliable_score: 60.0

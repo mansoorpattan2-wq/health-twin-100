@@ -1,0 +1,59 @@
+# HealthTwin AI — Phase 1 Data Engineering Pipeline Configuration
+#
+# This is the single source of truth for pipeline behavior. Nothing in
+# src/ should hardcode a path, column name, or threshold — if a value
+# needs to change, it should change here, not in code.
+
+pipeline_version: "1.0.0"
+
+paths:
+  input_path: "data/raw/sample_operational_data.csv"
+  output_dir: "data/processed"
+  reports_dir: "reports"
+  log_dir: "logs"
+  metadata_dir: "data/processed/metadata"
+
+schema:
+  date_column: "date"
+  target_columns:
+    - "admissions"
+    - "discharges"
+    - "transfers"
+    - "occupancy_rate"
+  required_columns:
+    - "date"
+    - "facility_id"
+    - "admissions"
+    - "discharges"
+    - "transfers"
+    - "occupancy_rate"
+  categorical_columns:
+    - "facility_id"
+    - "ward"
+
+validation:
+  max_null_percentage: 0.10
+  allow_negative_counts: false
+  max_allowed_time_gap_days: 3
+  duplicate_check_columns:
+    - "date"
+    - "facility_id"
+
+preprocessing:
+  missing_value_strategy: "interpolate"   # ffill | bfill | interpolate | zero | drop
+  duplicate_handling: "drop_last"          # drop_first | drop_last | keep
+  outlier_method: "iqr"                    # iqr | zscore | none
+  outlier_action: "flag"                   # flag | clip | drop
+  outlier_zscore_threshold: 3.5
+  normalize_features: false
+
+quality:
+  completeness_weight: 0.25
+  consistency_weight: 0.20
+  validity_weight: 0.25
+  uniqueness_weight: 0.15
+  timeliness_weight: 0.15
+  min_acceptable_score: 0.75
+
+logging:
+  level: "INFO"

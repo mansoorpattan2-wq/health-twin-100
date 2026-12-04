@@ -1,0 +1,57 @@
+# HealthTwin AI — Phase 3 ForecastLab AI Configuration
+#
+# Every window, threshold, and path used by any lab is defined here.
+# ForecastLab AI consumes Phase 1's processed dataset and Phase 2's
+# Feature Store output — it does not re-run ingestion or feature
+# generation itself.
+
+pipeline_version: "1.0.0"
+
+paths:
+  processed_data_path: "data/processed/processed_latest.csv"
+  feature_store_dir: "data/feature_store"
+  reports_dir: "reports/forecast_lab"
+  figures_dir: "reports/forecast_lab/figures"
+  docs_dir: "docs/forecast_lab"
+
+schema:
+  date_column: "date"
+  target_columns:
+    - "admissions"
+    - "discharges"
+    - "transfers"
+    - "occupancy_rate"
+
+diagnostics:
+  seasonal_period: 7
+  max_acf_lags: 30
+  stationarity_alpha: 0.05
+  min_observations_for_stl: 21
+
+change_points:
+  method: "pelt"       # pelt | binseg | window
+  penalty: 10.0
+  min_size: 7
+
+anomaly:
+  rolling_window: 14
+  rolling_zscore_threshold: 3.0
+  isolation_forest_contamination: 0.05
+  residual_zscore_threshold: 3.0
+  random_state: 42
+
+correlation:
+  high_correlation_threshold: 0.90
+  vif_threshold: 10.0
+  max_features_for_vif: 30
+
+readiness:
+  data_quality_weight: 0.15
+  historical_depth_weight: 0.10
+  trend_clarity_weight: 0.10
+  seasonality_strength_weight: 0.15
+  stationarity_weight: 0.15
+  missingness_weight: 0.15
+  feature_richness_weight: 0.10
+  operational_stability_weight: 0.10
+  min_acceptable_score: 0.65

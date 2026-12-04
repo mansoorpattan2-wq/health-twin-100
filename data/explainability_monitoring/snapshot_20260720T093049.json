@@ -1,0 +1,11 @@
+{
+  "snapshot_id": "20260720T093049",
+  "created_at": "2026-07-20T09:30:49.035451+00:00",
+  "model_name": "xgboost",
+  "trust_score": 80.61458257399799,
+  "confidence_level": "High confidence",
+  "prediction_drift_psi": 0.8450074967108763,
+  "prediction_drift_severity": "significant",
+  "importance_drift_correlation": 0.9482525671050263,
+  "n_significant_feature_drifts": 119
+}

@@ -1,0 +1,129 @@
+{
+  "shape": {
+    "rows": 398,
+    "columns": 7
+  },
+  "memory_usage_mb": 0.0769,
+  "columns": [
+    {
+      "name": "date",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "cardinality": 397,
+      "is_numeric": false,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "max": null,
+      "median": null
+    },
+    {
+      "name": "facility_id",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "cardinality": 1,
+      "is_numeric": false,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "max": null,
+      "median": null
+    },
+    {
+      "name": "ward",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "cardinality": 3,
+      "is_numeric": false,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "max": null,
+      "median": null
+    },
+    {
+      "name": "admissions",
+      "dtype": "float64",
+      "missing_count": 5,
+      "missing_percentage": 0.01256281407035176,
+      "cardinality": 41,
+      "is_numeric": true,
+      "mean": 43.39440203562341,
+      "std": 9.228099789540105,
+      "min": -5.0,
+      "max": 59.0,
+      "median": 46.0
+    },
+    {
+      "name": "discharges",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "cardinality": 44,
+      "is_numeric": true,
+      "mean": 41.19597989949749,
+      "std": 9.091019396752987,
+      "min": 9.0,
+      "max": 59.0,
+      "median": 43.0
+    },
+    {
+      "name": "transfers",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "cardinality": 12,
+      "is_numeric": true,
+      "mean": 5.025125628140704,
+      "std": 2.0897668049424265,
+      "min": 0.0,
+      "max": 11.0,
+      "median": 5.0
+    },
+    {
+      "name": "occupancy_rate",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "cardinality": 380,
+      "is_numeric": true,
+      "mean": 0.6001386934673367,
+      "std": 0.12043657950524597,
+      "min": -0.2,
+      "max": 1.4,
+      "median": 0.60075
+    }
+  ],
+  "correlation_summary": {
+    "admissions": {
+      "admissions": 1.0,
+      "discharges": 0.895,
+      "transfers": 0.015,
+      "occupancy_rate": 0.291
+    },
+    "discharges": {
+      "admissions": 0.895,
+      "discharges": 1.0,
+      "transfers": -0.008,
+      "occupancy_rate": 0.321
+    },
+    "transfers": {
+      "admissions": 0.015,
+      "discharges": -0.008,
+      "transfers": 1.0,
+      "occupancy_rate": 0.028
+    },
+    "occupancy_rate": {
+      "admissions": 0.291,
+      "discharges": 0.321,
+      "transfers": 0.028,
+      "occupancy_rate": 1.0
+    }
+  },
+  "time_span_days": 399,
+  "sampling_frequency": "daily",
+  "potential_anomalies": []
+}

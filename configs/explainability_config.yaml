@@ -1,0 +1,54 @@
+# HealthTwin AI — Phase 5 ExplainX AI Configuration
+#
+# Consumes Phase 4's champion/challenger results, Phase 2's Feature Store,
+# and Phase 3's diagnostics directly. Does not re-train or re-benchmark.
+
+pipeline_version: "1.0.0"
+
+paths:
+  processed_data_path: "data/processed/processed_latest.csv"
+  feature_store_dir: "data/feature_store"
+  benchmark_diagnostics_path: "reports/benchmark_suite/benchmark_suite_diagnostics.json"
+  research_diagnostics_path: "reports/forecast_lab/forecast_lab_diagnostics.json"
+  reports_dir: "reports/explainability"
+  figures_dir: "reports/explainability/figures"
+  monitoring_dir: "data/explainability_monitoring"
+
+schema:
+  date_column: "date"
+  target_column: "admissions"
+
+global_explainability:
+  n_bootstrap_samples: 15
+  bootstrap_fraction: 0.8
+  top_k_features: 15
+  random_state: 42
+
+local_explainability:
+  n_local_examples: 5
+
+interaction:
+  top_k_for_interactions: 8
+  max_samples_for_interactions: 60
+
+sensitivity:
+  perturbation_fractions: [-0.20, -0.10, 0.10, 0.20]
+  n_curve_points: 15
+
+counterfactual:
+  target_relative_changes: [-0.15, 0.15]
+  max_features_to_change: 3
+  max_search_steps: 50
+
+drift:
+  early_window_fraction: 0.5
+  psi_warning_threshold: 0.10
+  psi_critical_threshold: 0.25
+
+trust:
+  model_stability_weight: 0.25
+  explanation_consistency_weight: 0.20
+  prediction_confidence_weight: 0.20
+  data_quality_weight: 0.20
+  forecast_readiness_weight: 0.15
+  min_acceptable_score: 60.0

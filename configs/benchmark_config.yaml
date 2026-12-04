@@ -1,0 +1,50 @@
+# HealthTwin AI — Phase 4 Forecast Benchmark Suite Configuration
+#
+# Consumes Phase 1's processed dataset, Phase 2's Feature Store output,
+# and Phase 3's forecast_lab_diagnostics.json directly. Does not re-run
+# ingestion, feature engineering, or statistical diagnostics.
+
+pipeline_version: "1.0.0"
+
+paths:
+  processed_data_path: "data/processed/processed_latest.csv"
+  feature_store_dir: "data/feature_store"
+  research_diagnostics_path: "reports/forecast_lab/forecast_lab_diagnostics.json"
+  reports_dir: "reports/benchmark_suite"
+  figures_dir: "reports/benchmark_suite/figures"
+  model_registry_dir: "data/model_registry"
+  mlflow_tracking_dir: "mlruns"
+  model_cards_dir: "docs/model_cards"
+
+schema:
+  date_column: "date"
+  target_columns:
+    - "admissions"   # primary target column benchmarked end-to-end this run (see pipeline scope note)
+    - "discharges"
+    - "transfers"
+    - "occupancy_rate"
+
+validation:
+  horizons: [7, 14, 30]
+  window_strategy: "expanding"   # expanding | rolling
+  min_train_size: 150
+  step_size: 30
+  seasonal_period: 7
+  random_state: 42
+
+optuna:
+  n_trials: 10
+  timeout_seconds: 45
+  random_state: 42
+
+deep_learning_gate:
+  min_history_days_required: 730
+  min_readiness_score_required: 0.70
+  allow_experimental_training: false
+
+champion_selection:
+  accuracy_weight: 0.40
+  stability_weight: 0.20
+  interpretability_weight: 0.15
+  runtime_weight: 0.10
+  readiness_alignment_weight: 0.15
