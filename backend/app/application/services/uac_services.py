@@ -134,3 +134,145 @@ class UACDomainService:
             "cross_target_analysis": raw.get("cross_target_analysis"),
             "targets": targets_summary,
         }
+
+    # ------------------------------------------------------------------
+    # Phase 0.4: ExplainX & Forecast Reliability
+    # ------------------------------------------------------------------
+
+    def _validate_target(self, target: str) -> None:
+        if target not in VALID_UAC_TARGETS:
+            raise ValueError(
+                f"Invalid UAC forecasting target '{target}'. Valid targets: {sorted(VALID_UAC_TARGETS)}"
+            )
+
+    def get_explanation(
+        self,
+        target: str,
+        horizon: int = 1,
+        horizon_type: str = "obs",
+        use_cache: bool = True,
+    ) -> dict[str, Any]:
+        self._validate_target(target)
+        from src.uac.explainx import UACExplainXEngine
+
+        engine = UACExplainXEngine(self.repo.root)
+        res = engine.explain(
+            target=target,
+            horizon_type=horizon_type,
+            horizon_value=horizon,
+            use_cache=use_cache,
+        )
+        return res.to_public_dict()
+
+    def get_reliability_overview(self) -> dict[str, Any]:
+        report = self.repo.load_reliability_report()
+        compact_targets = {}
+        for t, tinfo in (report.get("targets") or {}).items():
+            compact_targets[t] = {
+                "mean_reliability_indicator": tinfo.get("mean_reliability_indicator"),
+                "min_reliability_indicator": tinfo.get("min_reliability_indicator"),
+                "max_reliability_indicator": tinfo.get("max_reliability_indicator"),
+                "horizons": [
+                    {
+                        "horizon_key": h.get("horizon_key"),
+                        "champion_model": h.get("champion_model"),
+                        "model_category": h.get("model_category"),
+                        "reliability_indicator": h.get("reliability_indicator"),
+                        "reliability_band": h.get("reliability_band"),
+                        "confidence_band": h.get("confidence_band"),
+                        "component_scores": h.get("component_scores"),
+                        "small_sample_calibration_warning": h.get("small_sample_calibration_warning"),
+                    }
+                    for h in (tinfo.get("horizons") or [])
+                ],
+            }
+        return {
+            "pipeline_version": report.get("pipeline_version"),
+            "generated_at_utc": report.get("generated_at_utc"),
+            "indicator_definition": report.get("indicator_definition"),
+            "empirical_validation": report.get("empirical_validation"),
+            "interval_comparison_summary": report.get("interval_comparison_summary"),
+            "targets": compact_targets,
+        }
+
+    def get_target_reliability(
+        self,
+        target: str,
+        horizon: int | None = None,
+        horizon_type: str = "obs",
+    ) -> dict[str, Any]:
+        self._validate_target(target)
+        report = self.repo.load_reliability_report()
+        t_data = (report.get("targets") or {}).get(target)
+        if t_data is None:
+            raise FileNotFoundError(f"Reliability data unavailable for target '{target}'.")
+        if horizon is not None:
+            from src.uac.serving import UACForecastServer
+
+            h_key = UACForecastServer.resolve_horizon_key(horizon_type, int(horizon))
+            for rec in t_data.get("horizons") or []:
+                if rec.get("horizon_key") == h_key:
+                    return rec
+            raise ValueError(f"Horizon '{h_key}' unavailable for target '{target}'.")
+        return {
+            "target": target,
+            "indicator_definition": report.get("indicator_definition"),
+            **t_data,
+        }
+
+    def get_target_diagnostics(
+        self,
+        target: str,
+        horizon: int | None = None,
+        horizon_type: str = "obs",
+    ) -> dict[str, Any]:
+        self._validate_target(target)
+        report = self.repo.load_residual_diagnostics()
+        t_data = (report.get("targets") or {}).get(target)
+        if t_data is None:
+            raise FileNotFoundError(f"Residual diagnostics unavailable for target '{target}'.")
+        if horizon is not None:
+            from src.uac.serving import UACForecastServer
+
+            h_key = UACForecastServer.resolve_horizon_key(horizon_type, int(horizon))
+            if h_key not in t_data:
+                raise ValueError(f"Diagnostics for horizon '{h_key}' unavailable for target '{target}'.")
+            return t_data[h_key]
+        return {
+            "target": target,
+            "pipeline_version": report.get("pipeline_version"),
+            "generated_at_utc": report.get("generated_at_utc"),
+            "horizons": t_data,
+        }
+
+    def get_drift_monitoring(self) -> dict[str, Any]:
+        return self.repo.load_drift_monitoring()
+
+    def get_regime_analysis(self) -> dict[str, Any]:
+        return self.repo.load_regime_analysis()
+
+    def get_interval_calibration(
+        self,
+        target: str,
+        horizon: int | None = None,
+        horizon_type: str = "obs",
+    ) -> dict[str, Any]:
+        self._validate_target(target)
+        report = self.repo.load_interval_calibration_report()
+        t_data = (report.get("targets") or {}).get(target)
+        if t_data is None:
+            raise FileNotFoundError(f"Interval calibration report unavailable for target '{target}'.")
+        if horizon is not None:
+            from src.uac.serving import UACForecastServer
+
+            h_key = UACForecastServer.resolve_horizon_key(horizon_type, int(horizon))
+            if h_key not in t_data:
+                raise ValueError(f"Interval calibration unavailable for '{h_key}' on '{target}'.")
+            return t_data[h_key]
+        return {
+            "target": target,
+            "pipeline_version": report.get("pipeline_version"),
+            "generated_at_utc": report.get("generated_at_utc"),
+            "summary": report.get("summary"),
+            "horizons": t_data,
+        }

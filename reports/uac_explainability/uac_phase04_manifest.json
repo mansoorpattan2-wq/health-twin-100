@@ -1,0 +1,78 @@
+{
+  "pipeline_version": "0.4.0-uac-explainx",
+  "generated_at_utc": "2026-12-04T12:57:25.556130+00:00",
+  "explainx_summary": {
+    "total_champions": 35,
+    "ready_count": 35,
+    "shap_applicable_count": 11,
+    "non_shap_count": 24,
+    "explanation_method_counts": {
+      "statistical_structural_decomposition": 11,
+      "shap_tree_explainer": 11,
+      "deterministic_baseline_rule": 10,
+      "linear_ridge_standardized_decomposition": 3
+    },
+    "tree_shap_max_reconstruction_error_overall": 0.0
+  },
+  "reliability_validation": {
+    "n_target_horizon_pairs": 35,
+    "spearman_corr_vs_locked_2025_norm_mae": -0.1874,
+    "spearman_p_value": 0.281049,
+    "pearson_corr_vs_locked_2025_norm_mae": -0.1222,
+    "pearson_p_value": 0.484478,
+    "interpretation": "Negative correlation indicates higher reliability_indicator pairs tend to have lower locked 2025 normalized forecast error."
+  },
+  "interval_summary": {
+    "total_champions": 35,
+    "small_sample_evaluation_threshold": 15,
+    "champions_with_small_sample_warning": 35,
+    "adaptive_80_improves_winkler_count": 17,
+    "adaptive_95_improves_winkler_count": 16,
+    "signed_target_non_negative_excluded": "transfer_discharge_imbalance_proxy"
+  },
+  "residual_summary": {
+    "total_champions_diagnosed": 35,
+    "champions_with_ljung_box_p_lt_0_05": [
+      "cbp_transfers:cal_7d"
+    ],
+    "total_residual_outliers_abs_z_gt_2": 37
+  },
+  "drift_alert_summary": {
+    "total_alerts": 20,
+    "counts_by_severity": {
+      "INFO": 1,
+      "WATCH": 5,
+      "WARNING": 0,
+      "CRITICAL": 14
+    }
+  },
+  "regime_rank_summary": {
+    "evaluated_target_horizons": 35,
+    "winner_changed_2024_vs_2025_count": 27,
+    "pooled_champion_also_best_in_2025_count": 10,
+    "mean_spearman_rank_corr": 0.1297
+  },
+  "seasonal_obs5_summary": {
+    "total_valid_lag5_pairs": 715,
+    "same_weekday_match_count": 539,
+    "same_weekday_match_rate": 0.7538,
+    "exact_7_calendar_days_rate": 0.7483,
+    "calendar_span_days_min": 5,
+    "calendar_span_days_max": 17
+  },
+  "figure_paths": [
+    "reports/uac_explainability/figures/fig01_reliability_heatmap_targets_x_horizons.png",
+    "reports/uac_explainability/figures/fig02_reliability_component_breakdown.png",
+    "reports/uac_explainability/figures/fig03_tree_shap_global_importance_hhs_discharges.png",
+    "reports/uac_explainability/figures/fig04_tree_shap_local_waterfall_stock_vs_flow.png",
+    "reports/uac_explainability/figures/fig05_linear_standardized_vs_unscaled_contributions.png",
+    "reports/uac_explainability/figures/fig06_statistical_structural_decomposition.png",
+    "reports/uac_explainability/figures/fig07_interval_coverage_vs_nominal_with_wilson_ci.png",
+    "reports/uac_explainability/figures/fig08_raw_vs_non_negative_constrained_intervals.png",
+    "reports/uac_explainability/figures/fig09_rolling_vs_adaptive_conformal_winkler.png",
+    "reports/uac_explainability/figures/fig10_residual_diagnostics_summary_grid.png",
+    "reports/uac_explainability/figures/fig11_drift_psi_and_ks_heatmap.png",
+    "reports/uac_explainability/figures/fig12_regime_shift_2024_vs_2025_rank_stability.png",
+    "reports/uac_explainability/figures/fig13_obs5_seasonal_alignment_audit.png"
+  ]
+}

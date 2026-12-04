@@ -1,0 +1,114 @@
+{
+  "status": "ready",
+  "target": "hhs_care_population",
+  "horizon_key": "cal_30d",
+  "horizon_type": "cal",
+  "horizon_value": 30,
+  "champion_model": "sarima",
+  "model_category": "classical",
+  "model_version": "0.3.0-uac-5894cb98d90f",
+  "dataset_version": "05b17fc34ffe895b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "origin_timestamp": "2025-12-21",
+  "expected_observation_timestamp": "2026-01-20",
+  "explanation_method": "statistical_structural_decomposition",
+  "shap_applicable": false,
+  "baseline_reference_prediction": 2484.0,
+  "explained_prediction": 2493.9785,
+  "output_transformation_note": "SARIMA projects 22 observation step(s) forward from latest anchor 2484.00 -> 2493.98.",
+  "global_importance": [],
+  "local_contributions": [],
+  "top_positive_contributors": [],
+  "top_negative_contributors": [],
+  "structural_details": {
+    "fitted_params": {
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        1,
+        5
+      ]
+    },
+    "forecast_steps_in_observations": 22,
+    "recent_observations_window": [
+      {
+        "date": "2025-12-08",
+        "value": 2440.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-09",
+        "value": 2443.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-10",
+        "value": 2439.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-11",
+        "value": 2437.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-14",
+        "value": 2462.0,
+        "gap_days": 3
+      },
+      {
+        "date": "2025-12-15",
+        "value": 2470.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-16",
+        "value": 2468.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-17",
+        "value": 2481.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-18",
+        "value": 2472.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-21",
+        "value": 2484.0,
+        "gap_days": 3
+      }
+    ],
+    "latest_observed_anchor": 2484.0,
+    "net_predicted_change_from_latest": 9.9785,
+    "training_window": "2023-01-12..2025-12-21 (720 obs)",
+    "fitted_coefficients": {
+      "ar.L1": 0.99445,
+      "ma.L1": -0.99425,
+      "ar.S.L5": 0.39696,
+      "ma.S.L5": 0.27258,
+      "sigma2": 12005.99564
+    },
+    "aic": 8806.93,
+    "bic": 8829.82
+  },
+  "consistency_check": {
+    "matches_served_point_forecast": true
+  },
+  "limitations": [
+    "Statistical time-series model: SHAP feature attributions are NOT applicable and deliberately omitted.",
+    "Structural explanation describes lag/differencing/smoothing dynamics estimated over the full 720-observation sequence.",
+    "CRITICAL SARIMA CADENCE DISCLOSURE: seasonal_period=5 operates in OBSERVATION STEPS (~Sun-Thu), NOT 5 calendar days; empirically t-5 matches the same weekday on 75.38% of observations due to holidays/gaps."
+  ],
+  "causal_disclaimer": "Feature attributions and model structures explain how the fitted statistical/ML mapping relates historical inputs to the forecast. They do NOT establish real-world causal mechanisms or individual child-level outcomes.",
+  "cache_hit": false,
+  "generated_at_utc": "2026-12-04T12:48:25.968506+00:00"
+}

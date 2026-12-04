@@ -1,0 +1,255 @@
+{
+  "status": "ready",
+  "target": "hhs_discharges",
+  "horizon_key": "cal_7d",
+  "horizon_type": "cal",
+  "horizon_value": 7,
+  "champion_model": "catboost",
+  "model_category": "machine_learning",
+  "model_version": "0.3.0-uac-8bfddb21a444",
+  "dataset_version": "05b17fc34ffe895b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "origin_timestamp": "2025-12-21",
+  "expected_observation_timestamp": "2025-12-28",
+  "explanation_method": "shap_tree_explainer",
+  "shap_applicable": true,
+  "baseline_reference_prediction": 168.0228,
+  "explained_prediction": 18.5088,
+  "output_transformation_note": "Direct-level model: base_value(168.02) + sum(SHAP) = 18.51 predicts level directly.",
+  "global_importance": [
+    {
+      "feature": "hhs_care_population_rolling_5_median",
+      "mean_abs_shap": 21.14212,
+      "permutation_mae_delta": 1.50404,
+      "gain_importance": 4.41233
+    },
+    {
+      "feature": "hhs_discharges_at_origin",
+      "mean_abs_shap": 20.35336,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 22.84181
+    },
+    {
+      "feature": "hhs_care_population_lag_1",
+      "mean_abs_shap": 14.79314,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 11.53657
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_max",
+      "mean_abs_shap": 13.8683,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 2.57501
+    },
+    {
+      "feature": "hhs_discharges_lag_5",
+      "mean_abs_shap": 12.88043,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 10.61637
+    },
+    {
+      "feature": "hhs_care_population_rolling_10_q25",
+      "mean_abs_shap": 12.23485,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 20.42903
+    },
+    {
+      "feature": "hhs_discharges_rolling_5_mean",
+      "mean_abs_shap": 10.56963,
+      "permutation_mae_delta": 1.08951,
+      "gain_importance": 1.31415
+    },
+    {
+      "feature": "hhs_discharges_lag_1",
+      "mean_abs_shap": 8.25534,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 2.0034
+    },
+    {
+      "feature": "hhs_care_population_ewma_5",
+      "mean_abs_shap": 7.97651,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 3.82431
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_q75",
+      "mean_abs_shap": 7.50884,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 2.90955
+    },
+    {
+      "feature": "hhs_care_population_rolling_10_median",
+      "mean_abs_shap": 6.59197,
+      "permutation_mae_delta": 0.03099,
+      "gain_importance": 6.76615
+    },
+    {
+      "feature": "hhs_care_population_at_origin",
+      "mean_abs_shap": 4.45741,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 1.77898
+    }
+  ],
+  "local_contributions": [
+    {
+      "feature": "hhs_discharges_at_origin",
+      "feature_value": 14.0,
+      "shap_contribution": -23.25049
+    },
+    {
+      "feature": "hhs_discharges_lag_5",
+      "feature_value": 8.0,
+      "shap_contribution": -14.50098
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_max",
+      "feature_value": 2481.0,
+      "shap_contribution": -13.8683
+    },
+    {
+      "feature": "hhs_discharges_rolling_5_mean",
+      "feature_value": 10.0,
+      "shap_contribution": -13.77461
+    },
+    {
+      "feature": "hhs_care_population_lag_1",
+      "feature_value": 2472.0,
+      "shap_contribution": -13.08757
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_median",
+      "feature_value": 2470.0,
+      "shap_contribution": -11.54508
+    },
+    {
+      "feature": "hhs_care_population_rolling_10_q25",
+      "feature_value": 2439.25,
+      "shap_contribution": -11.31107
+    },
+    {
+      "feature": "hhs_discharges_lag_1",
+      "feature_value": 16.0,
+      "shap_contribution": -8.25534
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_q75",
+      "feature_value": 2472.0,
+      "shap_contribution": -8.2281
+    },
+    {
+      "feature": "hhs_care_population_ewma_5",
+      "feature_value": 2467.6099,
+      "shap_contribution": -7.97651
+    },
+    {
+      "feature": "hhs_care_population_rolling_10_median",
+      "feature_value": 2452.5,
+      "shap_contribution": -5.85143
+    },
+    {
+      "feature": "hhs_care_population_at_origin",
+      "feature_value": 2484.0,
+      "shap_contribution": -4.93651
+    }
+  ],
+  "top_positive_contributors": [
+    {
+      "feature": "uac_obs_gap_days",
+      "feature_value": 3.0,
+      "shap_contribution": 1.12879
+    },
+    {
+      "feature": "hhs_care_population_rolling_10_q75",
+      "feature_value": 2469.5,
+      "shap_contribution": 0.47547
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_min",
+      "feature_value": 2462.0,
+      "shap_contribution": 0.03823
+    }
+  ],
+  "top_negative_contributors": [
+    {
+      "feature": "hhs_discharges_at_origin",
+      "feature_value": 14.0,
+      "shap_contribution": -23.25049
+    },
+    {
+      "feature": "hhs_discharges_lag_5",
+      "feature_value": 8.0,
+      "shap_contribution": -14.50098
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_max",
+      "feature_value": 2481.0,
+      "shap_contribution": -13.8683
+    },
+    {
+      "feature": "hhs_discharges_rolling_5_mean",
+      "feature_value": 10.0,
+      "shap_contribution": -13.77461
+    },
+    {
+      "feature": "hhs_care_population_lag_1",
+      "feature_value": 2472.0,
+      "shap_contribution": -13.08757
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_median",
+      "feature_value": 2470.0,
+      "shap_contribution": -11.54508
+    },
+    {
+      "feature": "hhs_care_population_rolling_10_q25",
+      "feature_value": 2439.25,
+      "shap_contribution": -11.31107
+    },
+    {
+      "feature": "hhs_discharges_lag_1",
+      "feature_value": 16.0,
+      "shap_contribution": -8.25534
+    },
+    {
+      "feature": "hhs_care_population_rolling_5_q75",
+      "feature_value": 2472.0,
+      "shap_contribution": -8.2281
+    },
+    {
+      "feature": "hhs_care_population_ewma_5",
+      "feature_value": 2467.6099,
+      "shap_contribution": -7.97651
+    },
+    {
+      "feature": "hhs_care_population_rolling_10_median",
+      "feature_value": 2452.5,
+      "shap_contribution": -5.85143
+    },
+    {
+      "feature": "hhs_care_population_at_origin",
+      "feature_value": 2484.0,
+      "shap_contribution": -4.93651
+    }
+  ],
+  "structural_details": {
+    "global_sample_size": 120,
+    "feature_count": 25,
+    "use_residual_delta": false,
+    "origin_anchor_value": null,
+    "raw_estimator_prediction": 18.5088
+  },
+  "consistency_check": {
+    "base_value_raw": 168.022814,
+    "base_plus_shap_raw": 18.508758,
+    "raw_estimator_prediction": 18.508758,
+    "reconstruction_abs_error": 0.0,
+    "passed": true
+  },
+  "limitations": [
+    "Correlated lagged/rolling features share credit across tree splits; single-feature attribution is conditional on training distribution.",
+    "Global importance summarized over 120 recent origin snapshots for bounded runtime."
+  ],
+  "causal_disclaimer": "Feature attributions and model structures explain how the fitted statistical/ML mapping relates historical inputs to the forecast. They do NOT establish real-world causal mechanisms or individual child-level outcomes.",
+  "cache_hit": false,
+  "generated_at_utc": "2026-12-04T12:48:39.239652+00:00"
+}

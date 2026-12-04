@@ -1,0 +1,61 @@
+{
+  "status": "ready",
+  "target": "cbp_transfers",
+  "horizon_key": "cal_14d",
+  "horizon_type": "cal",
+  "horizon_value": 14,
+  "champion_model": "moving_average",
+  "model_category": "baseline",
+  "model_version": "0.3.0-uac-2a184bd5a881",
+  "dataset_version": "05b17fc34ffe895b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "origin_timestamp": "2025-12-21",
+  "expected_observation_timestamp": "2026-01-04",
+  "explanation_method": "deterministic_baseline_rule",
+  "shap_applicable": false,
+  "baseline_reference_prediction": 11.0,
+  "explained_prediction": 10.4,
+  "output_transformation_note": "Arithmetic mean of trailing 5 reporting observations.",
+  "global_importance": [],
+  "local_contributions": [],
+  "top_positive_contributors": [],
+  "top_negative_contributors": [],
+  "structural_details": {
+    "model_name": "moving_average",
+    "forecast_steps": 10,
+    "rule": "Arithmetic mean of trailing 5 reporting observations.",
+    "window_size_obs": 5,
+    "window_observations": [
+      {
+        "date": "2025-12-15",
+        "value": 9.0
+      },
+      {
+        "date": "2025-12-16",
+        "value": 15.0
+      },
+      {
+        "date": "2025-12-17",
+        "value": 11.0
+      },
+      {
+        "date": "2025-12-18",
+        "value": 6.0
+      },
+      {
+        "date": "2025-12-21",
+        "value": 11.0
+      }
+    ]
+  },
+  "consistency_check": {
+    "exact_rule_verified": true
+  },
+  "limitations": [
+    "Deterministic baseline uses no engineered covariates; SHAP attribution is NOT applicable.",
+    "Cannot dynamically respond to external policy or border intake shocks."
+  ],
+  "causal_disclaimer": "Feature attributions and model structures explain how the fitted statistical/ML mapping relates historical inputs to the forecast. They do NOT establish real-world causal mechanisms or individual child-level outcomes.",
+  "cache_hit": false,
+  "generated_at_utc": "2026-12-04T12:48:48.054329+00:00"
+}

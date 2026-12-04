@@ -1,0 +1,255 @@
+{
+  "status": "ready",
+  "target": "cbp_transfers",
+  "horizon_key": "obs_2",
+  "horizon_type": "obs",
+  "horizon_value": 2,
+  "champion_model": "catboost",
+  "model_category": "machine_learning",
+  "model_version": "0.3.0-uac-2a184bd5a881",
+  "dataset_version": "05b17fc34ffe895b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "origin_timestamp": "2025-12-21",
+  "expected_observation_timestamp": "2025-12-23",
+  "explanation_method": "shap_tree_explainer",
+  "shap_applicable": true,
+  "baseline_reference_prediction": 129.4763,
+  "explained_prediction": 12.3857,
+  "output_transformation_note": "Direct-level model: base_value(129.48) + sum(SHAP) = 12.39 predicts level directly.",
+  "global_importance": [
+    {
+      "feature": "cbp_custody_population_at_origin",
+      "mean_abs_shap": 34.81193,
+      "permutation_mae_delta": 0.53494,
+      "gain_importance": 41.95097
+    },
+    {
+      "feature": "cbp_custody_population_ewma_5",
+      "mean_abs_shap": 11.81548,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 5.43864
+    },
+    {
+      "feature": "cbp_transfers_at_origin",
+      "mean_abs_shap": 9.39819,
+      "permutation_mae_delta": 0.13326,
+      "gain_importance": 8.43473
+    },
+    {
+      "feature": "cbp_apprehensions_rolling_5_q75",
+      "mean_abs_shap": 9.28246,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 2.35764
+    },
+    {
+      "feature": "cbp_custody_population_rolling_10_q75",
+      "mean_abs_shap": 8.31715,
+      "permutation_mae_delta": 1.06962,
+      "gain_importance": 2.06642
+    },
+    {
+      "feature": "cbp_apprehensions_ewma_5",
+      "mean_abs_shap": 7.41143,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 5.14019
+    },
+    {
+      "feature": "cbp_custody_population_rolling_5_mean",
+      "mean_abs_shap": 6.01194,
+      "permutation_mae_delta": 0.48169,
+      "gain_importance": 1.88464
+    },
+    {
+      "feature": "cbp_apprehensions_rolling_5_mean",
+      "mean_abs_shap": 5.61379,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 1.45573
+    },
+    {
+      "feature": "cbp_custody_population_rolling_5_median",
+      "mean_abs_shap": 3.38167,
+      "permutation_mae_delta": 0.20062,
+      "gain_importance": 1.5422
+    },
+    {
+      "feature": "cbp_transfers_rolling_5_median",
+      "mean_abs_shap": 3.33242,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 4.19859
+    },
+    {
+      "feature": "cbp_transfers_rolling_10_max",
+      "mean_abs_shap": 3.06406,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 2.45832
+    },
+    {
+      "feature": "cbp_transfers_rolling_5_q75",
+      "mean_abs_shap": 2.64613,
+      "permutation_mae_delta": 0.0,
+      "gain_importance": 3.7141
+    }
+  ],
+  "local_contributions": [
+    {
+      "feature": "cbp_custody_population_at_origin",
+      "feature_value": 18.0,
+      "shap_contribution": -37.16086
+    },
+    {
+      "feature": "cbp_custody_population_ewma_5",
+      "feature_value": 43.3819,
+      "shap_contribution": -11.81548
+    },
+    {
+      "feature": "cbp_transfers_at_origin",
+      "feature_value": 11.0,
+      "shap_contribution": -11.24797
+    },
+    {
+      "feature": "cbp_apprehensions_rolling_5_q75",
+      "feature_value": 11.0,
+      "shap_contribution": -9.28434
+    },
+    {
+      "feature": "cbp_apprehensions_ewma_5",
+      "feature_value": 9.0016,
+      "shap_contribution": -7.41143
+    },
+    {
+      "feature": "cbp_apprehensions_rolling_5_mean",
+      "feature_value": 9.0,
+      "shap_contribution": -5.61379
+    },
+    {
+      "feature": "cbp_custody_population_rolling_10_q75",
+      "feature_value": 49.25,
+      "shap_contribution": -5.49949
+    },
+    {
+      "feature": "cbp_custody_population_rolling_5_mean",
+      "feature_value": 42.4,
+      "shap_contribution": -3.4888
+    },
+    {
+      "feature": "cbp_custody_population_rolling_5_median",
+      "feature_value": 42.0,
+      "shap_contribution": -3.21501
+    },
+    {
+      "feature": "cbp_transfers_rolling_5_median",
+      "feature_value": 9.0,
+      "shap_contribution": -3.15036
+    },
+    {
+      "feature": "cbp_transfers_rolling_10_max",
+      "feature_value": 15.0,
+      "shap_contribution": -3.06406
+    },
+    {
+      "feature": "cbp_custody_population_lag_1",
+      "feature_value": 50.0,
+      "shap_contribution": -2.71271
+    }
+  ],
+  "top_positive_contributors": [
+    {
+      "feature": "cbp_custody_population_rolling_5_max",
+      "feature_value": 54.0,
+      "shap_contribution": 0.70254
+    },
+    {
+      "feature": "cbp_transfers_rolling_10_mean",
+      "feature_value": 8.8,
+      "shap_contribution": 0.63432
+    },
+    {
+      "feature": "cbp_transfers_rolling_10_q75",
+      "feature_value": 10.5,
+      "shap_contribution": 0.09064
+    }
+  ],
+  "top_negative_contributors": [
+    {
+      "feature": "cbp_custody_population_at_origin",
+      "feature_value": 18.0,
+      "shap_contribution": -37.16086
+    },
+    {
+      "feature": "cbp_custody_population_ewma_5",
+      "feature_value": 43.3819,
+      "shap_contribution": -11.81548
+    },
+    {
+      "feature": "cbp_transfers_at_origin",
+      "feature_value": 11.0,
+      "shap_contribution": -11.24797
+    },
+    {
+      "feature": "cbp_apprehensions_rolling_5_q75",
+      "feature_value": 11.0,
+      "shap_contribution": -9.28434
+    },
+    {
+      "feature": "cbp_apprehensions_ewma_5",
+      "feature_value": 9.0016,
+      "shap_contribution": -7.41143
+    },
+    {
+      "feature": "cbp_apprehensions_rolling_5_mean",
+      "feature_value": 9.0,
+      "shap_contribution": -5.61379
+    },
+    {
+      "feature": "cbp_custody_population_rolling_10_q75",
+      "feature_value": 49.25,
+      "shap_contribution": -5.49949
+    },
+    {
+      "feature": "cbp_custody_population_rolling_5_mean",
+      "feature_value": 42.4,
+      "shap_contribution": -3.4888
+    },
+    {
+      "feature": "cbp_custody_population_rolling_5_median",
+      "feature_value": 42.0,
+      "shap_contribution": -3.21501
+    },
+    {
+      "feature": "cbp_transfers_rolling_5_median",
+      "feature_value": 9.0,
+      "shap_contribution": -3.15036
+    },
+    {
+      "feature": "cbp_transfers_rolling_10_max",
+      "feature_value": 15.0,
+      "shap_contribution": -3.06406
+    },
+    {
+      "feature": "cbp_custody_population_lag_1",
+      "feature_value": 50.0,
+      "shap_contribution": -2.71271
+    }
+  ],
+  "structural_details": {
+    "global_sample_size": 120,
+    "feature_count": 25,
+    "use_residual_delta": false,
+    "origin_anchor_value": null,
+    "raw_estimator_prediction": 12.3857
+  },
+  "consistency_check": {
+    "base_value_raw": 129.476265,
+    "base_plus_shap_raw": 12.385666,
+    "raw_estimator_prediction": 12.385666,
+    "reconstruction_abs_error": 0.0,
+    "passed": true
+  },
+  "limitations": [
+    "Correlated lagged/rolling features share credit across tree splits; single-feature attribution is conditional on training distribution.",
+    "Global importance summarized over 120 recent origin snapshots for bounded runtime."
+  ],
+  "causal_disclaimer": "Feature attributions and model structures explain how the fitted statistical/ML mapping relates historical inputs to the forecast. They do NOT establish real-world causal mechanisms or individual child-level outcomes.",
+  "cache_hit": false,
+  "generated_at_utc": "2026-12-04T12:48:44.821537+00:00"
+}

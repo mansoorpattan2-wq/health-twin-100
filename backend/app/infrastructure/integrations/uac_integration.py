@@ -82,3 +82,27 @@ class UACArtifactRepository:
 
     def load_benchmark_results(self) -> dict[str, Any]:
         return self._read_json("reports/uac_benchmark_suite/uac_benchmark_results.json")
+
+    def _read_explain_json(self, filename: str) -> dict[str, Any]:
+        p = self.root / "reports" / "uac_explainability" / filename
+        if not p.exists():
+            raise FileNotFoundError(f"UAC Phase 0.4 report unavailable: {filename}")
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    def load_explainx_summary(self) -> dict[str, Any]:
+        return self._read_explain_json("uac_explainx_summary.json")
+
+    def load_reliability_report(self) -> dict[str, Any]:
+        return self._read_explain_json("uac_reliability_report.json")
+
+    def load_residual_diagnostics(self) -> dict[str, Any]:
+        return self._read_explain_json("uac_residual_diagnostics.json")
+
+    def load_drift_monitoring(self) -> dict[str, Any]:
+        return self._read_explain_json("uac_drift_monitoring.json")
+
+    def load_regime_analysis(self) -> dict[str, Any]:
+        return self._read_explain_json("uac_regime_analysis.json")
+
+    def load_interval_calibration_report(self) -> dict[str, Any]:
+        return self._read_explain_json("uac_interval_calibration_report.json")

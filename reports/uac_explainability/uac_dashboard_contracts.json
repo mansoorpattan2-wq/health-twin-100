@@ -1,0 +1,484 @@
+{
+  "schema_version": "0.4.0-dashboard-contracts",
+  "generated_at_utc": "2026-12-04T12:57:04.752602+00:00",
+  "contracts": {
+    "1_champion_summary_card": {
+      "target": "hhs_care_population",
+      "horizon_key": "obs_1",
+      "champion_model": "sarima",
+      "model_category": "classical",
+      "reliability_indicator": 74.07,
+      "reliability_band": "MODERATE"
+    },
+    "2_explanation_waterfall_local": {
+      "target": "hhs_discharges",
+      "horizon_key": "obs_1",
+      "baseline_reference_prediction": 14.0,
+      "explained_prediction": 8.5109,
+      "local_contributions_top": []
+    },
+    "3_global_feature_importance_bar": {
+      "target": "hhs_care_population",
+      "horizon_key": "obs_6",
+      "explanation_method": "statistical_structural_decomposition",
+      "global_importance": []
+    },
+    "4_reliability_gauge_breakdown": {
+      "indicator_label": "operational_reliability_indicator_0_to_100_not_probability",
+      "reliability_indicator": 74.07,
+      "component_scores": {
+        "accuracy_efficiency": 85.47,
+        "stability_consistency": 64.19,
+        "bias_control": 94.07,
+        "interval_calibration": 76.81,
+        "freshness_and_readiness": 45.0
+      },
+      "weights": {
+        "accuracy_efficiency": 0.3,
+        "stability_consistency": 0.25,
+        "bias_control": 0.15,
+        "interval_calibration": 0.15,
+        "freshness_and_readiness": 0.15
+      }
+    },
+    "5_prediction_interval_band_chart": {
+      "coverage_80_raw": {
+        "origin_target_timestamp": "2025-12-07",
+        "point_forecast": 2435.9886,
+        "raw_lower": 2354.7006,
+        "raw_upper": 2517.2766,
+        "radius": 81.288
+      },
+      "coverage_80_constrained": {
+        "applied": true,
+        "lower_bound_non_negative": 2354.7006,
+        "upper_bound": 2517.2766,
+        "oos_intervals_with_negative_raw_lower": 0,
+        "note": "Physical non-negative count target: presentation layer may clamp negative lower bounds to 0.0, while raw calibrated conformal bounds are preserved untouched for audit."
+      },
+      "small_sample_warning": true,
+      "evaluated_trace": [
+        {
+          "target_timestamp": "2024-11-21",
+          "actual": 5850.0,
+          "predicted": 5916.1355,
+          "raw_lower": 5836.0121,
+          "raw_upper": 5996.2589,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 5836.0121
+        },
+        {
+          "target_timestamp": "2025-01-07",
+          "actual": 5703.0,
+          "predicted": 5739.9016,
+          "raw_lower": 5659.7782,
+          "raw_upper": 5820.025,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 5659.7782
+        },
+        {
+          "target_timestamp": "2025-02-23",
+          "actual": 2423.0,
+          "predicted": 2505.2198,
+          "raw_lower": 2425.0964,
+          "raw_upper": 2585.3432,
+          "covered_raw": false,
+          "constrained_lower_non_negative": 2425.0964
+        },
+        {
+          "target_timestamp": "2025-04-08",
+          "actual": 2243.0,
+          "predicted": 2236.0801,
+          "raw_lower": 2153.8603,
+          "raw_upper": 2318.2999,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 2153.8603
+        },
+        {
+          "target_timestamp": "2025-05-22",
+          "actual": 2473.0,
+          "predicted": 2470.0358,
+          "raw_lower": 2387.816,
+          "raw_upper": 2552.2556,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 2387.816
+        },
+        {
+          "target_timestamp": "2025-07-17",
+          "actual": 2153.0,
+          "predicted": 2147.9934,
+          "raw_lower": 2065.7736,
+          "raw_upper": 2230.2132,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 2065.7736
+        },
+        {
+          "target_timestamp": "2025-09-03",
+          "actual": 2019.0,
+          "predicted": 2027.3509,
+          "raw_lower": 1945.1311,
+          "raw_upper": 2109.5707,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 1945.1311
+        },
+        {
+          "target_timestamp": "2025-10-20",
+          "actual": 2243.0,
+          "predicted": 2256.5247,
+          "raw_lower": 2174.3049,
+          "raw_upper": 2338.7445,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 2174.3049
+        },
+        {
+          "target_timestamp": "2025-12-07",
+          "actual": 2429.0,
+          "predicted": 2435.9886,
+          "raw_lower": 2355.8652,
+          "raw_upper": 2516.112,
+          "covered_raw": true,
+          "constrained_lower_non_negative": 2355.8652
+        }
+      ]
+    },
+    "6_residual_diagnostics_panel": {
+      "target": "hhs_care_population",
+      "horizon_key": "obs_1",
+      "summary_stats": {
+        "mean_bias": -2.254,
+        "std": 43.0525,
+        "mae": 31.5716,
+        "rmse": 41.6537,
+        "median": 0.8508,
+        "skewness": -0.0501,
+        "excess_kurtosis": -0.3665,
+        "min": -82.2198,
+        "max": 80.1234
+      },
+      "independence_checks": {
+        "acf_lags_1_to_k": [
+          0.2735,
+          0.1761,
+          -0.0671,
+          -0.0457,
+          -0.0067
+        ],
+        "pacf_lags_1_to_k": [
+          0.2735,
+          0.1095,
+          -0.1531,
+          -0.0138,
+          0.0506
+        ],
+        "ljung_box_lag": 3,
+        "ljung_box_stat": 2.0662,
+        "ljung_box_p_value": 0.5588,
+        "significant_autocorrelation_at_0_05": false,
+        "small_sample_power_caveat": "With n=15 walk-forward origins, Ljung-Box has limited power; p >= 0.05 indicates no statistically detectable autocorrelation rather than proof of white noise."
+      },
+      "residual_trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-14",
+          "actual": 8512.0,
+          "predicted": 8431.8766,
+          "residual": 80.1234,
+          "abs_residual": 80.1234,
+          "z_score": 1.9134
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-01",
+          "actual": 7271.0,
+          "predicted": 7225.4054,
+          "residual": 45.5946,
+          "abs_residual": 45.5946,
+          "z_score": 1.1114
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-15",
+          "actual": 7589.0,
+          "predicted": 7551.559,
+          "residual": 37.441,
+          "abs_residual": 37.441,
+          "z_score": 0.922
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-01",
+          "actual": 6825.0,
+          "predicted": 6864.5709,
+          "residual": -39.5709,
+          "abs_residual": 39.5709,
+          "z_score": -0.8668
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-18",
+          "actual": 5821.0,
+          "predicted": 5780.0182,
+          "residual": 40.9818,
+          "abs_residual": 40.9818,
+          "z_score": 1.0043
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-03",
+          "actual": 6118.0,
+          "predicted": 6117.1492,
+          "residual": 0.8508,
+          "abs_residual": 0.8508,
+          "z_score": 0.0721
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-21",
+          "actual": 5850.0,
+          "predicted": 5916.1355,
+          "residual": -66.1355,
+          "abs_residual": 66.1355,
+          "z_score": -1.4838
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-07",
+          "actual": 5703.0,
+          "predicted": 5739.9016,
+          "residual": -36.9016,
+          "abs_residual": 36.9016,
+          "z_score": -0.8048
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-23",
+          "actual": 2423.0,
+          "predicted": 2505.2198,
+          "residual": -82.2198,
+          "abs_residual": 82.2198,
+          "z_score": -1.8574
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-08",
+          "actual": 2243.0,
+          "predicted": 2236.0801,
+          "residual": 6.9199,
+          "abs_residual": 6.9199,
+          "z_score": 0.2131
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-22",
+          "actual": 2473.0,
+          "predicted": 2470.0358,
+          "residual": 2.9642,
+          "abs_residual": 2.9642,
+          "z_score": 0.1212
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-17",
+          "actual": 2153.0,
+          "predicted": 2147.9934,
+          "residual": 5.0066,
+          "abs_residual": 5.0066,
+          "z_score": 0.1686
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-03",
+          "actual": 2019.0,
+          "predicted": 2027.3509,
+          "residual": -8.3509,
+          "abs_residual": 8.3509,
+          "z_score": -0.1416
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-20",
+          "actual": 2243.0,
+          "predicted": 2256.5247,
+          "residual": -13.5247,
+          "abs_residual": 13.5247,
+          "z_score": -0.2618
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-07",
+          "actual": 2429.0,
+          "predicted": 2435.9886,
+          "residual": -6.9886,
+          "abs_residual": 6.9886,
+          "z_score": -0.11
+        }
+      ]
+    },
+    "7_drift_alerts_table": {
+      "alert_summary": {
+        "total_alerts": 20,
+        "counts_by_severity": {
+          "INFO": 1,
+          "WATCH": 5,
+          "WARNING": 0,
+          "CRITICAL": 14
+        }
+      },
+      "alerts_sample": [
+        {
+          "severity": "CRITICAL",
+          "signal_type": "target_distribution",
+          "target": "hhs_care_population",
+          "feature_or_metric": "target_psi",
+          "observed_value": 12.1593,
+          "threshold": 0.5,
+          "reference_period": "2024-01-01 to 2024-12-31 (n=251)",
+          "current_period": "2025-01-01 to 2025-12-31 (n=239)",
+          "detection_timestamp": "2026-12-04T12:56:55.749072+00:00",
+          "explanation": "Target hhs_care_population shifted from mean 7043.0 (2024) to 2542.8 (2025, -63.9%), yielding PSI=12.159 and KS p=4.47e-135.",
+          "recommended_action": "Monitor rolling forecast residuals and recalibrate conformal intervals if level regime persists; tree/delta models should verify lag-anchor responsiveness."
+        },
+        {
+          "severity": "CRITICAL",
+          "signal_type": "target_distribution",
+          "target": "hhs_discharges",
+          "feature_or_metric": "target_psi",
+          "observed_value": 9.4256,
+          "threshold": 0.5,
+          "reference_period": "2024-01-01 to 2024-12-31 (n=251)",
+          "current_period": "2025-01-01 to 2025-12-31 (n=239)",
+          "detection_timestamp": "2026-12-04T12:56:55.749072+00:00",
+          "explanation": "Target hhs_discharges shifted from mean 205.9 (2024) to 29.0 (2025, -85.9%), yielding PSI=9.426 and KS p=1.69e-108.",
+          "recommended_action": "Monitor rolling forecast residuals and recalibrate conformal intervals if level regime persists; tree/delta models should verify lag-anchor responsiveness."
+        },
+        {
+          "severity": "CRITICAL",
+          "signal_type": "target_distribution",
+          "target": "cbp_custody_population",
+          "feature_or_metric": "target_psi",
+          "observed_value": 12.7729,
+          "threshold": 0.5,
+          "reference_period": "2024-01-01 to 2024-12-31 (n=251)",
+          "current_period": "2025-01-01 to 2025-12-31 (n=239)",
+          "detection_timestamp": "2026-12-04T12:56:55.749072+00:00",
+          "explanation": "Target cbp_custody_population shifted from mean 276.9 (2024) to 32.9 (2025, -88.1%), yielding PSI=12.773 and KS p=4.80e-125.",
+          "recommended_action": "Monitor rolling forecast residuals and recalibrate conformal intervals if level regime persists; tree/delta models should verify lag-anchor responsiveness."
+        },
+        {
+          "severity": "CRITICAL",
+          "signal_type": "target_distribution",
+          "target": "cbp_transfers",
+          "feature_or_metric": "target_psi",
+          "observed_value": 11.5033,
+          "threshold": 0.5,
+          "reference_period": "2024-01-01 to 2024-12-31 (n=251)",
+          "current_period": "2025-01-01 to 2025-12-31 (n=239)",
+          "detection_timestamp": "2026-12-04T12:56:55.749072+00:00",
+          "explanation": "Target cbp_transfers shifted from mean 209.4 (2024) to 16.6 (2025, -92.1%), yielding PSI=11.503 and KS p=2.24e-125.",
+          "recommended_action": "Monitor rolling forecast residuals and recalibrate conformal intervals if level regime persists; tree/delta models should verify lag-anchor responsiveness."
+        },
+        {
+          "severity": "CRITICAL",
+          "signal_type": "target_distribution",
+          "target": "transfer_discharge_imbalance_proxy",
+          "feature_or_metric": "target_psi",
+          "observed_value": 3.5695,
+          "threshold": 0.5,
+          "reference_period": "2024-01-01 to 2024-12-31 (n=251)",
+          "current_period": "2025-01-01 to 2025-12-31 (n=239)",
+          "detection_timestamp": "2026-12-04T12:56:55.749072+00:00",
+          "explanation": "Target transfer_discharge_imbalance_proxy shifted from mean 3.4 (2024) to -12.4 (2025, -459.6%), yielding PSI=3.570 and KS p=4.93e-29.",
+          "recommended_action": "Monitor rolling forecast residuals and recalibrate conformal intervals if level regime persists; tree/delta models should verify lag-anchor responsiveness."
+        }
+      ]
+    },
+    "8_regime_shift_comparison": {
+      "model_rank_stability_summary": {
+        "evaluated_target_horizons": 35,
+        "winner_changed_2024_vs_2025_count": 27,
+        "pooled_champion_also_best_in_2025_count": 10,
+        "mean_spearman_rank_corr": 0.1297
+      },
+      "targets_overview": {
+        "hhs_care_population": {
+          "mean_2024": 7042.96,
+          "mean_2025": 2542.84
+        },
+        "hhs_discharges": {
+          "mean_2024": 205.93,
+          "mean_2025": 28.95
+        },
+        "cbp_custody_population": {
+          "mean_2024": 276.9,
+          "mean_2025": 32.91
+        },
+        "cbp_transfers": {
+          "mean_2024": 209.37,
+          "mean_2025": 16.59
+        },
+        "transfer_discharge_imbalance_proxy": {
+          "mean_2024": 3.44,
+          "mean_2025": -12.36
+        }
+      }
+    },
+    "9_seasonal_alignment_audit": {
+      "observation_lag": 5,
+      "total_valid_lag5_pairs": 715,
+      "same_weekday_match_count": 539,
+      "same_weekday_match_rate": 0.7538,
+      "weekday_mismatch_count": 176,
+      "exact_7_calendar_days_count": 535,
+      "exact_7_calendar_days_rate": 0.7483,
+      "calendar_span_days_min": 5,
+      "calendar_span_days_median": 7.0,
+      "calendar_span_days_mean": 7.421,
+      "calendar_span_days_max": 17,
+      "calendar_span_days_distribution": {
+        "5": 2,
+        "6": 10,
+        "7": 535,
+        "8": 114,
+        "9": 6,
+        "10": 31,
+        "11": 3,
+        "12": 8,
+        "13": 1,
+        "14": 4,
+        "17": 1
+      },
+      "by_year": {
+        "2023": {
+          "n_pairs": 225,
+          "same_weekday_rate": 0.7244,
+          "exact_7_day_rate": 0.7244,
+          "mean_dt_diff_days": 7.516,
+          "max_dt_diff_days": 17
+        },
+        "2024": {
+          "n_pairs": 251,
+          "same_weekday_rate": 0.7649,
+          "exact_7_day_rate": 0.7649,
+          "mean_dt_diff_days": 7.319,
+          "max_dt_diff_days": 12
+        },
+        "2025": {
+          "n_pairs": 239,
+          "same_weekday_rate": 0.7699,
+          "exact_7_day_rate": 0.7531,
+          "mean_dt_diff_days": 7.439,
+          "max_dt_diff_days": 14
+        }
+      },
+      "modeling_implication": "Fixed s=5 observation lag aligns with the same calendar weekday on 539/715 (75.38%) observations and spans 5 to 17 calendar days due to skipped weekdays and federal holidays. Persisted SARIMA(s=5) and seasonal_naive remain valid as 5-observation operational cycles, while future Phase 0.5 iterations may evaluate calendar-weekday matching and Fourier/gap exogenous terms."
+    },
+    "10_causal_limitations_banner": {
+      "causal_disclaimer": "Feature attributions and model structures explain how the fitted statistical/ML mapping relates historical inputs to the forecast. They do NOT establish real-world causal mechanisms or individual child-level outcomes.",
+      "limitations": [
+        "Statistical time-series model: SHAP feature attributions are NOT applicable and deliberately omitted.",
+        "Structural explanation describes lag/differencing/smoothing dynamics estimated over the full 720-observation sequence.",
+        "CRITICAL SARIMA CADENCE DISCLOSURE: seasonal_period=5 operates in OBSERVATION STEPS (~Sun-Thu), NOT 5 calendar days; empirically t-5 matches the same weekday on 75.38% of observations due to holidays/gaps."
+      ]
+    }
+  }
+}

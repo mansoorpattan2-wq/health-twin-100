@@ -1,0 +1,66 @@
+# HealthTwin AI — Phase 0.4 UAC ExplainX & Forecast Reliability Configuration
+
+pipeline_version: "0.4.0-uac-explainx"
+
+paths:
+  processed_data_path: "data/uac_processed/uac_processed_latest.csv"
+  metadata_path: "data/uac_processed/uac_metadata_latest.json"
+  feature_store_dir: "data/uac_feature_store"
+  research_diagnostics_path: "reports/uac_forecast_lab/uac_research_diagnostics.json"
+  benchmark_results_path: "reports/uac_benchmark_suite/uac_benchmark_results.json"
+  model_registry_dir: "data/uac_model_registry"
+  reports_dir: "reports/uac_explainability"
+  cache_dir: "reports/uac_explainability/cache"
+  figures_dir: "reports/uac_explainability/figures"
+
+schema:
+  date_column: "date"
+  targets:
+    - "hhs_care_population"
+    - "hhs_discharges"
+    - "cbp_custody_population"
+    - "cbp_transfers"
+    - "transfer_discharge_imbalance_proxy"
+  non_negative_targets:
+    - "hhs_care_population"
+    - "hhs_discharges"
+    - "cbp_custody_population"
+    - "cbp_transfers"
+  # Negative values are mathematically valid on transfer_discharge_imbalance_proxy
+
+explainability:
+  global_shap_max_samples: 120
+  permutation_repeats: 5
+  top_k_features: 12
+  collinearity_corr_threshold: 0.80
+  random_state: 42
+
+reliability:
+  # Weighted composite named strictly "reliability_indicator" (0-100), NOT probability of correctness.
+  weights:
+    accuracy_efficiency: 0.30
+    stability_consistency: 0.25
+    bias_control: 0.15
+    interval_calibration: 0.15
+    freshness_and_readiness: 0.15
+  small_sample_calibration_threshold: 15
+  regime_split_date: "2025-01-01"
+
+drift:
+  reference_start_date: "2024-01-01"
+  reference_end_date: "2024-12-31"
+  current_start_date: "2025-01-01"
+  current_end_date: "2025-12-31"
+  psi_bins: 10
+  # Documented monitoring thresholds (heuristic operational signals, not proof of model invalidity)
+  psi_watch_threshold: 0.10
+  psi_warning_threshold: 0.25
+  psi_critical_threshold: 0.50
+  ks_alpha: 0.05
+  error_ratio_watch: 1.25
+  error_ratio_warning: 1.50
+  error_ratio_critical: 2.00
+
+seasonal_alignment:
+  observation_seasonal_lag: 5
+  nominal_calendar_week_days: 7

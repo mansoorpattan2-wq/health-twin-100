@@ -1,0 +1,753 @@
+{
+  "pipeline_version": "0.4.0-uac-explainx",
+  "generated_at_utc": "2026-12-04T12:56:55.749072+00:00",
+  "regime_comparison": {
+    "split_date": "2025-01-01",
+    "targets": {
+      "hhs_care_population": {
+        "regime_2024": {
+          "n": 251,
+          "mean": 7042.96,
+          "std": 1071.88,
+          "min": 5664.0,
+          "max": 10870.0
+        },
+        "regime_2025": {
+          "n": 239,
+          "mean": 2542.84,
+          "std": 841.45,
+          "min": 1972.0,
+          "max": 6405.0
+        },
+        "pelt_change_points": [
+          {
+            "index": 135,
+            "timestamp": "2023-08-08",
+            "magnitude": 2823.0374,
+            "mean_before": 7484.5926,
+            "mean_after": 10307.63,
+            "operational_interpretation": "A large level increase (~38% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 235,
+            "timestamp": "2024-01-08",
+            "magnitude": 2527.102,
+            "mean_before": 10307.63,
+            "mean_after": 7780.528,
+            "operational_interpretation": "A moderate level decrease (~25% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 360,
+            "timestamp": "2024-07-07",
+            "magnitude": 1777.8137,
+            "mean_before": 7780.528,
+            "mean_after": 6002.7143,
+            "operational_interpretation": "A moderate level decrease (~23% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 500,
+            "timestamp": "2025-01-28",
+            "magnitude": 3684.5825,
+            "mean_before": 6002.7143,
+            "mean_after": 2318.1318,
+            "operational_interpretation": "A large level decrease (~61% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          }
+        ]
+      },
+      "hhs_discharges": {
+        "regime_2024": {
+          "n": 251,
+          "mean": 205.93,
+          "std": 67.33,
+          "min": 92.0,
+          "max": 476.0
+        },
+        "regime_2025": {
+          "n": 239,
+          "mean": 28.95,
+          "std": 45.22,
+          "min": 0.0,
+          "max": 235.0
+        },
+        "pelt_change_points": [
+          {
+            "index": 135,
+            "timestamp": "2023-08-08",
+            "magnitude": 83.6852,
+            "mean_before": 252.4148,
+            "mean_after": 336.1,
+            "operational_interpretation": "A large level increase (~33% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 245,
+            "timestamp": "2024-01-23",
+            "magnitude": 101.2913,
+            "mean_before": 336.1,
+            "mean_after": 234.8087,
+            "operational_interpretation": "A large level decrease (~30% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 360,
+            "timestamp": "2024-07-07",
+            "magnitude": 75.022,
+            "mean_before": 234.8087,
+            "mean_after": 159.7867,
+            "operational_interpretation": "A large level decrease (~32% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 510,
+            "timestamp": "2025-02-11",
+            "magnitude": 146.2867,
+            "mean_before": 159.7867,
+            "mean_after": 13.5,
+            "operational_interpretation": "A large level decrease (~92% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          }
+        ]
+      },
+      "cbp_custody_population": {
+        "regime_2024": {
+          "n": 251,
+          "mean": 276.9,
+          "std": 91.22,
+          "min": 49.0,
+          "max": 531.0
+        },
+        "regime_2025": {
+          "n": 239,
+          "mean": 32.91,
+          "std": 24.02,
+          "min": 7.0,
+          "max": 196.0
+        },
+        "pelt_change_points": [
+          {
+            "index": 15,
+            "timestamp": "2023-02-12",
+            "magnitude": 172.314,
+            "mean_before": 59.0667,
+            "mean_after": 231.3806,
+            "operational_interpretation": "A large level increase (~292% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 170,
+            "timestamp": "2023-10-02",
+            "magnitude": 75.9306,
+            "mean_before": 231.3806,
+            "mean_after": 155.45,
+            "operational_interpretation": "A large level decrease (~33% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 250,
+            "timestamp": "2024-01-30",
+            "magnitude": 272.3833,
+            "mean_before": 155.45,
+            "mean_after": 427.8333,
+            "operational_interpretation": "A large level increase (~175% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 280,
+            "timestamp": "2024-03-13",
+            "magnitude": 160.6633,
+            "mean_before": 427.8333,
+            "mean_after": 267.17,
+            "operational_interpretation": "A large level decrease (~38% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 480,
+            "timestamp": "2024-12-30",
+            "magnitude": 233.7492,
+            "mean_before": 267.17,
+            "mean_after": 33.4208,
+            "operational_interpretation": "A large level decrease (~87% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          }
+        ]
+      },
+      "cbp_transfers": {
+        "regime_2024": {
+          "n": 251,
+          "mean": 209.37,
+          "std": 64.57,
+          "min": 11.0,
+          "max": 440.0
+        },
+        "regime_2025": {
+          "n": 239,
+          "mean": 16.59,
+          "std": 23.74,
+          "min": 0.0,
+          "max": 168.0
+        },
+        "pelt_change_points": [
+          {
+            "index": 15,
+            "timestamp": "2023-02-12",
+            "magnitude": 114.0057,
+            "mean_before": 46.8667,
+            "mean_after": 160.8723,
+            "operational_interpretation": "A large level increase (~243% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 250,
+            "timestamp": "2024-01-30",
+            "magnitude": 97.4677,
+            "mean_before": 160.8723,
+            "mean_after": 258.34,
+            "operational_interpretation": "A large level increase (~61% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 350,
+            "timestamp": "2024-06-20",
+            "magnitude": 72.2246,
+            "mean_before": 258.34,
+            "mean_after": 186.1154,
+            "operational_interpretation": "A moderate level decrease (~28% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 480,
+            "timestamp": "2024-12-30",
+            "magnitude": 97.9154,
+            "mean_before": 186.1154,
+            "mean_after": 88.2,
+            "operational_interpretation": "A large level decrease (~53% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 500,
+            "timestamp": "2025-01-28",
+            "magnitude": 77.5636,
+            "mean_before": 88.2,
+            "mean_after": 10.6364,
+            "operational_interpretation": "A large level decrease (~88% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          }
+        ]
+      },
+      "transfer_discharge_imbalance_proxy": {
+        "regime_2024": {
+          "n": 251,
+          "mean": 3.44,
+          "std": 85.9,
+          "min": -465.0,
+          "max": 206.0
+        },
+        "regime_2025": {
+          "n": 239,
+          "mean": -12.36,
+          "std": 30.25,
+          "min": -171.0,
+          "max": 63.0
+        },
+        "pelt_change_points": [
+          {
+            "index": 140,
+            "timestamp": "2023-08-20",
+            "magnitude": 85.2961,
+            "mean_before": -97.5857,
+            "mean_after": -182.8818,
+            "operational_interpretation": "A small level decrease (~-87% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 250,
+            "timestamp": "2024-01-30",
+            "magnitude": 202.7079,
+            "mean_before": -182.8818,
+            "mean_after": 19.8261,
+            "operational_interpretation": "A small level increase (~-111% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 480,
+            "timestamp": "2024-12-30",
+            "magnitude": 92.8594,
+            "mean_before": 19.8261,
+            "mean_after": -73.0333,
+            "operational_interpretation": "A large level decrease (~468% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          },
+          {
+            "index": 510,
+            "timestamp": "2025-02-11",
+            "magnitude": 69.2143,
+            "mean_before": -73.0333,
+            "mean_after": -3.819,
+            "operational_interpretation": "A small level increase (~-95% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+          }
+        ]
+      }
+    },
+    "model_rank_stability_summary": {
+      "evaluated_target_horizons": 35,
+      "winner_changed_2024_vs_2025_count": 27,
+      "pooled_champion_also_best_in_2025_count": 10,
+      "mean_spearman_rank_corr": 0.1297
+    },
+    "per_target_horizon_rank_shifts": [
+      {
+        "target": "hhs_care_population",
+        "horizon_key": "obs_1",
+        "pooled_wf_champion": "sarima",
+        "best_mae_2024_model": "sarima",
+        "best_mae_2024_value": 44.385,
+        "best_mae_2025_model": "ets",
+        "best_mae_2025_value": 17.001,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.1868
+      },
+      {
+        "target": "hhs_care_population",
+        "horizon_key": "obs_2",
+        "pooled_wf_champion": "sarima",
+        "best_mae_2024_model": "catboost",
+        "best_mae_2024_value": 52.882,
+        "best_mae_2025_model": "sarima",
+        "best_mae_2025_value": 19.815,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": -0.0659
+      },
+      {
+        "target": "hhs_care_population",
+        "horizon_key": "obs_3",
+        "pooled_wf_champion": "sarima",
+        "best_mae_2024_model": "linear_regression",
+        "best_mae_2024_value": 85.79,
+        "best_mae_2025_model": "sarima",
+        "best_mae_2025_value": 16.936,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.0549
+      },
+      {
+        "target": "hhs_care_population",
+        "horizon_key": "obs_6",
+        "pooled_wf_champion": "sarima",
+        "best_mae_2024_model": "linear_regression",
+        "best_mae_2024_value": 135.698,
+        "best_mae_2025_model": "sarima",
+        "best_mae_2025_value": 64.682,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.456
+      },
+      {
+        "target": "hhs_care_population",
+        "horizon_key": "cal_7d",
+        "pooled_wf_champion": "sarima",
+        "best_mae_2024_model": "sarima",
+        "best_mae_2024_value": 117.469,
+        "best_mae_2025_model": "sarima",
+        "best_mae_2025_value": 47.747,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.5372
+      },
+      {
+        "target": "hhs_care_population",
+        "horizon_key": "cal_14d",
+        "pooled_wf_champion": "sarima",
+        "best_mae_2024_model": "sarima",
+        "best_mae_2024_value": 212.981,
+        "best_mae_2025_model": "ets",
+        "best_mae_2025_value": 85.281,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.2287
+      },
+      {
+        "target": "hhs_care_population",
+        "horizon_key": "cal_30d",
+        "pooled_wf_champion": "sarima",
+        "best_mae_2024_model": "drift",
+        "best_mae_2024_value": 364.372,
+        "best_mae_2025_model": "ets",
+        "best_mae_2025_value": 261.805,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.7912
+      },
+      {
+        "target": "hhs_discharges",
+        "horizon_key": "obs_1",
+        "pooled_wf_champion": "arima",
+        "best_mae_2024_model": "arima",
+        "best_mae_2024_value": 22.605,
+        "best_mae_2025_model": "moving_average",
+        "best_mae_2025_value": 7.95,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.033
+      },
+      {
+        "target": "hhs_discharges",
+        "horizon_key": "obs_2",
+        "pooled_wf_champion": "gradient_boosting",
+        "best_mae_2024_model": "gradient_boosting",
+        "best_mae_2024_value": 16.998,
+        "best_mae_2025_model": "moving_average",
+        "best_mae_2025_value": 3.575,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.456
+      },
+      {
+        "target": "hhs_discharges",
+        "horizon_key": "obs_3",
+        "pooled_wf_champion": "seasonal_naive",
+        "best_mae_2024_model": "lightgbm",
+        "best_mae_2024_value": 42.477,
+        "best_mae_2025_model": "linear_regression",
+        "best_mae_2025_value": 3.83,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.2198
+      },
+      {
+        "target": "hhs_discharges",
+        "horizon_key": "obs_6",
+        "pooled_wf_champion": "random_forest",
+        "best_mae_2024_model": "random_forest",
+        "best_mae_2024_value": 30.465,
+        "best_mae_2025_model": "random_forest",
+        "best_mae_2025_value": 6.465,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.7088
+      },
+      {
+        "target": "hhs_discharges",
+        "horizon_key": "cal_7d",
+        "pooled_wf_champion": "catboost",
+        "best_mae_2024_model": "catboost",
+        "best_mae_2024_value": 34.826,
+        "best_mae_2025_model": "arima",
+        "best_mae_2025_value": 2.94,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.5152
+      },
+      {
+        "target": "hhs_discharges",
+        "horizon_key": "cal_14d",
+        "pooled_wf_champion": "lightgbm",
+        "best_mae_2024_model": "lightgbm",
+        "best_mae_2024_value": 28.422,
+        "best_mae_2025_model": "lightgbm",
+        "best_mae_2025_value": 5.96,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.1901
+      },
+      {
+        "target": "hhs_discharges",
+        "horizon_key": "cal_30d",
+        "pooled_wf_champion": "ets",
+        "best_mae_2024_model": "linear_regression",
+        "best_mae_2024_value": 45.499,
+        "best_mae_2025_model": "lightgbm",
+        "best_mae_2025_value": 15.041,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.1044
+      },
+      {
+        "target": "cbp_custody_population",
+        "horizon_key": "obs_1",
+        "pooled_wf_champion": "lightgbm",
+        "best_mae_2024_model": "gradient_boosting",
+        "best_mae_2024_value": 28.739,
+        "best_mae_2025_model": "moving_average",
+        "best_mae_2025_value": 4.3,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.0
+      },
+      {
+        "target": "cbp_custody_population",
+        "horizon_key": "obs_2",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "moving_average",
+        "best_mae_2024_value": 37.2,
+        "best_mae_2025_model": "moving_average",
+        "best_mae_2025_value": 7.5,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": -0.0769
+      },
+      {
+        "target": "cbp_custody_population",
+        "horizon_key": "obs_3",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "moving_average",
+        "best_mae_2024_value": 37.543,
+        "best_mae_2025_model": "moving_average",
+        "best_mae_2025_value": 5.15,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.6923
+      },
+      {
+        "target": "cbp_custody_population",
+        "horizon_key": "obs_6",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "gradient_boosting",
+        "best_mae_2024_value": 34.728,
+        "best_mae_2025_model": "gradient_boosting",
+        "best_mae_2025_value": 8.727,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.4196
+      },
+      {
+        "target": "cbp_custody_population",
+        "horizon_key": "cal_7d",
+        "pooled_wf_champion": "catboost",
+        "best_mae_2024_model": "random_forest",
+        "best_mae_2024_value": 56.401,
+        "best_mae_2025_model": "xgboost",
+        "best_mae_2025_value": 6.276,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.1088
+      },
+      {
+        "target": "cbp_custody_population",
+        "horizon_key": "cal_14d",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "last_value",
+        "best_mae_2024_value": 39.857,
+        "best_mae_2025_model": "gradient_boosting",
+        "best_mae_2025_value": 11.548,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.1509
+      },
+      {
+        "target": "cbp_custody_population",
+        "horizon_key": "cal_30d",
+        "pooled_wf_champion": "arima",
+        "best_mae_2024_model": "arima",
+        "best_mae_2024_value": 70.833,
+        "best_mae_2025_model": "seasonal_naive",
+        "best_mae_2025_value": 15.571,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.5944
+      },
+      {
+        "target": "cbp_transfers",
+        "horizon_key": "obs_1",
+        "pooled_wf_champion": "linear_regression",
+        "best_mae_2024_model": "linear_regression",
+        "best_mae_2024_value": 24.269,
+        "best_mae_2025_model": "gradient_boosting",
+        "best_mae_2025_value": 3.922,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.3566
+      },
+      {
+        "target": "cbp_transfers",
+        "horizon_key": "obs_2",
+        "pooled_wf_champion": "catboost",
+        "best_mae_2024_model": "catboost",
+        "best_mae_2024_value": 16.371,
+        "best_mae_2025_model": "ets",
+        "best_mae_2025_value": 4.03,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.5385
+      },
+      {
+        "target": "cbp_transfers",
+        "horizon_key": "obs_3",
+        "pooled_wf_champion": "lightgbm",
+        "best_mae_2024_model": "lightgbm",
+        "best_mae_2024_value": 18.754,
+        "best_mae_2025_model": "arima",
+        "best_mae_2025_value": 3.323,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.7413
+      },
+      {
+        "target": "cbp_transfers",
+        "horizon_key": "obs_6",
+        "pooled_wf_champion": "gradient_boosting",
+        "best_mae_2024_model": "gradient_boosting",
+        "best_mae_2024_value": 19.58,
+        "best_mae_2025_model": "moving_average",
+        "best_mae_2025_value": 5.375,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.5105
+      },
+      {
+        "target": "cbp_transfers",
+        "horizon_key": "cal_7d",
+        "pooled_wf_champion": "lightgbm",
+        "best_mae_2024_model": "lightgbm",
+        "best_mae_2024_value": 23.776,
+        "best_mae_2025_model": "random_forest",
+        "best_mae_2025_value": 3.451,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.3544
+      },
+      {
+        "target": "cbp_transfers",
+        "horizon_key": "cal_14d",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "moving_average",
+        "best_mae_2024_value": 28.2,
+        "best_mae_2025_model": "random_forest",
+        "best_mae_2025_value": 8.881,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.5439
+      },
+      {
+        "target": "cbp_transfers",
+        "horizon_key": "cal_30d",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "moving_average",
+        "best_mae_2024_value": 30.486,
+        "best_mae_2025_model": "arima",
+        "best_mae_2025_value": 9.751,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.1119
+      },
+      {
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "obs_1",
+        "pooled_wf_champion": "linear_regression",
+        "best_mae_2024_model": "linear_regression",
+        "best_mae_2024_value": 42.08,
+        "best_mae_2025_model": "sarima",
+        "best_mae_2025_value": 4.14,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.3901
+      },
+      {
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "obs_2",
+        "pooled_wf_champion": "linear_regression",
+        "best_mae_2024_model": "linear_regression",
+        "best_mae_2024_value": 23.431,
+        "best_mae_2025_model": "drift",
+        "best_mae_2025_value": 6.158,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.7747
+      },
+      {
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "obs_3",
+        "pooled_wf_champion": "arima",
+        "best_mae_2024_model": "arima",
+        "best_mae_2024_value": 57.998,
+        "best_mae_2025_model": "arima",
+        "best_mae_2025_value": 3.978,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.4341
+      },
+      {
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "obs_6",
+        "pooled_wf_champion": "random_forest",
+        "best_mae_2024_model": "random_forest",
+        "best_mae_2024_value": 45.672,
+        "best_mae_2025_model": "random_forest",
+        "best_mae_2025_value": 8.009,
+        "winner_changed_2024_to_2025": false,
+        "pooled_champion_is_2025_best": true,
+        "spearman_rank_corr_2024_vs_2025": 0.6374
+      },
+      {
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "cal_7d",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "moving_average",
+        "best_mae_2024_value": 19.371,
+        "best_mae_2025_model": "arima",
+        "best_mae_2025_value": 4.111,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.5813
+      },
+      {
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "cal_14d",
+        "pooled_wf_champion": "moving_average",
+        "best_mae_2024_model": "ets",
+        "best_mae_2024_value": 28.833,
+        "best_mae_2025_model": "xgboost",
+        "best_mae_2025_value": 7.382,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": 0.124
+      },
+      {
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "cal_30d",
+        "pooled_wf_champion": "seasonal_naive",
+        "best_mae_2024_model": "linear_regression",
+        "best_mae_2024_value": 48.79,
+        "best_mae_2025_model": "arima",
+        "best_mae_2025_value": 10.217,
+        "winner_changed_2024_to_2025": true,
+        "pooled_champion_is_2025_best": false,
+        "spearman_rank_corr_2024_vs_2025": -0.6538
+      }
+    ]
+  },
+  "seasonal_obs5_alignment_audit": {
+    "observation_lag": 5,
+    "total_valid_lag5_pairs": 715,
+    "same_weekday_match_count": 539,
+    "same_weekday_match_rate": 0.7538,
+    "weekday_mismatch_count": 176,
+    "exact_7_calendar_days_count": 535,
+    "exact_7_calendar_days_rate": 0.7483,
+    "calendar_span_days_min": 5,
+    "calendar_span_days_median": 7.0,
+    "calendar_span_days_mean": 7.421,
+    "calendar_span_days_max": 17,
+    "calendar_span_days_distribution": {
+      "5": 2,
+      "6": 10,
+      "7": 535,
+      "8": 114,
+      "9": 6,
+      "10": 31,
+      "11": 3,
+      "12": 8,
+      "13": 1,
+      "14": 4,
+      "17": 1
+    },
+    "by_year": {
+      "2023": {
+        "n_pairs": 225,
+        "same_weekday_rate": 0.7244,
+        "exact_7_day_rate": 0.7244,
+        "mean_dt_diff_days": 7.516,
+        "max_dt_diff_days": 17
+      },
+      "2024": {
+        "n_pairs": 251,
+        "same_weekday_rate": 0.7649,
+        "exact_7_day_rate": 0.7649,
+        "mean_dt_diff_days": 7.319,
+        "max_dt_diff_days": 12
+      },
+      "2025": {
+        "n_pairs": 239,
+        "same_weekday_rate": 0.7699,
+        "exact_7_day_rate": 0.7531,
+        "mean_dt_diff_days": 7.439,
+        "max_dt_diff_days": 14
+      }
+    },
+    "modeling_implication": "Fixed s=5 observation lag aligns with the same calendar weekday on 539/715 (75.38%) observations and spans 5 to 17 calendar days due to skipped weekdays and federal holidays. Persisted SARIMA(s=5) and seasonal_naive remain valid as 5-observation operational cycles, while future Phase 0.5 iterations may evaluate calendar-weekday matching and Fourier/gap exogenous terms."
+  }
+}

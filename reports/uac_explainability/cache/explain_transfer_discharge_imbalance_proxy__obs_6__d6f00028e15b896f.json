@@ -1,0 +1,280 @@
+{
+  "status": "ready",
+  "target": "transfer_discharge_imbalance_proxy",
+  "horizon_key": "obs_6",
+  "horizon_type": "obs",
+  "horizon_value": 6,
+  "champion_model": "random_forest",
+  "model_category": "machine_learning",
+  "model_version": "0.3.0-uac-6841713b85ac",
+  "dataset_version": "05b17fc34ffe895b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "origin_timestamp": "2025-12-21",
+  "expected_observation_timestamp": "2025-12-29",
+  "explanation_method": "shap_tree_explainer",
+  "shap_applicable": true,
+  "baseline_reference_prediction": -40.4831,
+  "explained_prediction": -0.4203,
+  "output_transformation_note": "Direct-level model: base_value(-40.48) + sum(SHAP) = -0.42 predicts level directly.",
+  "global_importance": [
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_min",
+      "mean_abs_shap": 14.11892,
+      "permutation_mae_delta": 0.54927,
+      "gain_importance": 0.23306
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_median",
+      "mean_abs_shap": 5.39935,
+      "permutation_mae_delta": 0.12855,
+      "gain_importance": 0.08845
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_at_origin",
+      "mean_abs_shap": 4.81831,
+      "permutation_mae_delta": 0.57107,
+      "gain_importance": 0.05537
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_q25",
+      "mean_abs_shap": 4.54093,
+      "permutation_mae_delta": 0.0794,
+      "gain_importance": 0.0898
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_q75",
+      "mean_abs_shap": 4.44434,
+      "permutation_mae_delta": 0.30854,
+      "gain_importance": 0.0718
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_q25",
+      "mean_abs_shap": 4.37554,
+      "permutation_mae_delta": 0.19189,
+      "gain_importance": 0.07415
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_q75",
+      "mean_abs_shap": 2.77926,
+      "permutation_mae_delta": 0.12414,
+      "gain_importance": 0.02864
+    },
+    {
+      "feature": "uac_cum_imbalance_proxy_5obs_lag1",
+      "mean_abs_shap": 2.24772,
+      "permutation_mae_delta": 0.2062,
+      "gain_importance": 0.03881
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_20_median",
+      "mean_abs_shap": 2.04417,
+      "permutation_mae_delta": 0.02168,
+      "gain_importance": 0.03344
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_lag_3",
+      "mean_abs_shap": 1.97979,
+      "permutation_mae_delta": 0.44192,
+      "gain_importance": 0.02902
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_min",
+      "mean_abs_shap": 1.88512,
+      "permutation_mae_delta": 0.33802,
+      "gain_importance": 0.04161
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_max",
+      "mean_abs_shap": 1.58965,
+      "permutation_mae_delta": 0.21178,
+      "gain_importance": 0.01584
+    }
+  ],
+  "local_contributions": [
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_min",
+      "feature_value": -10.0,
+      "shap_contribution": 14.18523
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_median",
+      "feature_value": 1.0,
+      "shap_contribution": 5.5561
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_q25",
+      "feature_value": -3.25,
+      "shap_contribution": 4.68469
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_q75",
+      "feature_value": 2.0,
+      "shap_contribution": 4.48204
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_q25",
+      "feature_value": -4.0,
+      "shap_contribution": 4.36145
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_at_origin",
+      "feature_value": -3.0,
+      "shap_contribution": 4.14863
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_q75",
+      "feature_value": 1.75,
+      "shap_contribution": -2.60165
+    },
+    {
+      "feature": "uac_cum_imbalance_proxy_5obs_lag1",
+      "feature_value": -5.0,
+      "shap_contribution": 2.42668
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_min",
+      "feature_value": -10.0,
+      "shap_contribution": 2.02352
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_20_median",
+      "feature_value": 0.0,
+      "shap_contribution": 1.9631
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_lag_3",
+      "feature_value": 6.0,
+      "shap_contribution": 1.89507
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_max",
+      "feature_value": 6.0,
+      "shap_contribution": -1.60645
+    }
+  ],
+  "top_positive_contributors": [
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_min",
+      "feature_value": -10.0,
+      "shap_contribution": 14.18523
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_median",
+      "feature_value": 1.0,
+      "shap_contribution": 5.5561
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_q25",
+      "feature_value": -3.25,
+      "shap_contribution": 4.68469
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_q75",
+      "feature_value": 2.0,
+      "shap_contribution": 4.48204
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_q25",
+      "feature_value": -4.0,
+      "shap_contribution": 4.36145
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_at_origin",
+      "feature_value": -3.0,
+      "shap_contribution": 4.14863
+    },
+    {
+      "feature": "uac_cum_imbalance_proxy_5obs_lag1",
+      "feature_value": -5.0,
+      "shap_contribution": 2.42668
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_min",
+      "feature_value": -10.0,
+      "shap_contribution": 2.02352
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_20_median",
+      "feature_value": 0.0,
+      "shap_contribution": 1.9631
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_lag_3",
+      "feature_value": 6.0,
+      "shap_contribution": 1.89507
+    },
+    {
+      "feature": "uac_obs_gap_days",
+      "feature_value": 3.0,
+      "shap_contribution": 0.93942
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_ewma_20",
+      "feature_value": -0.4199,
+      "shap_contribution": 0.88105
+    }
+  ],
+  "top_negative_contributors": [
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_10_q75",
+      "feature_value": 1.75,
+      "shap_contribution": -2.60165
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_5_max",
+      "feature_value": 6.0,
+      "shap_contribution": -1.60645
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_20_q75",
+      "feature_value": 2.25,
+      "shap_contribution": -1.53724
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_lag_5",
+      "feature_value": -4.0,
+      "shap_contribution": -1.10509
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_20_q25",
+      "feature_value": -4.0,
+      "shap_contribution": -0.81342
+    },
+    {
+      "feature": "uac_cum_imbalance_proxy_20obs_lag1",
+      "feature_value": 13.0,
+      "shap_contribution": -0.65966
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_lag_2",
+      "feature_value": 1.0,
+      "shap_contribution": -0.46918
+    },
+    {
+      "feature": "transfer_discharge_imbalance_proxy_rolling_20_mean",
+      "feature_value": 0.65,
+      "shap_contribution": -0.09872
+    }
+  ],
+  "structural_details": {
+    "global_sample_size": 120,
+    "feature_count": 25,
+    "use_residual_delta": false,
+    "origin_anchor_value": null,
+    "raw_estimator_prediction": -0.4203
+  },
+  "consistency_check": {
+    "base_value_raw": -40.483145,
+    "base_plus_shap_raw": -0.420329,
+    "raw_estimator_prediction": -0.420329,
+    "reconstruction_abs_error": 0.0,
+    "passed": true
+  },
+  "limitations": [
+    "Correlated lagged/rolling features share credit across tree splits; single-feature attribution is conditional on training distribution.",
+    "Global importance summarized over 120 recent origin snapshots for bounded runtime."
+  ],
+  "causal_disclaimer": "Feature attributions and model structures explain how the fitted statistical/ML mapping relates historical inputs to the forecast. They do NOT establish real-world causal mechanisms or individual child-level outcomes.",
+  "cache_hit": false,
+  "generated_at_utc": "2026-12-04T12:48:52.978618+00:00"
+}

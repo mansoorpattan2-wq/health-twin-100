@@ -149,3 +149,110 @@ def test_uac_forecast_rbac_and_phase03_serving(client, admin_headers, viewer_hea
     # Audit log verified persisted for analyst UAC serving
     audits = client.get("/api/v1/audit-logs", headers=admin_headers).json()
     assert any(a["action"] == "uac.forecast.serve:hhs_care_population:obs_1" for a in audits)
+
+
+def test_uac_phase04_explainx_reliability_drift_and_rbac_routes(client, admin_headers, viewer_headers):
+    # Unauthenticated access rejected
+    assert client.get("/api/v1/uac/explain/hhs_discharges").status_code == 401
+    assert client.get("/api/v1/uac/reliability").status_code == 401
+    assert client.get("/api/v1/uac/diagnostics/hhs_care_population").status_code == 401
+    assert client.get("/api/v1/uac/drift").status_code == 401
+    assert client.get("/api/v1/uac/regimes").status_code == 401
+    assert client.get("/api/v1/uac/interval-calibration/hhs_care_population").status_code == 401
+
+    # Viewer forbidden on ANALYST+ endpoints (/explain & /diagnostics)
+    assert client.get("/api/v1/uac/explain/hhs_discharges", headers=viewer_headers).status_code == 403
+    assert client.get("/api/v1/uac/diagnostics/hhs_care_population", headers=viewer_headers).status_code == 403
+
+    # Viewer allowed on /reliability, /reliability/{target}, /drift, /regimes, /interval-calibration/{target}
+    rel_all = client.get("/api/v1/uac/reliability", headers=viewer_headers)
+    assert rel_all.status_code == 200
+    rel_body = rel_all.json()
+    assert rel_body["indicator_definition"]["is_probability_of_correctness"] is False
+    assert len(rel_body["targets"]) == 5
+
+    rel_target = client.get(
+        "/api/v1/uac/reliability/hhs_care_population?horizon=1&horizon_type=obs",
+        headers=viewer_headers,
+    )
+    assert rel_target.status_code == 200
+    assert rel_target.json()["horizon_key"] == "obs_1"
+    assert "not_probability" in rel_target.json()["indicator_label"]
+
+    drift_res = client.get("/api/v1/uac/drift", headers=viewer_headers)
+    assert drift_res.status_code == 200
+    assert drift_res.json()["alert_summary"]["total_alerts"] >= 10
+
+    reg_res = client.get("/api/v1/uac/regimes", headers=viewer_headers)
+    assert reg_res.status_code == 200
+    assert reg_res.json()["seasonal_obs5_alignment_audit"]["same_weekday_match_count"] == 539
+
+    cal_count = client.get(
+        "/api/v1/uac/interval-calibration/hhs_discharges?horizon=7&horizon_type=cal",
+        headers=viewer_headers,
+    )
+    assert cal_count.status_code == 200
+    assert cal_count.json()["coverage_80"]["constrained_presentation"]["applied"] is True
+
+    cal_proxy = client.get(
+        "/api/v1/uac/interval-calibration/transfer_discharge_imbalance_proxy?horizon=7&horizon_type=cal",
+        headers=viewer_headers,
+    )
+    assert cal_proxy.status_code == 200
+    assert cal_proxy.json()["coverage_80"]["constrained_presentation"]["applied"] is False
+    assert cal_proxy.json()["coverage_80"]["constrained_presentation"]["lower_bound_non_negative"] is None
+
+    # Analyst access to /explain & /diagnostics + audit trail
+    _register_and_login(client, "uac_p04_analyst@example.com")
+    assert (
+        client.put(
+            "/api/v1/users/uac_p04_analyst@example.com/role",
+            json={"role": "analyst"},
+            headers=admin_headers,
+        ).status_code
+        == 200
+    )
+    a_tok = client.post(
+        "/api/v1/auth/login",
+        json={"email": "uac_p04_analyst@example.com", "password": "StrongPass123!"},
+    ).json()["access_token"]
+
+    exp_tree = client.get(
+        "/api/v1/uac/explain/hhs_discharges?horizon=7&horizon_type=cal",
+        headers=_headers(a_tok),
+    )
+    assert exp_tree.status_code == 200
+    et = exp_tree.json()
+    assert et["status"] == "ready"
+    assert et["shap_applicable"] is True
+    assert et["explanation_method"] == "shap_tree_explainer"
+    assert "C:\\" not in exp_tree.text and "/home/" not in exp_tree.text
+
+    exp_stat = client.get(
+        "/api/v1/uac/explain/hhs_care_population?horizon=1&horizon_type=obs",
+        headers=_headers(a_tok),
+    )
+    assert exp_stat.status_code == 200
+    assert exp_stat.json()["shap_applicable"] is False
+    assert exp_stat.json()["explanation_method"] == "statistical_structural_decomposition"
+
+    diag_res = client.get(
+        "/api/v1/uac/diagnostics/hhs_care_population?horizon=1&horizon_type=obs",
+        headers=_headers(a_tok),
+    )
+    assert diag_res.status_code == 200
+    assert diag_res.json()["n_oos_residuals"] == 15
+
+    # Invalid target/horizon rejected cleanly
+    assert client.get("/api/v1/uac/explain/invalid_target", headers=_headers(a_tok)).status_code == 400
+    assert (
+        client.get(
+            "/api/v1/uac/reliability/hhs_care_population?horizon=5&horizon_type=obs",
+            headers=_headers(a_tok),
+        ).status_code
+        == 400
+    )
+
+    audits = client.get("/api/v1/audit-logs", headers=admin_headers).json()
+    assert any(a["action"] == "uac.explain.serve:hhs_discharges:cal_7" for a in audits)
+    assert any(a["action"] == "uac.diagnostics.view:hhs_care_population:obs_1" for a in audits)

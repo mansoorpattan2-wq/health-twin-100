@@ -1,0 +1,104 @@
+{
+  "status": "ready",
+  "target": "transfer_discharge_imbalance_proxy",
+  "horizon_key": "obs_3",
+  "horizon_type": "obs",
+  "horizon_value": 3,
+  "champion_model": "arima",
+  "model_category": "classical",
+  "model_version": "0.3.0-uac-6841713b85ac",
+  "dataset_version": "05b17fc34ffe895b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "origin_timestamp": "2025-12-21",
+  "expected_observation_timestamp": "2025-12-24",
+  "explanation_method": "statistical_structural_decomposition",
+  "shap_applicable": false,
+  "baseline_reference_prediction": -3.0,
+  "explained_prediction": -2.4219,
+  "output_transformation_note": "ARIMA projects 3 observation step(s) forward from latest anchor -3.00 -> -2.42.",
+  "global_importance": [],
+  "local_contributions": [],
+  "top_positive_contributors": [],
+  "top_negative_contributors": [],
+  "structural_details": {
+    "fitted_params": {
+      "p": 2,
+      "d": 1,
+      "q": 1
+    },
+    "forecast_steps_in_observations": 3,
+    "recent_observations_window": [
+      {
+        "date": "2025-12-08",
+        "value": 5.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-09",
+        "value": -1.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-10",
+        "value": -4.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-11",
+        "value": -1.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-14",
+        "value": -4.0,
+        "gap_days": 3
+      },
+      {
+        "date": "2025-12-15",
+        "value": 2.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-16",
+        "value": 6.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-17",
+        "value": 1.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-18",
+        "value": -10.0,
+        "gap_days": 1
+      },
+      {
+        "date": "2025-12-21",
+        "value": -3.0,
+        "gap_days": 3
+      }
+    ],
+    "latest_observed_anchor": -3.0,
+    "net_predicted_change_from_latest": 0.5781,
+    "training_window": "2023-01-12..2025-12-21 (720 obs)",
+    "fitted_coefficients": {
+      "ar.L1": 0.16923,
+      "ar.L2": -0.38595,
+      "ma.L1": -0.64382,
+      "sigma2": 2929.24885
+    },
+    "aic": 7788.74,
+    "bic": 7807.05
+  },
+  "consistency_check": {
+    "matches_served_point_forecast": true
+  },
+  "limitations": [
+    "Statistical time-series model: SHAP feature attributions are NOT applicable and deliberately omitted.",
+    "Structural explanation describes lag/differencing/smoothing dynamics estimated over the full 720-observation sequence."
+  ],
+  "causal_disclaimer": "Feature attributions and model structures explain how the fitted statistical/ML mapping relates historical inputs to the forecast. They do NOT establish real-world causal mechanisms or individual child-level outcomes.",
+  "cache_hit": false,
+  "generated_at_utc": "2026-12-04T12:48:48.689132+00:00"
+}

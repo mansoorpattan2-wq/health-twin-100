@@ -1,6 +1,6 @@
 # HealthTwin AI — Implementation Status Checklist
 
-**Last Updated:** 2026-12-04 (Post Phase 0.3 UAC Benchmarking & Multi-Horizon Predictive Modeling)  
+**Last Updated:** 2026-12-04 (Post Phase 0.4 ExplainX & Forecast Reliability)  
 **Legend:**  
 - `[x]` Completed & verified in this audit  
 - `[~]` Implemented for synthetic hospital prototype — requires repair or UAC adaptation  
@@ -14,8 +14,8 @@
 - [x] Reproducible Python virtual environment created (`healthtwin-ai/.venv`, Python 3.14.3)
 - [x] Core ML dependencies (`requirements.txt`) installed and verified (`pip check` clean)
 - [x] Backend dependencies (`backend/requirements-backend.txt`) — `email-validator>=2.1` added & installed; `app.main` imports cleanly
-- [x] ML & UAC test suite (`tests/`) executed: **214/214 passing** (`195` core + `19` UAC tests in `tests/uac/`)
-- [x] Backend & UAC API test suite (`backend/tests/`) executed: **37/37 passing** (`34` core + `3` UAC API/RBAC/serving tests in `backend/tests/test_uac_routes.py`)
+- [x] ML & UAC test suite (`tests/`) executed: **221/221 passing** (`195` core + `26` UAC tests in `tests/uac/`)
+- [x] Backend & UAC API test suite (`backend/tests/`) executed: **38/38 passing** (`34` core + `4` UAC Phase 0.2–0.4 API/RBAC/ExplainX tests in `backend/tests/test_uac_routes.py`)
 - [ ] `.env.example` template created
 - [ ] Reference design documents saved under `docs/` (`HealthTwin_AI_PRD_SRS.md`, `HealthTwin_AI_ML_Research_Blueprint.md`)
 
@@ -62,7 +62,8 @@
 - [x] Multi-horizon UAC benchmarking & champion selection across all 5 targets (`obs 1,2,3,6` + `cal 7d,14d,30d`; `441` model evaluations, `35` persisted champions in `data/uac_model_registry/`) — `src/uac/benchmarking.py`
 - [x] Empirical prediction-interval calibration check on UAC forecasts (`80%` & `95%` rolling OOS conformal, empirical signed quantile, and native parametric comparisons) — `src/uac/calibration.py`
 - [x] UAC multi-horizon forecast serving (`UACForecastServer`, `ForecastGenerator.generate_uac`, `forecast_integration.py`, `/api/v1/uac/forecast/{target}`, `/uac/champions`, `/uac/benchmarks`) verified with RBAC and audit logging
-- [ ] UAC explainability, drift, decision intelligence, and scenario simulation verified (Phase 0.4)
+- [x] UAC ExplainX (`src/uac/explainx.py`), Composite Reliability (`src/uac/reliability.py`), Interval Audit, Residual Diagnostics, Multi-Signal Drift (`20` alerts), Regime Shifts, and `s=5` Alignment (`539/715 = 75.38%`) verified across all `35` champions (`reports/uac_explainability/`, `13` figures, `uac_dashboard_contracts.json`, and `7` FastAPI endpoints under `/api/v1/uac/*`) (Phase 0.4)
+- [ ] UAC decision intelligence, scenario simulation, PDF reporting, and Streamlit dashboard UI (Phase 0.5+)
 
 ---
 
