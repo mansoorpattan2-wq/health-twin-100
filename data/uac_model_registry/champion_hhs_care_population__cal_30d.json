@@ -1,0 +1,63 @@
+{
+  "target": "hhs_care_population",
+  "horizon_key": "cal_30d",
+  "horizon_type": "cal",
+  "horizon_value": 30,
+  "champion_model": "sarima",
+  "model_version": "0.3.0-uac-5894cb98d90f",
+  "dataset_fingerprint": "05b17fc34ffe895b78d753c06f740fd70ca5cb717c6fb021b4e96ff82020845b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "artifact_path": "artifacts/5894cb98d90f_sarima_hhs_care_population__cal_30d.joblib",
+  "record_path": "5894cb98d90f_hhs_care_population__cal_30d_sarima.json",
+  "metrics": {
+    "mae": 372.6648,
+    "rmse": 580.3707,
+    "smape": 8.1289,
+    "wape": 8.0035,
+    "mape": 8.8245,
+    "mape_excluded_reason": null,
+    "bias": 63.7963,
+    "r_squared": 0.9402,
+    "prediction_stability_cv": 1.1939,
+    "runtime_seconds": 0.0023,
+    "n_evaluated": 14
+  },
+  "locked_test_metrics": {
+    "mae": 108.1909,
+    "rmse": 152.453,
+    "smape": 4.7819,
+    "wape": 4.816,
+    "mape": 4.9945,
+    "mape_excluded_reason": null,
+    "bias": 73.3418,
+    "r_squared": 0.1807,
+    "prediction_stability_cv": 0.9928,
+    "runtime_seconds": 0.0023,
+    "n_evaluated": 6
+  },
+  "calibration_80": {
+    "method": "rolling_oos_conformal",
+    "nominal_coverage": 0.8,
+    "empirical_coverage": 0.875,
+    "coverage_gap": 0.075,
+    "average_width": 2915.253,
+    "interval_score": 3641.4281,
+    "calibration_sample_size": 13,
+    "evaluated_sample_size": 8,
+    "reliable": true,
+    "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+  },
+  "calibration_95": {
+    "method": "rolling_oos_conformal",
+    "nominal_coverage": 0.95,
+    "empirical_coverage": 0.875,
+    "coverage_gap": -0.075,
+    "average_width": 2915.253,
+    "interval_score": 5819.9535,
+    "calibration_sample_size": 13,
+    "evaluated_sample_size": 8,
+    "reliable": true,
+    "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+  },
+  "created_at": "2026-12-04T11:58:22.354313+00:00"
+}

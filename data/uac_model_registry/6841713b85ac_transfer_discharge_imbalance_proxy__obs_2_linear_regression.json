@@ -1,0 +1,124 @@
+{
+  "run_id": "6841713b85ac_transfer_discharge_imbalance_proxy__obs_2",
+  "model_name": "linear_regression",
+  "category": "machine_learning",
+  "params": {
+    "memory": null,
+    "steps": [
+      [
+        "scaler",
+        "StandardScaler()"
+      ],
+      [
+        "ridge",
+        "Ridge(alpha=50.0, random_state=42)"
+      ]
+    ],
+    "transform_input": null,
+    "verbose": false,
+    "scaler": "StandardScaler()",
+    "ridge": "Ridge(alpha=50.0, random_state=42)",
+    "scaler__copy": true,
+    "scaler__with_mean": true,
+    "scaler__with_std": true,
+    "ridge__alpha": 50.0,
+    "ridge__copy_X": true,
+    "ridge__fit_intercept": true,
+    "ridge__max_iter": null,
+    "ridge__positive": false,
+    "ridge__random_state": 42,
+    "ridge__solver": "auto",
+    "ridge__tol": 0.0001,
+    "horizon_key": "obs_2",
+    "use_residual_delta": false,
+    "conformal_q80": 63.189,
+    "conformal_q95": 65.804,
+    "target": "transfer_discharge_imbalance_proxy",
+    "model_version": "0.3.0-uac-6841713b85ac",
+    "software_version": {
+      "python": "3.14.3",
+      "scikit_learn": "1.9.1"
+    },
+    "training_window": "2023-02-27..2025-12-17 (693 pairs)",
+    "is_champion": true,
+    "validation_config": {
+      "window_strategy": "expanding",
+      "min_train_observations": 260,
+      "step_size_observations": 32,
+      "tune_cutoff_index": 500
+    },
+    "calibration_80": {
+      "method": "rolling_oos_conformal",
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 1.0,
+      "coverage_gap": 0.2,
+      "average_width": 126.378,
+      "interval_score": 126.378,
+      "calibration_sample_size": 14,
+      "evaluated_sample_size": 9,
+      "reliable": false,
+      "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+    }
+  },
+  "validation_result": {
+    "full_metrics": {
+      "mae": 18.2799,
+      "rmse": 24.1823,
+      "smape": 112.0385,
+      "wape": 90.1968,
+      "mape": 196.0978,
+      "mape_excluded_reason": null,
+      "bias": -2.3762,
+      "r_squared": 0.3965,
+      "prediction_stability_cv": 0.866,
+      "runtime_seconds": 0.1885,
+      "n_evaluated": 15
+    },
+    "locked_test_metrics": {
+      "mae": 13.6623,
+      "rmse": 18.5446,
+      "smape": 109.0083,
+      "wape": 180.4449,
+      "mape": 194.4531,
+      "mape_excluded_reason": null,
+      "bias": -5.3686,
+      "r_squared": -4.8188,
+      "prediction_stability_cv": 0.9178,
+      "runtime_seconds": 0.1885,
+      "n_evaluated": 7
+    }
+  },
+  "mlflow_run_id": null,
+  "dataset_version": "05b17fc34ffe895b78d753c06f740fd70ca5cb717c6fb021b4e96ff82020845b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "created_at": "2026-12-04T12:01:59.343347+00:00",
+  "target_column": "transfer_discharge_imbalance_proxy__obs_2",
+  "feature_columns": [
+    "transfer_discharge_imbalance_proxy_at_origin",
+    "transfer_discharge_imbalance_proxy_lag_1",
+    "uac_obs_gap_days",
+    "transfer_discharge_imbalance_proxy_rolling_5_mean",
+    "uac_cum_imbalance_proxy_5obs_lag1",
+    "transfer_discharge_imbalance_proxy_ewma_5",
+    "transfer_discharge_imbalance_proxy_rolling_5_median",
+    "transfer_discharge_imbalance_proxy_rolling_5_q25",
+    "transfer_discharge_imbalance_proxy_lag_3",
+    "transfer_discharge_imbalance_proxy_rolling_10_mean",
+    "transfer_discharge_imbalance_proxy_lag_2",
+    "transfer_discharge_imbalance_proxy_rolling_10_median",
+    "transfer_discharge_imbalance_proxy_rolling_5_q75",
+    "transfer_discharge_imbalance_proxy_rolling_10_q25",
+    "transfer_discharge_imbalance_proxy_ewma_20",
+    "transfer_discharge_imbalance_proxy_rolling_5_min",
+    "transfer_discharge_imbalance_proxy_rolling_10_q75",
+    "uac_cum_imbalance_proxy_20obs_lag1",
+    "transfer_discharge_imbalance_proxy_rolling_20_mean",
+    "transfer_discharge_imbalance_proxy_rolling_10_min",
+    "transfer_discharge_imbalance_proxy_rolling_5_max",
+    "transfer_discharge_imbalance_proxy_rolling_20_median",
+    "transfer_discharge_imbalance_proxy_rolling_20_q25",
+    "transfer_discharge_imbalance_proxy_rolling_20_q75",
+    "transfer_discharge_imbalance_proxy_rolling_10_max"
+  ],
+  "artifact_path": "artifacts/6841713b85ac_linear_regression_transfer_discharge_imbalance_proxy__obs_2.joblib"
+}

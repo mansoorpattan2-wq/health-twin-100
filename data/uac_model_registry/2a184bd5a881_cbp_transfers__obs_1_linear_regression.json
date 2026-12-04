@@ -1,0 +1,124 @@
+{
+  "run_id": "2a184bd5a881_cbp_transfers__obs_1",
+  "model_name": "linear_regression",
+  "category": "machine_learning",
+  "params": {
+    "memory": null,
+    "steps": [
+      [
+        "scaler",
+        "StandardScaler()"
+      ],
+      [
+        "ridge",
+        "Ridge(alpha=50.0, random_state=42)"
+      ]
+    ],
+    "transform_input": null,
+    "verbose": false,
+    "scaler": "StandardScaler()",
+    "ridge": "Ridge(alpha=50.0, random_state=42)",
+    "scaler__copy": true,
+    "scaler__with_mean": true,
+    "scaler__with_std": true,
+    "ridge__alpha": 50.0,
+    "ridge__copy_X": true,
+    "ridge__fit_intercept": true,
+    "ridge__max_iter": null,
+    "ridge__positive": false,
+    "ridge__random_state": 42,
+    "ridge__solver": "auto",
+    "ridge__tol": 0.0001,
+    "horizon_key": "obs_1",
+    "use_residual_delta": false,
+    "conformal_q80": 65.3898,
+    "conformal_q95": 67.4231,
+    "target": "cbp_transfers",
+    "model_version": "0.3.0-uac-2a184bd5a881",
+    "software_version": {
+      "python": "3.14.3",
+      "scikit_learn": "1.9.1"
+    },
+    "training_window": "2023-02-27..2025-12-18 (694 pairs)",
+    "is_champion": true,
+    "validation_config": {
+      "window_strategy": "expanding",
+      "min_train_observations": 260,
+      "step_size_observations": 32,
+      "tune_cutoff_index": 500
+    },
+    "calibration_80": {
+      "method": "rolling_oos_conformal",
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 1.0,
+      "coverage_gap": 0.2,
+      "average_width": 130.7796,
+      "interval_score": 130.7796,
+      "calibration_sample_size": 14,
+      "evaluated_sample_size": 9,
+      "reliable": false,
+      "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+    }
+  },
+  "validation_result": {
+    "full_metrics": {
+      "mae": 17.2582,
+      "rmse": 24.361,
+      "smape": 41.0237,
+      "wape": 15.5667,
+      "mape": 74.0906,
+      "mape_excluded_reason": null,
+      "bias": 1.7187,
+      "r_squared": 0.9512,
+      "prediction_stability_cv": 0.9962,
+      "runtime_seconds": 0.0283,
+      "n_evaluated": 15
+    },
+    "locked_test_metrics": {
+      "mae": 10.9485,
+      "rmse": 12.9124,
+      "smape": 74.805,
+      "wape": 111.0721,
+      "mape": 145.94,
+      "mape_excluded_reason": null,
+      "bias": 10.9485,
+      "r_squared": -6.9472,
+      "prediction_stability_cv": 0.6252,
+      "runtime_seconds": 0.0283,
+      "n_evaluated": 7
+    }
+  },
+  "mlflow_run_id": null,
+  "dataset_version": "05b17fc34ffe895b78d753c06f740fd70ca5cb717c6fb021b4e96ff82020845b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "created_at": "2026-12-04T11:54:17.579954+00:00",
+  "target_column": "cbp_transfers__obs_1",
+  "feature_columns": [
+    "cbp_transfers_at_origin",
+    "cbp_transfers_lag_1",
+    "uac_obs_gap_days",
+    "cbp_custody_population_at_origin",
+    "cbp_custody_population_ewma_5",
+    "cbp_apprehensions_ewma_5",
+    "cbp_transfers_ewma_5",
+    "cbp_custody_population_lag_1",
+    "cbp_transfers_rolling_5_q75",
+    "cbp_apprehensions_at_origin",
+    "cbp_transfers_rolling_5_mean",
+    "cbp_apprehensions_rolling_5_mean",
+    "cbp_custody_population_rolling_5_mean",
+    "cbp_transfers_rolling_5_max",
+    "cbp_custody_population_rolling_5_q75",
+    "cbp_custody_population_rolling_5_median",
+    "cbp_transfers_rolling_5_median",
+    "cbp_custody_population_rolling_5_max",
+    "cbp_apprehensions_rolling_5_median",
+    "cbp_custody_population_rolling_5_q25",
+    "cbp_apprehensions_rolling_5_q25",
+    "cbp_apprehensions_rolling_5_q75",
+    "cbp_transfers_rolling_10_q75",
+    "cbp_custody_population_rolling_10_q75",
+    "cbp_custody_population_lag_2"
+  ],
+  "artifact_path": "artifacts/2a184bd5a881_linear_regression_cbp_transfers__obs_1.joblib"
+}

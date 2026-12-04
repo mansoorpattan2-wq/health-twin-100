@@ -159,3 +159,38 @@ class ForecastGenerator:
             historical_mean=float(series.mean()),
             historical_std=0.0 if np.isnan(hist_std) else hist_std,
         )
+
+    def generate_uac(
+        self,
+        project_root: str,
+        target: str,
+        horizon_type: str = "obs",
+        horizon_value: int = 1,
+    ) -> MetricForecast:
+        """
+        Phase 0.3 bridge for Decision Intelligence (Phase 6) & Digital Twin (Phase 7):
+        Loads persisted target- & horizon-specific UAC champion from `data/uac_model_registry`
+        and refuses to fabricate forecasts if artifacts are missing.
+        """
+        from src.uac.serving import UACForecastServer
+
+        server = UACForecastServer(project_root)
+        served = server.forecast(target=target, horizon_type=horizon_type, horizon_value=horizon_value)
+        if served.status != "ready" or served.point_forecast is None:
+            raise ModelPredictionError(served.message)
+        df = pd.read_csv(server.processed_path)
+        series = pd.to_numeric(df[target], errors="coerce").dropna()
+        hist_std = float(series.std()) if len(series) >= 2 else 0.0
+        lower = served.lower_bound_80 if served.lower_bound_80 is not None else served.point_forecast
+        upper = served.upper_bound_80 if served.upper_bound_80 is not None else served.point_forecast
+        return MetricForecast(
+            metric=target,
+            model_name=served.champion_model or "unknown",
+            dates=[served.expected_observation_timestamp or ""],
+            point_forecast=[float(served.point_forecast)],
+            lower_bound=[float(lower)],
+            upper_bound=[float(upper)],
+            interval_is_approximate=served.lower_bound_80 is None,
+            historical_mean=float(series.mean()),
+            historical_std=0.0 if np.isnan(hist_std) else hist_std,
+        )

@@ -1,0 +1,83 @@
+{
+  "run_id": "5894cb98d90f_hhs_care_population__obs_6",
+  "model_name": "sarima",
+  "category": "classical",
+  "params": {
+    "order": [
+      1,
+      1,
+      1
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      1,
+      5
+    ],
+    "horizon_key": "obs_6",
+    "expected_steps": 6,
+    "conformal_q80": 385.9521,
+    "conformal_q95": 396.9036,
+    "target": "hhs_care_population",
+    "model_version": "0.3.0-uac-5894cb98d90f",
+    "software_version": {
+      "python": "3.14.3",
+      "scikit_learn": "1.9.1"
+    },
+    "training_window": "2023-01-12..2025-12-21 (720 obs)",
+    "is_champion": true,
+    "validation_config": {
+      "window_strategy": "expanding",
+      "min_train_observations": 260,
+      "step_size_observations": 32,
+      "tune_cutoff_index": 500
+    },
+    "calibration_80": {
+      "method": "rolling_oos_conformal",
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 1.0,
+      "coverage_gap": 0.2,
+      "average_width": 771.9042,
+      "interval_score": 771.9042,
+      "calibration_sample_size": 14,
+      "evaluated_sample_size": 9,
+      "reliable": false,
+      "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+    }
+  },
+  "validation_result": {
+    "full_metrics": {
+      "mae": 109.0836,
+      "rmse": 166.398,
+      "smape": 2.2408,
+      "wape": 2.384,
+      "mape": 2.2545,
+      "mape_excluded_reason": null,
+      "bias": 2.0361,
+      "r_squared": 0.9947,
+      "prediction_stability_cv": 1.1519,
+      "runtime_seconds": 0.0003,
+      "n_evaluated": 15
+    },
+    "locked_test_metrics": {
+      "mae": 33.7839,
+      "rmse": 58.0803,
+      "smape": 1.4626,
+      "wape": 1.4823,
+      "mape": 1.4917,
+      "mape_excluded_reason": null,
+      "bias": 21.4537,
+      "r_squared": 0.877,
+      "prediction_stability_cv": 1.3984,
+      "runtime_seconds": 0.0003,
+      "n_evaluated": 7
+    }
+  },
+  "mlflow_run_id": null,
+  "dataset_version": "05b17fc34ffe895b78d753c06f740fd70ca5cb717c6fb021b4e96ff82020845b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "created_at": "2026-12-04T11:54:45.887902+00:00",
+  "target_column": "hhs_care_population__obs_6",
+  "feature_columns": null,
+  "artifact_path": "artifacts/5894cb98d90f_sarima_hhs_care_population__obs_6.joblib"
+}

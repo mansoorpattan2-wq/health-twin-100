@@ -1,0 +1,63 @@
+{
+  "target": "cbp_custody_population",
+  "horizon_key": "obs_2",
+  "horizon_type": "obs",
+  "horizon_value": 2,
+  "champion_model": "moving_average",
+  "model_version": "0.3.0-uac-d83211b3eabb",
+  "dataset_fingerprint": "05b17fc34ffe895b78d753c06f740fd70ca5cb717c6fb021b4e96ff82020845b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "artifact_path": "artifacts/d83211b3eabb_moving_average_cbp_custody_population__obs_2.joblib",
+  "record_path": "d83211b3eabb_cbp_custody_population__obs_2_moving_average.json",
+  "metrics": {
+    "mae": 21.36,
+    "rmse": 30.7637,
+    "smape": 21.6097,
+    "wape": 13.8942,
+    "mape": 21.1047,
+    "mape_excluded_reason": null,
+    "bias": -4.9867,
+    "r_squared": 0.9554,
+    "prediction_stability_cv": 1.0365,
+    "runtime_seconds": 0.0003,
+    "n_evaluated": 15
+  },
+  "locked_test_metrics": {
+    "mae": 7.8571,
+    "rmse": 8.5239,
+    "smape": 31.4514,
+    "wape": 29.1005,
+    "mape": 30.3433,
+    "mape_excluded_reason": null,
+    "bias": -1.8,
+    "r_squared": -0.0337,
+    "prediction_stability_cv": 0.4206,
+    "runtime_seconds": 0.0003,
+    "n_evaluated": 7
+  },
+  "calibration_80": {
+    "method": "rolling_oos_conformal",
+    "nominal_coverage": 0.8,
+    "empirical_coverage": 0.8889,
+    "coverage_gap": 0.0889,
+    "average_width": 137.1556,
+    "interval_score": 156.2667,
+    "calibration_sample_size": 14,
+    "evaluated_sample_size": 9,
+    "reliable": true,
+    "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+  },
+  "calibration_95": {
+    "method": "rolling_oos_conformal",
+    "nominal_coverage": 0.95,
+    "empirical_coverage": 0.8889,
+    "coverage_gap": -0.0611,
+    "average_width": 140.9778,
+    "interval_score": 217.4222,
+    "calibration_sample_size": 14,
+    "evaluated_sample_size": 9,
+    "reliable": true,
+    "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+  },
+  "created_at": "2026-12-04T12:01:09.813633+00:00"
+}

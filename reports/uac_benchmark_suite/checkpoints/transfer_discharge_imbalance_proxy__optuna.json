@@ -1,0 +1,109 @@
+{
+  "random_forest": {
+    "best_params": {
+      "n_estimators": 62,
+      "max_depth": 9,
+      "min_samples_leaf": 5
+    },
+    "val_mae": 39.653,
+    "n_trials": 6,
+    "failed_trials": [],
+    "trial_history": [
+      39.653,
+      40.3926,
+      39.9152,
+      41.426,
+      40.2189,
+      39.9524
+    ],
+    "tune_train_obs": 342,
+    "tune_val_obs": 97,
+    "tune_runtime_s": 0.833
+  },
+  "gradient_boosting": {
+    "best_params": {
+      "n_estimators": 58,
+      "max_depth": 3,
+      "learning_rate": 0.047753845433560704,
+      "subsample": 0.8228072850495105
+    },
+    "val_mae": 40.1155,
+    "n_trials": 6,
+    "failed_trials": [],
+    "trial_history": [
+      40.1505,
+      47.9877,
+      41.1472,
+      40.6007,
+      40.1155,
+      41.0457
+    ],
+    "tune_train_obs": 342,
+    "tune_val_obs": 97,
+    "tune_runtime_s": 0.849
+  },
+  "xgboost": {
+    "best_params": {
+      "n_estimators": 55,
+      "max_depth": 3,
+      "learning_rate": 0.047753845433560704,
+      "subsample": 0.8228072850495105
+    },
+    "val_mae": 39.2602,
+    "n_trials": 6,
+    "failed_trials": [],
+    "trial_history": [
+      41.4899,
+      48.3697,
+      42.1605,
+      41.4308,
+      39.2602,
+      40.5145
+    ],
+    "tune_train_obs": 342,
+    "tune_val_obs": 97,
+    "tune_runtime_s": 1.717
+  },
+  "lightgbm": {
+    "best_params": {
+      "n_estimators": 90,
+      "num_leaves": 16,
+      "learning_rate": 0.028849479442089675
+    },
+    "val_mae": 39.3771,
+    "n_trials": 6,
+    "failed_trials": [],
+    "trial_history": [
+      40.6701,
+      40.1389,
+      39.5461,
+      43.1023,
+      39.3771,
+      40.0854
+    ],
+    "tune_train_obs": 342,
+    "tune_val_obs": 97,
+    "tune_runtime_s": 0.162
+  },
+  "catboost": {
+    "best_params": {
+      "iterations": 76,
+      "depth": 3,
+      "learning_rate": 0.1411758906434134
+    },
+    "val_mae": 38.5562,
+    "n_trials": 6,
+    "failed_trials": [],
+    "trial_history": [
+      39.2624,
+      42.4824,
+      39.6954,
+      38.5562,
+      40.6669,
+      39.959
+    ],
+    "tune_train_obs": 342,
+    "tune_val_obs": 97,
+    "tune_runtime_s": 1.376
+  }
+}

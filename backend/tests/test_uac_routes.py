@@ -73,12 +73,25 @@ def test_uac_viewer_can_read_domain_quality_research_readiness_features_history(
     assert bad_hist.status_code == 400
 
 
-def test_uac_forecast_rbac_and_no_fabricated_predictions(client, admin_headers, viewer_headers):
-    # Viewer forbidden on forecast status endpoint
+def test_uac_forecast_rbac_and_phase03_serving(client, admin_headers, viewer_headers):
+    # Viewer forbidden on forecast serving endpoint
     assert (
         client.get("/api/v1/uac/forecast/hhs_care_population", headers=viewer_headers).status_code
         == 403
     )
+
+    # Viewer can read champions and benchmark summary without internal paths exposed
+    champs = client.get("/api/v1/uac/champions", headers=viewer_headers)
+    assert champs.status_code == 200
+    assert champs.json()["count"] >= 1
+    assert "C:\\" not in champs.text and "/home/" not in champs.text
+
+    bench = client.get("/api/v1/uac/benchmarks", headers=viewer_headers)
+    assert bench.status_code == 200
+    bdata = bench.json()
+    assert bdata["deep_learning_gate"]["excluded"] is True
+    assert "cross_target_analysis" in bdata
+    assert "dataset_path" not in str(bdata["integrity_audit"])
 
     # Promote an analyst via admin_headers
     _register_and_login(client, "uac_analyst@example.com")
@@ -93,19 +106,46 @@ def test_uac_forecast_rbac_and_no_fabricated_predictions(client, admin_headers, 
         json={"email": "uac_analyst@example.com", "password": "StrongPass123!"},
     ).json()["access_token"]
 
-    fc = client.get("/api/v1/uac/forecast/hhs_care_population?horizon=5", headers=_headers(analyst_tok))
-    assert fc.status_code == 200
-    fc_data = fc.json()
-    assert fc_data["status"] == "pending_phase_0_3_benchmark"
-    assert fc_data["has_trained_champion"] is False
-    assert fc_data["points"] == []
+    # Serve observation-step forecast (obs_1)
+    fc_obs = client.get(
+        "/api/v1/uac/forecast/hhs_care_population?horizon_type=obs&horizon=1",
+        headers=_headers(analyst_tok),
+    )
+    assert fc_obs.status_code == 200
+    d_obs = fc_obs.json()
+    assert d_obs["status"] == "ready"
+    assert d_obs["has_trained_champion"] is True
+    assert d_obs["horizon_key"] == "obs_1"
+    assert d_obs["forecast_value"] is not None
+    assert d_obs["lower_bound_80"] is not None and d_obs["upper_bound_80"] is not None
+    assert d_obs["champion_model"] is not None
+    assert d_obs["model_version"] is not None and d_obs["dataset_version"] is not None
+    assert len(d_obs["points"]) == 1
 
-    # Invalid target rejected cleanly
+    # Serve calendar-horizon forecast (cal_14d)
+    fc_cal = client.get(
+        "/api/v1/uac/forecast/hhs_discharges?horizon_type=cal&horizon=14",
+        headers=_headers(analyst_tok),
+    )
+    assert fc_cal.status_code == 200
+    d_cal = fc_cal.json()
+    assert d_cal["status"] == "ready"
+    assert d_cal["horizon_key"] == "cal_14d"
+    assert d_cal["horizon_cal_days"] >= 14
+
+    # Invalid target & invalid horizon rejected cleanly
     assert (
         client.get("/api/v1/uac/forecast/clinical_diagnosis", headers=_headers(analyst_tok)).status_code
         == 400
     )
+    assert (
+        client.get(
+            "/api/v1/uac/forecast/hhs_care_population?horizon_type=obs&horizon=5",
+            headers=_headers(analyst_tok),
+        ).status_code
+        == 400
+    )
 
-    # Audit log verified persisted for analyst UAC inspection
+    # Audit log verified persisted for analyst UAC serving
     audits = client.get("/api/v1/audit-logs", headers=admin_headers).json()
-    assert any(a["action"] == "uac.forecast.inspect:hhs_care_population" for a in audits)
+    assert any(a["action"] == "uac.forecast.serve:hhs_care_population:obs_1" for a in audits)

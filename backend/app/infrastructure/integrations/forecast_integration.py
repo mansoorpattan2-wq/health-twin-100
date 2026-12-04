@@ -52,3 +52,20 @@ def get_prediction_history(metric: str, limit: int = 30) -> dict:
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date", metric]).sort_values("date").tail(limit)
     return {"metric": metric, "dates": df["date"].dt.strftime("%Y-%m-%d").tolist(), "values": df[metric].tolist()}
+
+
+def generate_uac_forecast(target: str, horizon_type: str = "obs", horizon_value: int = 1) -> dict:
+    """Bridge Phase 0.3 UAC persisted champion forecasts into backend integration layer."""
+    from src.uac.serving import UACForecastServer
+
+    served = UACForecastServer(project_root()).forecast(
+        target=target, horizon_type=horizon_type, horizon_value=horizon_value
+    )
+    return served.to_public_dict()
+
+
+def get_uac_champion_metadata() -> list[dict]:
+    """Return available UAC target/horizon champions persisted in data/uac_model_registry."""
+    from src.uac.serving import UACForecastServer
+
+    return UACForecastServer(project_root()).list_available_champions()

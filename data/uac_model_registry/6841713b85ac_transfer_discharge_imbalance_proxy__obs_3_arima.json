@@ -1,0 +1,75 @@
+{
+  "run_id": "6841713b85ac_transfer_discharge_imbalance_proxy__obs_3",
+  "model_name": "arima",
+  "category": "classical",
+  "params": {
+    "p": 2,
+    "d": 1,
+    "q": 1,
+    "horizon_key": "obs_3",
+    "expected_steps": 3,
+    "conformal_q80": 125.2223,
+    "conformal_q95": 128.5463,
+    "target": "transfer_discharge_imbalance_proxy",
+    "model_version": "0.3.0-uac-6841713b85ac",
+    "software_version": {
+      "python": "3.14.3",
+      "scikit_learn": "1.9.1"
+    },
+    "training_window": "2023-01-12..2025-12-21 (720 obs)",
+    "is_champion": true,
+    "validation_config": {
+      "window_strategy": "expanding",
+      "min_train_observations": 260,
+      "step_size_observations": 32,
+      "tune_cutoff_index": 500
+    },
+    "calibration_80": {
+      "method": "rolling_oos_conformal",
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 1.0,
+      "coverage_gap": 0.2,
+      "average_width": 250.4445,
+      "interval_score": 250.4445,
+      "calibration_sample_size": 14,
+      "evaluated_sample_size": 9,
+      "reliable": false,
+      "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+    }
+  },
+  "validation_result": {
+    "full_metrics": {
+      "mae": 29.1874,
+      "rmse": 49.0644,
+      "smape": 101.8266,
+      "wape": 70.7288,
+      "mape": 108.7111,
+      "mape_excluded_reason": null,
+      "bias": -19.9854,
+      "r_squared": 0.3453,
+      "prediction_stability_cv": 1.3512,
+      "runtime_seconds": 0.0024,
+      "n_evaluated": 15
+    },
+    "locked_test_metrics": {
+      "mae": 3.3002,
+      "rmse": 4.1152,
+      "smape": 98.1765,
+      "wape": 50.221,
+      "mape": 113.2326,
+      "mape_excluded_reason": null,
+      "bias": -0.598,
+      "r_squared": 0.7674,
+      "prediction_stability_cv": 0.7449,
+      "runtime_seconds": 0.0024,
+      "n_evaluated": 7
+    }
+  },
+  "mlflow_run_id": null,
+  "dataset_version": "05b17fc34ffe895b78d753c06f740fd70ca5cb717c6fb021b4e96ff82020845b",
+  "feature_version": "54f594bc1b-2026-12-04",
+  "created_at": "2026-12-04T12:03:14.801031+00:00",
+  "target_column": "transfer_discharge_imbalance_proxy__obs_3",
+  "feature_columns": null,
+  "artifact_path": "artifacts/6841713b85ac_arima_transfer_discharge_imbalance_proxy__obs_3.joblib"
+}

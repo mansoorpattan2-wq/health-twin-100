@@ -75,11 +75,10 @@ class UACArtifactRepository:
         reg_dir = self.root / "data/uac_model_registry"
         if not reg_dir.exists():
             return False
-        for meta_file in reg_dir.glob("*_metadata.json"):
-            try:
-                data = json.loads(meta_file.read_text(encoding="utf-8"))
-                if data.get("target_column") == target and data.get("is_champion"):
-                    return True
-            except Exception:
-                continue
+        for meta_file in reg_dir.glob(f"champion_{target}__*.json"):
+            if meta_file.exists():
+                return True
         return False
+
+    def load_benchmark_results(self) -> dict[str, Any]:
+        return self._read_json("reports/uac_benchmark_suite/uac_benchmark_results.json")

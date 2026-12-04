@@ -56,33 +56,81 @@ class UACDomainService:
             "observations": points,
         }
 
-    def get_forecast_status(self, target: str, horizon: int = 5) -> dict[str, Any]:
+    def get_forecast_status(
+        self,
+        target: str,
+        horizon: int = 1,
+        horizon_type: str = "obs",
+    ) -> dict[str, Any]:
         if target not in VALID_UAC_TARGETS:
             raise ValueError(
                 f"Invalid UAC forecasting target '{target}'. Valid targets: {sorted(VALID_UAC_TARGETS)}"
             )
-        diag = self.repo.load_research_diagnostics()
-        bench_cfg = self.repo.load_benchmark_config()
-        target_readiness = (diag.get("per_target_readiness") or {}).get(target, {})
-        has_champion = self.repo.has_trained_uac_champion(target)
+        from src.uac.serving import UACForecastServer
+
+        server = UACForecastServer(self.repo.root)
+        served = server.forecast(target=target, horizon_type=horizon_type, horizon_value=horizon)
+        payload = served.to_public_dict()
+        # Preserve clean structured aliases matching Section 14 API spec without exposing paths
+        payload["forecast_origin"] = served.origin_timestamp
+        payload["forecast_timestamp"] = served.expected_observation_timestamp
+        payload["forecast_value"] = served.point_forecast
+        payload["lower_bound"] = served.lower_bound_80
+        payload["upper_bound"] = served.upper_bound_80
+        payload["has_trained_champion"] = served.status == "ready"
+        payload["points"] = (
+            [
+                {
+                    "date": served.expected_observation_timestamp,
+                    "forecast": served.point_forecast,
+                    "lower": served.lower_bound_80,
+                    "upper": served.upper_bound_80,
+                }
+            ]
+            if served.status == "ready" and served.point_forecast is not None
+            else []
+        )
+        return payload
+
+    def list_champions(self) -> dict[str, Any]:
+        from src.uac.serving import UACForecastServer
+
+        champions = UACForecastServer(self.repo.root).list_available_champions()
+        return {"count": len(champions), "champions": champions}
+
+    def get_benchmark_overview(self) -> dict[str, Any]:
+        raw = self.repo.load_benchmark_results()
+        # Sanitize to strip any local filesystem paths while preserving full scientific metadata
+        audit = dict(raw.get("integrity_audit") or {})
+        audit.pop("dataset_path", None)
+        if "dataset_sha256" in audit:
+            audit["dataset_version"] = str(audit.pop("dataset_sha256"))[:16]
+        targets_summary = {}
+        for t, tinfo in (raw.get("targets") or {}).items():
+            horizons_clean = {}
+            for hk, hinfo in (tinfo.get("horizons") or {}).items():
+                horizons_clean[hk] = {
+                    "horizon_key": hk,
+                    "horizon_type": hinfo.get("horizon_type"),
+                    "horizon_value": hinfo.get("horizon_value"),
+                    "eligible_pairs": hinfo.get("eligible_pairs"),
+                    "exact_calendar_matches": hinfo.get("exact_calendar_matches"),
+                    "common_origins_count": hinfo.get("common_origins_count"),
+                    "champion_selection": hinfo.get("champion_selection"),
+                }
+            targets_summary[t] = {
+                "obs5_seasonality_strength": tinfo.get("obs5_seasonality_strength"),
+                "sarima_eligible": tinfo.get("sarima_eligible"),
+                "ml_target_formulation": tinfo.get("ml_target_formulation"),
+                "excluded_models": tinfo.get("excluded_models"),
+                "horizons": horizons_clean,
+            }
         return {
-            "target": target,
-            "requested_observation_horizon": horizon,
-            "status": "ready" if has_champion else "pending_phase_0_3_benchmark",
-            "has_trained_champion": has_champion,
-            "target_spec": UAC_METRICS[target].to_dict(),
-            "readiness": target_readiness,
-            "benchmark_preparation": {
-                "execution_status": bench_cfg.get("execution_status"),
-                "prepared_observation_horizons": (bench_cfg.get("validation") or {}).get("observation_horizons"),
-                "cadence_policy": (bench_cfg.get("validation") or {}).get("cadence_policy"),
-                "model_families_prepared": bench_cfg.get("model_families_prepared"),
-            },
-            "points": [],
-            "message": (
-                "No Phase 0.3 UAC champion model has been benchmarked yet; "
-                "refusing to fabricate predictions prior to walk-forward validation."
-                if not has_champion
-                else "Champion available."
-            ),
+            "run_id": raw.get("run_id"),
+            "generated_at_utc": raw.get("generated_at_utc"),
+            "pipeline_version": raw.get("pipeline_version"),
+            "integrity_audit": audit,
+            "deep_learning_gate": raw.get("deep_learning_gate"),
+            "cross_target_analysis": raw.get("cross_target_analysis"),
+            "targets": targets_summary,
         }

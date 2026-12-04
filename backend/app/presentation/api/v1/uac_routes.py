@@ -94,17 +94,37 @@ def get_uac_history(
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from exc
 
 
+@router.get("/champions")
+def get_uac_champions(
+    _user: User = Depends(require_role(UserRole.VIEWER)),
+    svc: UACDomainService = Depends(_uac_service),
+):
+    return svc.list_champions()
+
+
+@router.get("/benchmarks")
+def get_uac_benchmarks(
+    _user: User = Depends(require_role(UserRole.VIEWER)),
+    svc: UACDomainService = Depends(_uac_service),
+):
+    try:
+        return svc.get_benchmark_overview()
+    except FileNotFoundError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from exc
+
+
 @router.get("/forecast/{target}")
 def get_uac_forecast_status(
     target: str,
     request: Request,
-    horizon: int = Query(5, ge=1, le=30),
+    horizon: int = Query(1, ge=1, le=30),
+    horizon_type: str = Query("obs", pattern="^(obs|cal)$"),
     user: User = Depends(require_role(UserRole.ANALYST)),
     svc: UACDomainService = Depends(_uac_service),
     audit: AuditService = Depends(get_audit_service),
 ):
     try:
-        payload = svc.get_forecast_status(target=target, horizon=horizon)
+        payload = svc.get_forecast_status(target=target, horizon=horizon, horizon_type=horizon_type)
     except ValueError as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     except FileNotFoundError as exc:
@@ -112,7 +132,7 @@ def get_uac_forecast_status(
 
     audit.log_event(
         user_email=user.email,
-        action=f"uac.forecast.inspect:{target}",
+        action=f"uac.forecast.serve:{target}:{horizon_type}_{horizon}",
         endpoint=str(request.url.path),
         status_code=status.HTTP_200_OK,
         request_id=getattr(request.state, "request_id", None),

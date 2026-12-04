@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 from catboost import CatBoostRegressor
 from lightgbm import LGBMRegressor
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import Ridge
 from xgboost import XGBRegressor
 
@@ -103,6 +103,21 @@ class RandomForestForecaster(_FeatureBasedForecaster):
         )
 
 
+class GradientBoostingForecaster(_FeatureBasedForecaster):
+    name = "gradient_boosting"
+
+    def __init__(
+        self, n_estimators: int = 150, max_depth: int = 3, learning_rate: float = 0.05,
+        subsample: float = 0.9, random_state: int = 42,
+    ):
+        super().__init__(
+            GradientBoostingRegressor(
+                n_estimators=n_estimators, max_depth=max_depth, learning_rate=learning_rate,
+                subsample=subsample, random_state=random_state,
+            )
+        )
+
+
 class XGBoostForecaster(_FeatureBasedForecaster):
     name = "xgboost"
 
@@ -150,6 +165,7 @@ def build_ml_models(random_state: int = 42) -> list[BaseForecaster]:
     return [
         LinearRegressionForecaster(random_state=random_state),
         RandomForestForecaster(random_state=random_state),
+        GradientBoostingForecaster(random_state=random_state),
         XGBoostForecaster(random_state=random_state),
         LightGBMForecaster(random_state=random_state),
         CatBoostForecaster(random_state=random_state),

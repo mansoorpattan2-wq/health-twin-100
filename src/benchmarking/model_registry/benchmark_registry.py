@@ -37,6 +37,7 @@ from src.benchmarking.classical.classical_models import (
 )
 from src.benchmarking.machine_learning.ml_models import (
     CatBoostForecaster,
+    GradientBoostingForecaster,
     LightGBMForecaster,
     LinearRegressionForecaster,
     RandomForestForecaster,
@@ -57,6 +58,7 @@ _FORECASTER_CLASSES: dict[str, type[BaseForecaster]] = {
     "ets": ETSForecaster,
     "linear_regression": LinearRegressionForecaster,
     "random_forest": RandomForestForecaster,
+    "gradient_boosting": GradientBoostingForecaster,
     "xgboost": XGBoostForecaster,
     "lightgbm": LightGBMForecaster,
     "catboost": CatBoostForecaster,

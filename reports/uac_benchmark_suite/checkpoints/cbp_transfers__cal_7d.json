@@ -1,0 +1,2856 @@
+{
+  "horizon_key": "cal_7d",
+  "horizon_type": "cal",
+  "horizon_value": 7,
+  "eligible_pairs": 713,
+  "exact_calendar_matches": 673,
+  "common_origins_count": 15,
+  "common_origin_first": "2024-02-13",
+  "common_origin_last": "2025-12-04",
+  "excluded_models": {
+    "experimental_lstm": "Deep learning training is SKIPPED for this dataset: historical coverage 720d < required 730d; readiness 69.8% < required 70.0%. Recurrent architectures (LSTM/GRU) are data-hungry and prone to overfitting on a single facility's daily series at this scale; classical and gradient-boosted models are expected to generalize better with the data currently available. This decision will be automatically re-evaluated as more history accumulates.",
+    "sarima": "Excluded: Phase 0.2 obs-5 seasonality strength=0.1285 < 0.20 threshold; seasonal AR/MA terms unidentifiable."
+  },
+  "models": {
+    "last_value": {
+      "category": "baseline",
+      "uses_engineered_features": false,
+      "params": {},
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 31.1333,
+        "rmse": 42.9069,
+        "smape": 35.7496,
+        "wape": 27.6331,
+        "mape": 28.4651,
+        "mape_excluded_reason": null,
+        "bias": -6.4667,
+        "r_squared": 0.8227,
+        "prediction_stability_cv": 0.9483,
+        "runtime_seconds": 0.0009,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 2.4286,
+        "rmse": 3.0,
+        "smape": 42.8547,
+        "wape": 22.6667,
+        "mape": 28.8812,
+        "mape_excluded_reason": null,
+        "bias": -0.7143,
+        "r_squared": 0.2263,
+        "prediction_stability_cv": 0.7252,
+        "runtime_seconds": 0.0009,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 162.6667,
+          "interval_score": 162.6667,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 129.7667,
+          "interval_score": 129.7667,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 164.0,
+          "interval_score": 164.0,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 81.3333,
+      "conformal_radius_95": 82.0,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 349.0
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 151.0
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 218.0
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 167.0
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 156.0
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 230.0
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 181.0
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 71.0
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 15.0
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 9.0
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 13.0
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 0.0
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 9.0
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 17.0
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 7.0
+        }
+      ]
+    },
+    "seasonal_naive": {
+      "category": "baseline",
+      "uses_engineered_features": false,
+      "params": {
+        "seasonal_period": 5
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 31.1333,
+        "rmse": 42.9069,
+        "smape": 35.7496,
+        "wape": 27.6331,
+        "mape": 28.4651,
+        "mape_excluded_reason": null,
+        "bias": -6.4667,
+        "r_squared": 0.8227,
+        "prediction_stability_cv": 0.9483,
+        "runtime_seconds": 0.0008,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 2.4286,
+        "rmse": 3.0,
+        "smape": 42.8547,
+        "wape": 22.6667,
+        "mape": 28.8812,
+        "mape_excluded_reason": null,
+        "bias": -0.7143,
+        "r_squared": 0.2263,
+        "prediction_stability_cv": 0.7252,
+        "runtime_seconds": 0.0008,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 162.6667,
+          "interval_score": 162.6667,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 129.7667,
+          "interval_score": 129.7667,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 164.0,
+          "interval_score": 164.0,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 81.3333,
+      "conformal_radius_95": 82.0,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 349.0
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 151.0
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 218.0
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 167.0
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 156.0
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 230.0
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 181.0
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 71.0
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 15.0
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 9.0
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 13.0
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 0.0
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 9.0
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 17.0
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 7.0
+        }
+      ]
+    },
+    "moving_average": {
+      "category": "baseline",
+      "uses_engineered_features": false,
+      "params": {
+        "window": 5
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 21.8533,
+        "rmse": 30.933,
+        "smape": 20.7319,
+        "wape": 19.3964,
+        "mape": 19.7624,
+        "mape_excluded_reason": null,
+        "bias": -2.52,
+        "r_squared": 0.9078,
+        "prediction_stability_cv": 1.0018,
+        "runtime_seconds": 0.0007,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 1.7714,
+        "rmse": 1.8792,
+        "smape": 22.0392,
+        "wape": 16.5333,
+        "mape": 20.2877,
+        "mape_excluded_reason": null,
+        "bias": 0.2286,
+        "r_squared": 0.6964,
+        "prediction_stability_cv": 0.3541,
+        "runtime_seconds": 0.0007,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 131.9556,
+          "interval_score": 131.9556,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8889,
+          "coverage_gap": 0.0889,
+          "average_width": 89.7844,
+          "interval_score": 106.8956,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 135.2,
+          "interval_score": 135.2,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 65.9778,
+      "conformal_radius_95": 67.6,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 340.6
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 201.6
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 224.2
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 196.6
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 166.2
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 191.2
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 171.0
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 84.2
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 16.0
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 11.4
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 14.4
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 2.6
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 12.2
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 13.0
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 7.0
+        }
+      ]
+    },
+    "drift": {
+      "category": "baseline",
+      "uses_engineered_features": false,
+      "params": {},
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 31.4364,
+        "rmse": 43.3842,
+        "smape": 36.1343,
+        "wape": 27.9022,
+        "mape": 29.2773,
+        "mape_excluded_reason": null,
+        "bias": -5.3133,
+        "r_squared": 0.8187,
+        "prediction_stability_cv": 0.9511,
+        "runtime_seconds": 0.0004,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 2.5383,
+        "rmse": 3.0873,
+        "smape": 43.7897,
+        "wape": 23.6907,
+        "mape": 30.3812,
+        "mape_excluded_reason": null,
+        "bias": -0.9116,
+        "r_squared": 0.1806,
+        "prediction_stability_cv": 0.6924,
+        "runtime_seconds": 0.0004,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 163.6574,
+          "interval_score": 163.6574,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 130.8836,
+          "interval_score": 130.8836,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 164.1154,
+          "interval_score": 164.1154,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 81.8287,
+      "conformal_radius_95": 82.0577,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 355.0577
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 153.0034
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 220.8395
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 168.868
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 157.5722
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 232.3333
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 182.6261
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 71.3822
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 14.8159
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 8.7719
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 12.819
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": -0.2778
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 8.8059
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 16.8743
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 6.8093
+        }
+      ]
+    },
+    "arima": {
+      "category": "classical",
+      "uses_engineered_features": false,
+      "params": {
+        "p": 2,
+        "d": 1,
+        "q": 1
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 25.1199,
+        "rmse": 34.6359,
+        "smape": 24.9704,
+        "wape": 22.2958,
+        "mape": 22.7546,
+        "mape_excluded_reason": null,
+        "bias": -3.3888,
+        "r_squared": 0.8844,
+        "prediction_stability_cv": 0.9493,
+        "runtime_seconds": 0.0007,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 2.0023,
+        "rmse": 2.1648,
+        "smape": 26.752,
+        "wape": 18.6878,
+        "mape": 22.7648,
+        "mape_excluded_reason": null,
+        "bias": -0.1423,
+        "r_squared": 0.5971,
+        "prediction_stability_cv": 0.411,
+        "runtime_seconds": 0.0007,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 146.1313,
+          "interval_score": 146.1313,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8889,
+          "coverage_gap": 0.0889,
+          "average_width": 96.1613,
+          "interval_score": 107.7899,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": {
+          "method": "statistical_native_parametric",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 142.8933,
+          "interval_score": 142.8933,
+          "calibration_sample_size": 0,
+          "evaluated_sample_size": 15,
+          "reliable": false,
+          "caveat": "Parametric Gaussian prediction interval from statistical state-space/ARIMA covariance (uncalibrated for regime shocks)."
+        }
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 150.7407,
+          "interval_score": 150.7407,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 73.0657,
+      "conformal_radius_95": 75.3704,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 348.3704
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 182.431
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 217.0554
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 195.2446
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 170.333
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 209.0478
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 169.3721
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 73.3103
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 15.0543
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 10.5813
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 14.1739
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 1.8171
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 10.6011
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 14.7546
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 7.0216
+        }
+      ]
+    },
+    "ets": {
+      "category": "classical",
+      "uses_engineered_features": false,
+      "params": {
+        "seasonal_period": 5,
+        "enable_seasonal": false,
+        "enable_trend": true
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 25.2131,
+        "rmse": 36.251,
+        "smape": 24.6248,
+        "wape": 22.3785,
+        "mape": 22.2257,
+        "mape_excluded_reason": null,
+        "bias": -0.9142,
+        "r_squared": 0.8734,
+        "prediction_stability_cv": 1.0331,
+        "runtime_seconds": 0.0004,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 1.8801,
+        "rmse": 2.1089,
+        "smape": 26.8581,
+        "wape": 17.5476,
+        "mape": 21.8494,
+        "mape_excluded_reason": null,
+        "bias": -0.3426,
+        "r_squared": 0.6177,
+        "prediction_stability_cv": 0.5081,
+        "runtime_seconds": 0.0004,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 175.8898,
+          "interval_score": 175.8898,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8889,
+          "coverage_gap": 0.0889,
+          "average_width": 95.8308,
+          "interval_score": 111.5158,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 184.6354,
+          "interval_score": 184.6354,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 87.9449,
+      "conformal_radius_95": 92.3177,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 365.3177
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 187.7022
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 217.3491
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 200.6053
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 172.907
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 212.1941
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 171.0372
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 76.573
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 15.0759
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 9.8023
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 13.9688
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 1.6012
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 10.6455
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 14.6102
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 6.8981
+        }
+      ]
+    },
+    "linear_regression": {
+      "category": "machine_learning",
+      "uses_engineered_features": true,
+      "target_formulation": "direct_level",
+      "params": {},
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 23.7398,
+        "rmse": 29.39,
+        "smape": 46.0607,
+        "wape": 21.0709,
+        "mape": 76.7234,
+        "mape_excluded_reason": null,
+        "bias": 6.8055,
+        "r_squared": 0.9168,
+        "prediction_stability_cv": 0.7298,
+        "runtime_seconds": 0.0314,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 15.9856,
+        "rmse": 18.8046,
+        "smape": 80.8502,
+        "wape": 149.1991,
+        "mape": 145.9746,
+        "mape_excluded_reason": null,
+        "bias": 15.9856,
+        "r_squared": -29.3982,
+        "prediction_stability_cv": 0.6195,
+        "runtime_seconds": 0.0314,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 125.18,
+          "interval_score": 125.18,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8889,
+          "coverage_gap": 0.0889,
+          "average_width": 79.2273,
+          "interval_score": 89.3234,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 129.6136,
+          "interval_score": 129.6136,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 62.59,
+      "conformal_radius_95": 64.8068,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 270.0794
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 196.8813
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 240.8068
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 197.58
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 197.3075
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 206.8211
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 179.1442
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 116.5627
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 53.3891
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 28.9837
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 33.0628
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 13.0018
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 22.4893
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 19.4313
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 16.5414
+        }
+      ]
+    },
+    "random_forest": {
+      "category": "machine_learning",
+      "uses_engineered_features": true,
+      "target_formulation": "direct_level",
+      "params": {
+        "n_estimators": 43,
+        "max_depth": 9,
+        "min_samples_leaf": 5
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 15.4954,
+        "rmse": 23.2782,
+        "smape": 18.3558,
+        "wape": 13.7533,
+        "mape": 20.2247,
+        "mape_excluded_reason": null,
+        "bias": -0.186,
+        "r_squared": 0.9478,
+        "prediction_stability_cv": 1.1211,
+        "runtime_seconds": 5.4471,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 3.141,
+        "rmse": 4.2986,
+        "smape": 24.8297,
+        "wape": 29.3164,
+        "mape": 28.2325,
+        "mape_excluded_reason": null,
+        "bias": 1.8664,
+        "r_squared": -0.5885,
+        "prediction_stability_cv": 0.9343,
+        "runtime_seconds": 5.4471,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 122.9185,
+          "interval_score": 122.9185,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 60.6098,
+          "interval_score": 60.6098,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 129.6357,
+          "interval_score": 129.6357,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 61.4592,
+      "conformal_radius_95": 64.8179,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 245.3041
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 198.4095
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 240.8179
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 210.6143
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 200.0972
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 195.8585
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 200.4252
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 107.6181
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 21.6491
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 6.8782
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 21.6767
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 3.9797
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 9.6809
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 12.6812
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 11.5192
+        }
+      ]
+    },
+    "gradient_boosting": {
+      "category": "machine_learning",
+      "uses_engineered_features": true,
+      "target_formulation": "direct_level",
+      "params": {
+        "n_estimators": 62,
+        "max_depth": 4,
+        "learning_rate": 0.08741169448864673,
+        "subsample": 0.8996646210492591
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 16.1356,
+        "rmse": 24.6069,
+        "smape": 18.7415,
+        "wape": 14.3215,
+        "mape": 21.33,
+        "mape_excluded_reason": null,
+        "bias": 3.201,
+        "r_squared": 0.9417,
+        "prediction_stability_cv": 1.1514,
+        "runtime_seconds": 10.8631,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 2.9908,
+        "rmse": 3.6508,
+        "smape": 24.0358,
+        "wape": 27.9141,
+        "mape": 28.419,
+        "mape_excluded_reason": null,
+        "bias": 2.9908,
+        "r_squared": -0.1457,
+        "prediction_stability_cv": 0.7,
+        "runtime_seconds": 10.8631,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 136.2907,
+          "interval_score": 136.2907,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 61.2214,
+          "interval_score": 61.2214,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 144.3066,
+          "interval_score": 144.3066,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 68.1453,
+      "conformal_radius_95": 72.1533,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 251.9183
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 196.9183
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 248.1533
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 223.0269
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 196.8189
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 200.0255
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 202.3081
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 122.91
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 23.9329
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 10.9047
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 17.0848
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 7.4643
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 11.262
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 13.6864
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 11.6004
+        }
+      ]
+    },
+    "xgboost": {
+      "category": "machine_learning",
+      "uses_engineered_features": true,
+      "target_formulation": "direct_level",
+      "params": {
+        "n_estimators": 59,
+        "max_depth": 4,
+        "learning_rate": 0.08741169448864673,
+        "subsample": 0.8996646210492591
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 15.119,
+        "rmse": 21.9634,
+        "smape": 19.6157,
+        "wape": 13.4192,
+        "mape": 24.339,
+        "mape_excluded_reason": null,
+        "bias": 1.1285,
+        "r_squared": 0.9535,
+        "prediction_stability_cv": 1.0537,
+        "runtime_seconds": 39.4375,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 3.0806,
+        "rmse": 3.7619,
+        "smape": 27.2678,
+        "wape": 28.752,
+        "mape": 36.8663,
+        "mape_excluded_reason": null,
+        "bias": 3.0677,
+        "r_squared": -0.2166,
+        "prediction_stability_cv": 0.7009,
+        "runtime_seconds": 39.4375,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 105.0538,
+          "interval_score": 105.0538,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 66.4002,
+          "interval_score": 66.4002,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 109.7103,
+          "interval_score": 109.7103,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 52.5269,
+      "conformal_radius_95": 54.8552,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 255.7832
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 200.6149
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 230.8552
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 199.0991
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 206.2146
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 201.0034
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 202.619
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 114.2634
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 22.6164
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 12.5998
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 14.3981
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 11.3992
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 10.955
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 12.8276
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 11.6779
+        }
+      ]
+    },
+    "lightgbm": {
+      "category": "machine_learning",
+      "uses_engineered_features": true,
+      "target_formulation": "direct_level",
+      "params": {
+        "n_estimators": 83,
+        "num_leaves": 12,
+        "learning_rate": 0.1411758906434134
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 13.478,
+        "rmse": 19.8518,
+        "smape": 18.4544,
+        "wape": 11.9627,
+        "mape": 20.6256,
+        "mape_excluded_reason": null,
+        "bias": 1.3081,
+        "r_squared": 0.962,
+        "prediction_stability_cv": 1.0814,
+        "runtime_seconds": 2.3167,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 2.9861,
+        "rmse": 3.5246,
+        "smape": 25.9387,
+        "wape": 27.87,
+        "mape": 30.112,
+        "mape_excluded_reason": null,
+        "bias": 1.6242,
+        "r_squared": -0.0679,
+        "prediction_stability_cv": 0.6271,
+        "runtime_seconds": 2.3167,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 88.2633,
+          "interval_score": 88.2633,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8889,
+          "coverage_gap": 0.0889,
+          "average_width": 63.3741,
+          "interval_score": 66.5115,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 90.966,
+          "interval_score": 90.966,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 44.1317,
+      "conformal_radius_95": 45.483,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 274.1224
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 200.0201
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 209.3206
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 212.0108
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 202.2695
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 214.483
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 194.1918
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 116.8335
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 23.15
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 7.2536
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 17.1889
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 8.6189
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 9.2491
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 10.7306
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 10.178
+        }
+      ]
+    },
+    "catboost": {
+      "category": "machine_learning",
+      "uses_engineered_features": true,
+      "target_formulation": "direct_level",
+      "params": {
+        "iterations": 76,
+        "depth": 3,
+        "learning_rate": 0.1411758906434134
+      },
+      "n_folds_attempted": 15,
+      "n_folds_succeeded": 15,
+      "failed_folds": [],
+      "full_metrics": {
+        "mae": 16.6536,
+        "rmse": 22.0792,
+        "smape": 24.8773,
+        "wape": 14.7813,
+        "mape": 31.2039,
+        "mape_excluded_reason": null,
+        "bias": 5.6554,
+        "r_squared": 0.953,
+        "prediction_stability_cv": 0.8705,
+        "runtime_seconds": 11.9009,
+        "n_evaluated": 15
+      },
+      "locked_test_metrics": {
+        "mae": 4.9423,
+        "rmse": 5.9933,
+        "smape": 37.7339,
+        "wape": 46.128,
+        "mape": 50.5547,
+        "mape_excluded_reason": null,
+        "bias": 3.832,
+        "r_squared": -2.0878,
+        "prediction_stability_cv": 0.686,
+        "runtime_seconds": 11.9009,
+        "n_evaluated": 7
+      },
+      "calibration_80": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 76.8109,
+          "interval_score": 76.8109,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        },
+        "rolling_empirical_quantile": {
+          "method": "rolling_empirical_quantile",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.2,
+          "average_width": 62.5015,
+          "interval_score": 62.5015,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": false,
+          "caveat": "Rolling asymmetric signed-residual quantiles (accounts for forecast bias)."
+        },
+        "statistical_native_parametric": null
+      },
+      "calibration_95": {
+        "rolling_oos_conformal": {
+          "method": "rolling_oos_conformal",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 1.0,
+          "coverage_gap": 0.05,
+          "average_width": 76.8188,
+          "interval_score": 76.8188,
+          "calibration_sample_size": 14,
+          "evaluated_sample_size": 9,
+          "reliable": true,
+          "caveat": "Sequential split-conformal prediction interval calibrated strictly on prior out-of-sample walk-forward errors; empirical coverage may under-shoot during structural regime shifts."
+        }
+      },
+      "conformal_radius_80": 38.4055,
+      "conformal_radius_95": 38.4094,
+      "trace": [
+        {
+          "origin_timestamp": "2024-02-13",
+          "target_timestamp": "2024-02-20",
+          "actual_observation_timestamp": "2024-02-20",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 273.0,
+          "predicted": 309.7941
+        },
+        {
+          "origin_timestamp": "2024-03-31",
+          "target_timestamp": "2024-04-07",
+          "actual_observation_timestamp": "2024-04-07",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 195.0252
+        },
+        {
+          "origin_timestamp": "2024-05-14",
+          "target_timestamp": "2024-05-21",
+          "actual_observation_timestamp": "2024-05-21",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 176.0,
+          "predicted": 214.374
+        },
+        {
+          "origin_timestamp": "2024-06-30",
+          "target_timestamp": "2024-07-07",
+          "actual_observation_timestamp": "2024-07-07",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 233.0,
+          "predicted": 211.3008
+        },
+        {
+          "origin_timestamp": "2024-08-15",
+          "target_timestamp": "2024-08-22",
+          "actual_observation_timestamp": "2024-08-22",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 205.0,
+          "predicted": 205.9563
+        },
+        {
+          "origin_timestamp": "2024-10-02",
+          "target_timestamp": "2024-10-09",
+          "actual_observation_timestamp": "2024-10-09",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 169.0,
+          "predicted": 207.4094
+        },
+        {
+          "origin_timestamp": "2024-11-20",
+          "target_timestamp": "2024-11-27",
+          "actual_observation_timestamp": "2024-11-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 224.0,
+          "predicted": 205.0735
+        },
+        {
+          "origin_timestamp": "2025-01-06",
+          "target_timestamp": "2025-01-13",
+          "actual_observation_timestamp": "2025-01-13",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 102.0,
+          "predicted": 124.0734
+        },
+        {
+          "origin_timestamp": "2025-02-20",
+          "target_timestamp": "2025-02-27",
+          "actual_observation_timestamp": "2025-02-27",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 17.0,
+          "predicted": 26.9405
+        },
+        {
+          "origin_timestamp": "2025-04-07",
+          "target_timestamp": "2025-04-14",
+          "actual_observation_timestamp": "2025-04-14",
+          "horizon_obs": 6,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 12.3297
+        },
+        {
+          "origin_timestamp": "2025-05-21",
+          "target_timestamp": "2025-05-28",
+          "actual_observation_timestamp": "2025-05-28",
+          "horizon_obs": 3,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 10.247
+        },
+        {
+          "origin_timestamp": "2025-07-16",
+          "target_timestamp": "2025-07-23",
+          "actual_observation_timestamp": "2025-07-23",
+          "horizon_obs": 4,
+          "horizon_cal_days": 7,
+          "actual": 5.0,
+          "predicted": 11.4184
+        },
+        {
+          "origin_timestamp": "2025-09-02",
+          "target_timestamp": "2025-09-09",
+          "actual_observation_timestamp": "2025-09-09",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 11.0,
+          "predicted": 8.8671
+        },
+        {
+          "origin_timestamp": "2025-10-19",
+          "target_timestamp": "2025-10-26",
+          "actual_observation_timestamp": "2025-10-26",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 12.0,
+          "predicted": 21.5097
+        },
+        {
+          "origin_timestamp": "2025-12-04",
+          "target_timestamp": "2025-12-11",
+          "actual_observation_timestamp": "2025-12-11",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "actual": 9.0,
+          "predicted": 10.5119
+        }
+      ]
+    }
+  },
+  "champion_selection": {
+    "horizon_key": "cal_7d",
+    "champion_model": "lightgbm",
+    "champion_category": "machine_learning",
+    "champion_score": 0.7789,
+    "status": "selected",
+    "challengers": [
+      "random_forest",
+      "xgboost",
+      "gradient_boosting",
+      "catboost"
+    ],
+    "rejected": [
+      "moving_average",
+      "linear_regression",
+      "ets",
+      "arima",
+      "drift",
+      "last_value",
+      "seasonal_naive",
+      "experimental_lstm",
+      "sarima"
+    ],
+    "rankings": [
+      {
+        "model_name": "lightgbm",
+        "category": "machine_learning",
+        "composite_score": 0.7789,
+        "component_scores": {
+          "accuracy": 1.0,
+          "stability": 0.4804,
+          "bias": 0.9115,
+          "calibration": 0.2,
+          "runtime_complexity": 0.7606
+        },
+        "full_mae": 13.478,
+        "locked_test_mae": 2.9861,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 88.2633
+      },
+      {
+        "model_name": "random_forest",
+        "category": "machine_learning",
+        "composite_score": 0.7295,
+        "component_scores": {
+          "accuracy": 0.8698,
+          "stability": 0.4715,
+          "bias": 0.9881,
+          "calibration": 0.2,
+          "runtime_complexity": 0.7559
+        },
+        "full_mae": 15.4954,
+        "locked_test_mae": 3.141,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 122.9185
+      },
+      {
+        "model_name": "xgboost",
+        "category": "machine_learning",
+        "composite_score": 0.6871,
+        "component_scores": {
+          "accuracy": 0.8915,
+          "stability": 0.4869,
+          "bias": 0.9305,
+          "calibration": 0.2,
+          "runtime_complexity": 0.29
+        },
+        "full_mae": 15.119,
+        "locked_test_mae": 3.0806,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 105.0538
+      },
+      {
+        "model_name": "gradient_boosting",
+        "category": "machine_learning",
+        "composite_score": 0.6812,
+        "component_scores": {
+          "accuracy": 0.8353,
+          "stability": 0.4648,
+          "bias": 0.8345,
+          "calibration": 0.2,
+          "runtime_complexity": 0.6723
+        },
+        "full_mae": 16.1356,
+        "locked_test_mae": 2.9908,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 136.2907
+      },
+      {
+        "model_name": "catboost",
+        "category": "machine_learning",
+        "composite_score": 0.6655,
+        "component_scores": {
+          "accuracy": 0.8093,
+          "stability": 0.5346,
+          "bias": 0.7465,
+          "calibration": 0.2,
+          "runtime_complexity": 0.6241
+        },
+        "full_mae": 16.6536,
+        "locked_test_mae": 4.9423,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 76.8109
+      },
+      {
+        "model_name": "moving_average",
+        "category": "baseline",
+        "composite_score": 0.6319,
+        "component_scores": {
+          "accuracy": 0.6167,
+          "stability": 0.4996,
+          "bias": 0.8966,
+          "calibration": 0.2,
+          "runtime_complexity": 1.0
+        },
+        "full_mae": 21.8533,
+        "locked_test_mae": 1.7714,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 131.9556
+      },
+      {
+        "model_name": "linear_regression",
+        "category": "machine_learning",
+        "composite_score": 0.6026,
+        "component_scores": {
+          "accuracy": 0.5677,
+          "stability": 0.5781,
+          "bias": 0.7772,
+          "calibration": 0.2,
+          "runtime_complexity": 0.9496
+        },
+        "full_mae": 23.7398,
+        "locked_test_mae": 15.9856,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 125.18
+      },
+      {
+        "model_name": "ets",
+        "category": "classical",
+        "composite_score": 0.5962,
+        "component_scores": {
+          "accuracy": 0.5346,
+          "stability": 0.4919,
+          "bias": 0.965,
+          "calibration": 0.2,
+          "runtime_complexity": 0.925
+        },
+        "full_mae": 25.2131,
+        "locked_test_mae": 1.8801,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 175.8898
+      },
+      {
+        "model_name": "arima",
+        "category": "classical",
+        "composite_score": 0.5862,
+        "component_scores": {
+          "accuracy": 0.5365,
+          "stability": 0.513,
+          "bias": 0.8811,
+          "calibration": 0.2,
+          "runtime_complexity": 0.9
+        },
+        "full_mae": 25.1199,
+        "locked_test_mae": 2.0023,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 146.1313
+      },
+      {
+        "model_name": "drift",
+        "category": "baseline",
+        "composite_score": 0.5438,
+        "component_scores": {
+          "accuracy": 0.4287,
+          "stability": 0.5125,
+          "bias": 0.8554,
+          "calibration": 0.2,
+          "runtime_complexity": 1.0
+        },
+        "full_mae": 31.4364,
+        "locked_test_mae": 2.5383,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 163.6574
+      },
+      {
+        "model_name": "last_value",
+        "category": "baseline",
+        "composite_score": 0.5417,
+        "component_scores": {
+          "accuracy": 0.4329,
+          "stability": 0.5133,
+          "bias": 0.828,
+          "calibration": 0.2,
+          "runtime_complexity": 1.0
+        },
+        "full_mae": 31.1333,
+        "locked_test_mae": 2.4286,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 162.6667
+      },
+      {
+        "model_name": "seasonal_naive",
+        "category": "baseline",
+        "composite_score": 0.5417,
+        "component_scores": {
+          "accuracy": 0.4329,
+          "stability": 0.5133,
+          "bias": 0.828,
+          "calibration": 0.2,
+          "runtime_complexity": 1.0
+        },
+        "full_mae": 31.1333,
+        "locked_test_mae": 2.4286,
+        "empirical_cov_80": 1.0,
+        "avg_width_80": 162.6667
+      }
+    ]
+  },
+  "persisted_artifacts": {
+    "lightgbm": "artifacts/2a184bd5a881_lightgbm_cbp_transfers__cal_7d.joblib"
+  }
+}
