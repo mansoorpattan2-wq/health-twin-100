@@ -1,0 +1,34 @@
+{
+  "run_id": "d7a5dd8eba65",
+  "pipeline_version": "0.2.0-uac",
+  "project_title": "Predictive Forecasting of Care Load & Placement Demand",
+  "project_domain": "U.S. Department of Health and Human Services \u2014 Unaccompanied Alien Children (UAC) Program",
+  "source_path": "C:\\Users\\manso\\Downloads\\HHS_Unaccompanied_Alien_Children_Program.csv",
+  "source_sha256": "061af0a97a1b3bda7a36f0ce8df08b6994847b0a4c402828cf2ef835d4947198",
+  "processed_path": "healthtwin-ai\\data\\uac_processed\\uac_processed_latest.csv",
+  "processed_sha256": "05b17fc34ffe895b78d753c06f740fd70ca5cb717c6fb021b4e96ff82020845b",
+  "row_count": 720,
+  "date_min": "2023-01-12",
+  "date_max": "2025-12-21",
+  "column_mapping": {
+    "Date": "date",
+    "Children apprehended and placed in CBP custody*": "cbp_apprehensions",
+    "Children in CBP custody": "cbp_custody_population",
+    "Children transferred out of CBP custody": "cbp_transfers",
+    "Children in HHS Care": "hhs_care_population",
+    "Children discharged from HHS Care": "hhs_discharges"
+  },
+  "cadence_policy": {
+    "zero_fill_missing_dates": false,
+    "blind_interpolation": false,
+    "forward_fill_variables": false
+  },
+  "explicit_non_claims": [
+    "Must NOT diagnose children or infer clinical/medical conditions.",
+    "Must NOT predict individual children's behavior, length of stay, or risk.",
+    "Must NOT create individual child profiles or track personally identifiable data.",
+    "Must NOT infer sensitive personal or demographic characteristics.",
+    "Must NOT claim clinical outcomes or real HHS shelter bed/staffing shortages."
+  ],
+  "generated_at_utc": "2026-12-04T09:46:46.014919+00:00"
+}

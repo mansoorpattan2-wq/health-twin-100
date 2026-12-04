@@ -1,0 +1,54 @@
+# Official UAC Domain — Phase 0.3 Benchmark Preparation Config
+# IMPORTANT: Preparation config ONLY for Phase 0.2. Full benchmarking and champion selection execute in Phase 0.3.
+
+execution_status: "PREPARED_NOT_EXECUTED_IN_PHASE_0_2"
+
+paths:
+  processed_data_path: "data/uac_processed/uac_processed_latest.csv"
+  feature_store_dir: "data/uac_feature_store"
+  research_diagnostics_path: "reports/uac_forecast_lab/uac_research_diagnostics.json"
+  reports_dir: "reports/uac_benchmark_suite"
+  figures_dir: "reports/uac_benchmark_suite/figures"
+  model_registry_dir: "data/uac_model_registry"
+  mlflow_tracking_dir: "mlruns_uac"
+  model_cards_dir: "docs/uac_model_cards"
+
+schema:
+  date_column: "date"
+  target_columns:
+    - "hhs_care_population"
+    - "hhs_discharges"
+    - "cbp_custody_population"
+    - "cbp_transfers"
+    - "transfer_discharge_imbalance_proxy"
+
+validation:
+  # Observation-step horizons reflecting ~1, ~2, and ~4 Sun-Thu reporting weeks
+  observation_horizons: [5, 10, 20]
+  # Calendar-day reference equivalents under ~5/7 cadence
+  calendar_reference_horizons_days: [7, 14, 28]
+  window_strategy: "expanding"
+  min_train_observations: 120
+  step_size_observations: 15
+  cadence_policy: "observation_indexed_with_explicit_gap_features_no_interpolation"
+  seasonal_period_observation_steps: 5
+  random_state: 42
+
+optuna:
+  n_trials: 25
+  timeout_seconds: 180
+  random_state: 42
+
+deep_learning_gate:
+  min_observations_required: 730
+  actual_observations_available: 720
+  min_readiness_score_required: 0.70
+  allow_experimental_training: false
+  gate_expectation: "Expected to skip DL (720 populated observations < 730 threshold and irregular Sun-Thu cadence)."
+
+model_families_prepared:
+  baselines: ["last_value", "seasonal_naive_5obs", "moving_average", "drift"]
+  statistical: ["arima", "sarima", "ets"]
+  machine_learning: ["linear_regression", "random_forest", "xgboost", "lightgbm", "catboost"]
+
+pipeline_version: "0.2.0-uac-prep"

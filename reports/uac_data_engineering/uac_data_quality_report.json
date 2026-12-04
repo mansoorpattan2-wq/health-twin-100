@@ -1,0 +1,167 @@
+{
+  "run_id": "d7a5dd8eba65",
+  "overall_score": 0.9906,
+  "dimension_scores": {
+    "completeness": 1.0,
+    "validity": 1.0,
+    "uniqueness": 1.0,
+    "consistency": 1.0,
+    "timeliness_vs_5day_cadence": 0.9375
+  },
+  "structural_summary": {
+    "source_path": "C:\\Users\\manso\\Downloads\\HHS_Unaccompanied_Alien_Children_Program.csv",
+    "source_sha256": "061af0a97a1b3bda7a36f0ce8df08b6994847b0a4c402828cf2ef835d4947198",
+    "source_bytes": 32960,
+    "raw_row_count": 1170,
+    "completely_blank_row_count": 450,
+    "populated_row_count": 720,
+    "unique_populated_dates": 720,
+    "date_min": "2023-01-12",
+    "date_max": "2025-12-21",
+    "calendar_span_days": 1075,
+    "missing_calendar_days": 355,
+    "comma_formatted_counts": {
+      "Children apprehended and placed in CBP custody*": 0,
+      "Children in CBP custody": 0,
+      "Children transferred out of CBP custody": 0,
+      "Children in HHS Care": 720,
+      "Children discharged from HHS Care": 0
+    }
+  },
+  "validation_summary": {
+    "passed": true,
+    "issues": [
+      {
+        "check_name": "chronological_order",
+        "severity": "WARNING",
+        "message": "Raw dataset is sorted newest-to-oldest (descending); sorting ascending required.",
+        "count": 720,
+        "details": {}
+      },
+      {
+        "check_name": "irregular_observation_intervals",
+        "severity": "INFO",
+        "message": "Irregular reporting cadence detected: 720 observation dates across 1075 calendar days (355 missing calendar days; Fri=2, Sat=0). Preserved without zero-fill or blind interpolation.",
+        "count": 355,
+        "details": {
+          "gap_distribution_days": {
+            "1": 558,
+            "2": 10,
+            "3": 122,
+            "4": 23,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "10": 1
+          },
+          "weekday_distribution": {
+            "Mon": 145,
+            "Tue": 149,
+            "Wed": 147,
+            "Thu": 147,
+            "Fri": 2,
+            "Sat": 0,
+            "Sun": 130
+          }
+        }
+      }
+    ],
+    "invalid_date_count": 0,
+    "unparseable_numeric_counts": {
+      "cbp_apprehensions": 0,
+      "cbp_custody_population": 0,
+      "cbp_transfers": 0,
+      "hhs_care_population": 0,
+      "hhs_discharges": 0
+    },
+    "negative_value_counts": {
+      "cbp_apprehensions": 0,
+      "cbp_custody_population": 0,
+      "cbp_transfers": 0,
+      "hhs_care_population": 0,
+      "hhs_discharges": 0
+    },
+    "non_integer_counts": {
+      "cbp_apprehensions": 0,
+      "cbp_custody_population": 0,
+      "cbp_transfers": 0,
+      "hhs_care_population": 0,
+      "hhs_discharges": 0
+    },
+    "duplicate_date_count": 0,
+    "missing_value_counts": {
+      "date": 0,
+      "cbp_apprehensions": 0,
+      "cbp_custody_population": 0,
+      "cbp_transfers": 0,
+      "hhs_care_population": 0,
+      "hhs_discharges": 0
+    },
+    "raw_chronological_order": "descending",
+    "min_date": "2023-01-12",
+    "max_date": "2025-12-21",
+    "calendar_span_days": 1075,
+    "missing_calendar_days": 355,
+    "gap_distribution_days": {
+      "1": 558,
+      "2": 10,
+      "3": 122,
+      "4": 23,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "10": 1
+    },
+    "weekday_distribution": {
+      "Mon": 145,
+      "Tue": 149,
+      "Wed": 147,
+      "Thu": 147,
+      "Fri": 2,
+      "Sat": 0,
+      "Sun": 130
+    },
+    "accounting_summary": {
+      "one_day_step_count": 558,
+      "exact_identity_matches": 18,
+      "exact_identity_rate": 0.0323,
+      "residual_mean": 67.71,
+      "residual_median": 9.0,
+      "residual_std": 107.51,
+      "residual_min": -170.0,
+      "residual_max": 541.0,
+      "pearson_corr_delta_vs_proxy": 0.2166,
+      "interpretation": "Exact identity delta(hhs_care)==cbp_transfers-hhs_discharges rarely holds; transfer_discharge_imbalance_proxy must be treated strictly as an operational proxy."
+    }
+  },
+  "preprocessing_audit": {
+    "raw_rows": 1170,
+    "blank_rows_removed": 450,
+    "blank_row_indices_min": 720,
+    "blank_row_indices_max": 1169,
+    "duplicate_rows_removed": 0,
+    "rows_after_cleaning": 720,
+    "sorted_chronologically_asc": true,
+    "zero_filled_missing_dates": false,
+    "interpolated_missing_dates": false,
+    "forward_filled_variables": false,
+    "derived_columns_added": [
+      "transfer_discharge_imbalance_proxy",
+      "observation_gap_days",
+      "is_post_multi_day_gap",
+      "reporting_weekday",
+      "reporting_day_of_week",
+      "hhs_care_delta_from_prev_obs",
+      "accounting_residual"
+    ],
+    "preserved_source_columns": true
+  },
+  "cadence_notes": [
+    "Agency reporting follows an irregular ~5-day/week schedule (predominantly Sun-Thu; Fri=2, Sat=0).",
+    "450 trailing blank rows (indices 720-1169) were removed with audit tracking.",
+    "355 calendar days without observations were NOT zero-filled, forward-filled, or interpolated.",
+    "Raw file was stored newest-to-oldest (descending) and sorted ascending chronologically.",
+    "All 720 populated HHS Care values were parsed from comma-formatted strings cleanly."
+  ],
+  "generated_at_utc": "2026-12-04T09:46:45.951806+00:00"
+}

@@ -1,0 +1,39 @@
+# Official UAC Domain — Operational Decision Boundary & Planning Config (Phase 0.2 Preparation)
+# STRICT POLICY: Official HHS CSV provides NO shelter bed capacity, NO staffing headcount, and NO child-level data.
+# All thresholds below are labeled HYPOTHETICAL operational planning proxies for Phase 0.3/0.4 scenario testing.
+
+domain_boundaries:
+  is_clinical_system: false
+  predicts_individual_children: false
+  official_capacity_known: false
+  official_staffing_known: false
+  assumption_disclaimer: >
+    No real HHS shelter capacity or staffing counts exist in HHS_Unaccompanied_Alien_Children_Program.csv.
+    Any capacity or staffing alerts in downstream planning simulations MUST be explicitly labeled
+    as hypothetical user-supplied scenario assumptions, NEVER empirical capacity shortages.
+
+paths:
+  processed_data_path: "data/uac_processed/uac_processed_latest.csv"
+  feature_store_dir: "data/uac_feature_store"
+  research_diagnostics_path: "reports/uac_forecast_lab/uac_research_diagnostics.json"
+  reports_dir: "reports/uac_decision_engine"
+
+schema:
+  date_column: "date"
+  hhs_care_column: "hhs_care_population"
+  hhs_discharges_column: "hhs_discharges"
+  cbp_custody_column: "cbp_custody_population"
+  cbp_transfers_column: "cbp_transfers"
+  cbp_apprehensions_column: "cbp_apprehensions"
+  imbalance_proxy_column: "transfer_discharge_imbalance_proxy"
+  observation_horizons: [5, 10, 20]
+
+hypothetical_pressure_thresholds:
+  # Computed relative to empirical series history (e.g. historical p85 / p95 or multi-step imbalance)
+  care_load_elevated_percentile: 0.85
+  care_load_high_percentile: 0.95
+  sustained_positive_imbalance_obs: 5
+  high_uncertainty_relative_width: 0.30
+  require_explicit_assumption_label: true
+
+pipeline_version: "0.2.0-uac-prep"

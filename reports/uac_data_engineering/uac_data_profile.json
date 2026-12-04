@@ -1,0 +1,99 @@
+{
+  "row_count": 720,
+  "date_min": "2023-01-12",
+  "date_max": "2025-12-21",
+  "numeric_profiles": {
+    "cbp_apprehensions": {
+      "count": 720,
+      "missing_count": 0,
+      "min": 0.0,
+      "p25": 12.0,
+      "median": 99.0,
+      "mean": 93.52,
+      "p75": 147.25,
+      "max": 333.0,
+      "std": 72.65,
+      "zero_count": 2
+    },
+    "cbp_custody_population": {
+      "count": 720,
+      "missing_count": 0,
+      "min": 7.0,
+      "p25": 36.0,
+      "median": 193.0,
+      "mean": 171.49,
+      "p75": 263.25,
+      "max": 531.0,
+      "std": 126.35,
+      "zero_count": 0
+    },
+    "cbp_transfers": {
+      "count": 720,
+      "missing_count": 0,
+      "min": 0.0,
+      "p25": 14.0,
+      "median": 157.0,
+      "mean": 128.67,
+      "p75": 199.25,
+      "max": 440.0,
+      "std": 97.32,
+      "zero_count": 3
+    },
+    "hhs_care_population": {
+      "count": 720,
+      "missing_count": 0,
+      "min": 1972.0,
+      "p25": 2467.75,
+      "median": 6406.5,
+      "mean": 6061.27,
+      "p75": 8010.25,
+      "max": 11516.0,
+      "std": 2833.07,
+      "zero_count": 0
+    },
+    "hhs_discharges": {
+      "count": 720,
+      "missing_count": 0,
+      "min": 0.0,
+      "p25": 19.75,
+      "median": 181.0,
+      "mean": 173.41,
+      "p75": 267.0,
+      "max": 505.0,
+      "std": 125.7,
+      "zero_count": 1
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "count": 720,
+      "missing_count": 0,
+      "min": -465.0,
+      "p25": -94.25,
+      "median": -11.5,
+      "mean": -44.74,
+      "p75": 5.25,
+      "max": 206.0,
+      "std": 95.86,
+      "zero_count": 7
+    },
+    "observation_gap_days": {
+      "count": 719,
+      "missing_count": 1,
+      "min": 1.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "mean": 1.49,
+      "p75": 1.0,
+      "max": 10.0,
+      "std": 1.0,
+      "zero_count": 0
+    }
+  },
+  "weekday_counts": {
+    "Tuesday": 149,
+    "Thursday": 147,
+    "Wednesday": 147,
+    "Monday": 145,
+    "Sunday": 130,
+    "Friday": 2
+  }
+}

@@ -1,0 +1,3064 @@
+{
+  "run_id": "33b4f9cc8858",
+  "generated_at_utc": "2026-12-04T09:56:18.380383+00:00",
+  "pipeline_version": "0.2.0-uac",
+  "populated_observations": 720,
+  "calendar_span_days": 1075,
+  "date_min": "2023-01-12",
+  "date_max": "2025-12-21",
+  "cadence_note": "Irregular Sun-Thu (~5 obs/week); observation-step seasonal period = 5 evaluated alongside Phase 3 calendar periods.",
+  "overall_readiness": {
+    "overall_score": 0.6978,
+    "confidence": "moderate \u2014 dimension scores disagree substantially, indicating uneven readiness",
+    "dimension_scores": {
+      "data_quality": 0.9906,
+      "historical_depth": 1.0,
+      "trend_clarity": 0.9082,
+      "seasonality_strength": 0.2216,
+      "stationarity": 0.0,
+      "missingness": 1.0,
+      "feature_richness": 1.0,
+      "operational_stability": 0.7514
+    },
+    "improvement_recommendations": [
+      "Apply the transformation recommended by the Stationarity Lab before using models that assume stationarity."
+    ]
+  },
+  "per_target_readiness": {
+    "hhs_care_population": {
+      "overall_score": 0.7083,
+      "confidence": "moderate \u2014 dimension scores disagree substantially, indicating uneven readiness",
+      "dimension_scores": {
+        "data_quality": 0.9906,
+        "historical_depth": 1.0,
+        "trend_clarity": 0.9988,
+        "seasonality_strength": 0.2322,
+        "stationarity": 0.0,
+        "missingness": 1.0,
+        "feature_richness": 1.0,
+        "operational_stability": 0.75
+      },
+      "improvement_recommendations": [
+        "Apply the transformation recommended by the Stationarity Lab before using models that assume stationarity."
+      ],
+      "obs_5step_seasonality_strength": 0.2322,
+      "stl_dominant_calendar_strength": 0.0,
+      "adf_stationary": false,
+      "kpss_stationary": false,
+      "recommended_transform": "log transform",
+      "change_point_count": 4,
+      "anomaly_count": 36,
+      "acf_memory_length_obs": 0,
+      "ks_half_split_shift_detected": true,
+      "domain_caveat": "Non-stationary level/regime shift observed across 2023-2025; differencing or regime-aware features required."
+    },
+    "hhs_discharges": {
+      "overall_score": 0.7329,
+      "confidence": "moderate \u2014 dimension scores disagree substantially, indicating uneven readiness",
+      "dimension_scores": {
+        "data_quality": 0.9906,
+        "historical_depth": 1.0,
+        "trend_clarity": 0.9253,
+        "seasonality_strength": 0.4454,
+        "stationarity": 0.0,
+        "missingness": 1.0,
+        "feature_richness": 1.0,
+        "operational_stability": 0.75
+      },
+      "improvement_recommendations": [
+        "Apply the transformation recommended by the Stationarity Lab before using models that assume stationarity."
+      ],
+      "obs_5step_seasonality_strength": 0.4454,
+      "stl_dominant_calendar_strength": 0.03915468686808199,
+      "adf_stationary": false,
+      "kpss_stationary": false,
+      "recommended_transform": "first differencing",
+      "change_point_count": 4,
+      "anomaly_count": 36,
+      "acf_memory_length_obs": 0,
+      "ks_half_split_shift_detected": true,
+      "domain_caveat": "Non-stationary level/regime shift observed across 2023-2025; differencing or regime-aware features required."
+    },
+    "cbp_custody_population": {
+      "overall_score": 0.6662,
+      "confidence": "moderate \u2014 dimension scores disagree substantially, indicating uneven readiness",
+      "dimension_scores": {
+        "data_quality": 0.9906,
+        "historical_depth": 1.0,
+        "trend_clarity": 0.9163,
+        "seasonality_strength": 0.0017,
+        "stationarity": 0.0,
+        "missingness": 1.0,
+        "feature_richness": 1.0,
+        "operational_stability": 0.7569
+      },
+      "improvement_recommendations": [
+        "Apply the transformation recommended by the Stationarity Lab before using models that assume stationarity."
+      ],
+      "obs_5step_seasonality_strength": 0.0017,
+      "stl_dominant_calendar_strength": 0.0,
+      "adf_stationary": false,
+      "kpss_stationary": false,
+      "recommended_transform": "log transform",
+      "change_point_count": 5,
+      "anomaly_count": 35,
+      "acf_memory_length_obs": 0,
+      "ks_half_split_shift_detected": true,
+      "domain_caveat": "Non-stationary level/regime shift observed across 2023-2025; differencing or regime-aware features required."
+    },
+    "cbp_transfers": {
+      "overall_score": 0.6849,
+      "confidence": "moderate \u2014 dimension scores disagree substantially, indicating uneven readiness",
+      "dimension_scores": {
+        "data_quality": 0.9906,
+        "historical_depth": 1.0,
+        "trend_clarity": 0.9199,
+        "seasonality_strength": 0.1285,
+        "stationarity": 0.0,
+        "missingness": 1.0,
+        "feature_richness": 1.0,
+        "operational_stability": 0.75
+      },
+      "improvement_recommendations": [
+        "Apply the transformation recommended by the Stationarity Lab before using models that assume stationarity."
+      ],
+      "obs_5step_seasonality_strength": 0.1285,
+      "stl_dominant_calendar_strength": 0.0,
+      "adf_stationary": false,
+      "kpss_stationary": false,
+      "recommended_transform": "first differencing",
+      "change_point_count": 5,
+      "anomaly_count": 36,
+      "acf_memory_length_obs": 0,
+      "ks_half_split_shift_detected": true,
+      "domain_caveat": "Non-stationary level/regime shift observed across 2023-2025; differencing or regime-aware features required."
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "overall_score": 0.6967,
+      "confidence": "moderate \u2014 dimension scores disagree substantially, indicating uneven readiness",
+      "dimension_scores": {
+        "data_quality": 0.9906,
+        "historical_depth": 1.0,
+        "trend_clarity": 0.7806,
+        "seasonality_strength": 0.3004,
+        "stationarity": 0.0,
+        "missingness": 1.0,
+        "feature_richness": 1.0,
+        "operational_stability": 0.75
+      },
+      "improvement_recommendations": [
+        "Apply the transformation recommended by the Stationarity Lab before using models that assume stationarity."
+      ],
+      "obs_5step_seasonality_strength": 0.3004,
+      "stl_dominant_calendar_strength": 0.0,
+      "adf_stationary": true,
+      "kpss_stationary": false,
+      "recommended_transform": "seasonal differencing (evaluate empirically)",
+      "change_point_count": 4,
+      "anomaly_count": 36,
+      "acf_memory_length_obs": 0,
+      "ks_half_split_shift_detected": true,
+      "domain_caveat": "Composite proxy (cbp_transfers - hhs_discharges); inherits non-stationary regime shifts and does not satisfy exact HHS balance identity (corr=0.217 on 1-day steps)."
+    }
+  },
+  "trend": {
+    "hhs_care_population": {
+      "column": "hhs_care_population",
+      "trend_slope_overall": -11.44993,
+      "recent_growth_rate": 0.03984,
+      "recent_acceleration": -0.05357,
+      "trend_strength": 0.9988,
+      "trend_persistence": 0.7228,
+      "structural_shift_detected": true,
+      "interpretation": "The series shows a strong falling trend with consistent direction across recent windows. This matters for forecasting because a strong trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean. A structural shift was detected partway through the series \u2014 consider segmenting training data at that point."
+    },
+    "hhs_discharges": {
+      "column": "hhs_discharges",
+      "trend_slope_overall": -0.50057,
+      "recent_growth_rate": 0.21622,
+      "recent_acceleration": 0.02679,
+      "trend_strength": 0.9253,
+      "trend_persistence": 0.4653,
+      "structural_shift_detected": true,
+      "interpretation": "The series shows a strong falling trend with inconsistent direction across recent windows. This matters for forecasting because a strong trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean. A structural shift was detected partway through the series \u2014 consider segmenting training data at that point."
+    },
+    "cbp_custody_population": {
+      "column": "cbp_custody_population",
+      "trend_slope_overall": -0.32881,
+      "recent_growth_rate": 0.03815,
+      "recent_acceleration": 1.54464,
+      "trend_strength": 0.9163,
+      "trend_persistence": 0.396,
+      "structural_shift_detected": false,
+      "interpretation": "The series shows a strong falling trend with inconsistent direction across recent windows. This matters for forecasting because a strong trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean."
+    },
+    "cbp_transfers": {
+      "column": "cbp_transfers",
+      "trend_slope_overall": -0.27464,
+      "recent_growth_rate": -0.16084,
+      "recent_acceleration": 0.3125,
+      "trend_strength": 0.9199,
+      "trend_persistence": 0.4455,
+      "structural_shift_detected": false,
+      "interpretation": "The series shows a strong falling trend with inconsistent direction across recent windows. This matters for forecasting because a strong trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean."
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "column": "transfer_discharge_imbalance_proxy",
+      "trend_slope_overall": 0.22593,
+      "recent_growth_rate": -1.46875,
+      "recent_acceleration": 0.28571,
+      "trend_strength": 0.7806,
+      "trend_persistence": 0.5347,
+      "structural_shift_detected": false,
+      "interpretation": "The series shows a strong rising trend with inconsistent direction across recent windows. This matters for forecasting because a strong trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean."
+    },
+    "cbp_apprehensions": {
+      "column": "cbp_apprehensions",
+      "trend_slope_overall": -0.20154,
+      "recent_growth_rate": 0.19149,
+      "recent_acceleration": 0.16071,
+      "trend_strength": 0.8388,
+      "trend_persistence": 0.4653,
+      "structural_shift_detected": false,
+      "interpretation": "The series shows a strong falling trend with inconsistent direction across recent windows. This matters for forecasting because a strong trend component means models should either explicitly capture trend (e.g., trend feature, differencing) or risk systematically under/over-predicting as the series moves away from its historical mean."
+    }
+  },
+  "seasonality_calendar_periods": {
+    "hhs_care_population": {
+      "column": "hhs_care_population",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 720"
+        }
+      ],
+      "dominant_cycle": "weekly",
+      "dominant_strength": 0.0,
+      "confidence": "low",
+      "forecast_implications": "No strong seasonal cycle detected \u2014 calendar features may add limited value; prioritize lag/trend features."
+    },
+    "hhs_discharges": {
+      "column": "hhs_discharges",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0392,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 720"
+        }
+      ],
+      "dominant_cycle": "monthly",
+      "dominant_strength": 0.0392,
+      "confidence": "low",
+      "forecast_implications": "No strong seasonal cycle detected \u2014 calendar features may add limited value; prioritize lag/trend features."
+    },
+    "cbp_custody_population": {
+      "column": "cbp_custody_population",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 720"
+        }
+      ],
+      "dominant_cycle": "weekly",
+      "dominant_strength": 0.0,
+      "confidence": "low",
+      "forecast_implications": "No strong seasonal cycle detected \u2014 calendar features may add limited value; prioritize lag/trend features."
+    },
+    "cbp_transfers": {
+      "column": "cbp_transfers",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 720"
+        }
+      ],
+      "dominant_cycle": "weekly",
+      "dominant_strength": 0.0,
+      "confidence": "low",
+      "forecast_implications": "No strong seasonal cycle detected \u2014 calendar features may add limited value; prioritize lag/trend features."
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "column": "transfer_discharge_imbalance_proxy",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 720"
+        }
+      ],
+      "dominant_cycle": "weekly",
+      "dominant_strength": 0.0,
+      "confidence": "low",
+      "forecast_implications": "No strong seasonal cycle detected \u2014 calendar features may add limited value; prioritize lag/trend features."
+    },
+    "cbp_apprehensions": {
+      "column": "cbp_apprehensions",
+      "cycles": [
+        {
+          "cycle_name": "weekly",
+          "period_days": 7,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "monthly",
+          "period_days": 30,
+          "strength": 0.0,
+          "testable": true,
+          "reason_if_not_testable": ""
+        },
+        {
+          "cycle_name": "annual",
+          "period_days": 365,
+          "strength": 0.0,
+          "testable": false,
+          "reason_if_not_testable": "needs >= 1095 observations (3 full cycles), has 720"
+        }
+      ],
+      "dominant_cycle": "weekly",
+      "dominant_strength": 0.0,
+      "confidence": "low",
+      "forecast_implications": "No strong seasonal cycle detected \u2014 calendar features may add limited value; prioritize lag/trend features."
+    }
+  },
+  "seasonality_obs5_strength": {
+    "hhs_care_population": 0.2322,
+    "hhs_discharges": 0.4454,
+    "cbp_custody_population": 0.0017,
+    "cbp_transfers": 0.1285,
+    "transfer_discharge_imbalance_proxy": 0.3004,
+    "cbp_apprehensions": 0.0783
+  },
+  "stationarity": {
+    "hhs_care_population": {
+      "column": "hhs_care_population",
+      "adf_statistic": -1.0271,
+      "adf_p_value": 0.74325,
+      "adf_stationary": false,
+      "kpss_statistic": 3.2476,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": false,
+      "variance_stability_ratio": 48947.985,
+      "variance_is_stable": false,
+      "recommended_transformation": "log transform",
+      "reasoning": "Rolling variance shows meaningful instability (variance scales with level), which a log or Box-Cox transform directly addresses by stabilizing variance across the series' range."
+    },
+    "hhs_discharges": {
+      "column": "hhs_discharges",
+      "adf_statistic": -0.7065,
+      "adf_p_value": 0.84505,
+      "adf_stationary": false,
+      "kpss_statistic": 3.4825,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": false,
+      "variance_stability_ratio": 14918.346,
+      "variance_is_stable": false,
+      "recommended_transformation": "first differencing",
+      "reasoning": "Both ADF and KPSS agree the series is non-stationary \u2014 first-order differencing (y[t] - y[t-1]) is the standard remedy for a stochastic trend before applying models that assume stationarity (e.g., ARIMA's 'I' term)."
+    },
+    "cbp_custody_population": {
+      "column": "cbp_custody_population",
+      "adf_statistic": -2.2919,
+      "adf_p_value": 0.17461,
+      "adf_stationary": false,
+      "kpss_statistic": 1.8446,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": false,
+      "variance_stability_ratio": 4764.912,
+      "variance_is_stable": false,
+      "recommended_transformation": "log transform",
+      "reasoning": "Rolling variance shows meaningful instability (variance scales with level), which a log or Box-Cox transform directly addresses by stabilizing variance across the series' range."
+    },
+    "cbp_transfers": {
+      "column": "cbp_transfers",
+      "adf_statistic": -1.8954,
+      "adf_p_value": 0.33422,
+      "adf_stationary": false,
+      "kpss_statistic": 2.0971,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": false,
+      "variance_stability_ratio": 14865.5,
+      "variance_is_stable": false,
+      "recommended_transformation": "first differencing",
+      "reasoning": "Both ADF and KPSS agree the series is non-stationary \u2014 first-order differencing (y[t] - y[t-1]) is the standard remedy for a stochastic trend before applying models that assume stationarity (e.g., ARIMA's 'I' term)."
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "column": "transfer_discharge_imbalance_proxy",
+      "adf_statistic": -2.9709,
+      "adf_p_value": 0.0377,
+      "adf_stationary": true,
+      "kpss_statistic": 1.8156,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": false,
+      "variance_stability_ratio": 2364.281,
+      "variance_is_stable": false,
+      "recommended_transformation": "seasonal differencing (evaluate empirically)",
+      "reasoning": "ADF and KPSS disagree, which often indicates trend-stationarity (stationary around a deterministic trend/seasonal pattern) rather than a unit root \u2014 seasonal differencing (y[t] - y[t-period]) is worth testing empirically rather than assuming first differencing is needed."
+    },
+    "cbp_apprehensions": {
+      "column": "cbp_apprehensions",
+      "adf_statistic": -2.0262,
+      "adf_p_value": 0.27521,
+      "adf_stationary": false,
+      "kpss_statistic": 2.1432,
+      "kpss_p_value": 0.01,
+      "kpss_stationary": false,
+      "variance_stability_ratio": 17242.429,
+      "variance_is_stable": false,
+      "recommended_transformation": "first differencing",
+      "reasoning": "Both ADF and KPSS agree the series is non-stationary \u2014 first-order differencing (y[t] - y[t-1]) is the standard remedy for a stochastic trend before applying models that assume stationarity (e.g., ARIMA's 'I' term)."
+    }
+  },
+  "autocorrelation": {
+    "hhs_care_population": {
+      "column": "hhs_care_population",
+      "acf_values": [
+        1.0,
+        0.9977,
+        0.995,
+        0.9922,
+        0.9893,
+        0.9857,
+        0.9809,
+        0.9759,
+        0.9712,
+        0.9664,
+        0.9611,
+        0.9552,
+        0.9495,
+        0.944,
+        0.9384,
+        0.9324,
+        0.9261,
+        0.92,
+        0.9139,
+        0.908,
+        0.9016,
+        0.8951,
+        0.889,
+        0.8832,
+        0.8774,
+        0.8716,
+        0.8657,
+        0.8602,
+        0.8551,
+        0.8499,
+        0.8447
+      ],
+      "pacf_values": [
+        1.0,
+        0.9991,
+        -0.2721,
+        0.0526,
+        -0.0894,
+        -0.3538,
+        -0.6931,
+        0.2913,
+        0.1922,
+        0.256,
+        0.0025,
+        0.4359,
+        -0.3725,
+        -0.243,
+        -0.3251,
+        -0.1581,
+        -0.4887,
+        0.5598,
+        0.6155,
+        3.5885,
+        -0.7997,
+        -0.4125,
+        2.1799,
+        0.3735,
+        0.6277,
+        0.0637,
+        0.2975,
+        -0.6129,
+        -0.4291,
+        -0.3626,
+        0.4579
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "hhs_discharges": {
+      "column": "hhs_discharges",
+      "acf_values": [
+        1.0,
+        0.8967,
+        0.8078,
+        0.8178,
+        0.895,
+        0.9219,
+        0.8521,
+        0.7921,
+        0.8148,
+        0.8808,
+        0.8901,
+        0.82,
+        0.7841,
+        0.8185,
+        0.8623,
+        0.8465,
+        0.7943,
+        0.7785,
+        0.8011,
+        0.8349,
+        0.8116,
+        0.7687,
+        0.7563,
+        0.7894,
+        0.8065,
+        0.7718,
+        0.7378,
+        0.7412,
+        0.7627,
+        0.7672,
+        0.7447
+      ],
+      "pacf_values": [
+        1.0,
+        0.8979,
+        0.0195,
+        0.4674,
+        0.5441,
+        0.3442,
+        -0.0392,
+        -0.0482,
+        0.0208,
+        0.145,
+        0.1247,
+        -0.0708,
+        0.0615,
+        0.0292,
+        -0.0251,
+        -0.031,
+        0.0181,
+        0.0113,
+        -0.1177,
+        0.0719,
+        -0.0627,
+        -0.0133,
+        -0.0823,
+        0.0557,
+        -0.0151,
+        -0.0938,
+        -0.0168,
+        -0.0111,
+        -0.0597,
+        -0.0304,
+        0.0921
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "cbp_custody_population": {
+      "column": "cbp_custody_population",
+      "acf_values": [
+        1.0,
+        0.9361,
+        0.907,
+        0.8877,
+        0.8695,
+        0.8424,
+        0.8235,
+        0.8019,
+        0.7858,
+        0.7697,
+        0.759,
+        0.735,
+        0.7137,
+        0.6999,
+        0.6825,
+        0.6734,
+        0.6658,
+        0.6481,
+        0.6406,
+        0.6376,
+        0.6211,
+        0.6004,
+        0.5797,
+        0.5691,
+        0.5572,
+        0.5441,
+        0.53,
+        0.5313,
+        0.5317,
+        0.5346,
+        0.5287
+      ],
+      "pacf_values": [
+        1.0,
+        0.9375,
+        0.2533,
+        0.1529,
+        0.077,
+        -0.0442,
+        0.0327,
+        -0.0135,
+        0.0402,
+        0.0268,
+        0.0586,
+        -0.0816,
+        -0.0411,
+        0.0329,
+        -0.0149,
+        0.0887,
+        0.0567,
+        -0.0575,
+        0.0516,
+        0.0553,
+        -0.0795,
+        -0.0727,
+        -0.0714,
+        0.0381,
+        0.0364,
+        0.0028,
+        -0.0198,
+        0.1436,
+        0.0748,
+        0.0672,
+        -0.0026
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "cbp_transfers": {
+      "column": "cbp_transfers",
+      "acf_values": [
+        1.0,
+        0.9164,
+        0.889,
+        0.8853,
+        0.8695,
+        0.8588,
+        0.8403,
+        0.8152,
+        0.8131,
+        0.7957,
+        0.783,
+        0.7683,
+        0.7502,
+        0.7426,
+        0.7344,
+        0.7178,
+        0.7044,
+        0.698,
+        0.6903,
+        0.6793,
+        0.6827,
+        0.6529,
+        0.6378,
+        0.6393,
+        0.6334,
+        0.621,
+        0.6165,
+        0.6007,
+        0.6132,
+        0.6098,
+        0.6065
+      ],
+      "pacf_values": [
+        1.0,
+        0.9177,
+        0.3124,
+        0.2797,
+        0.1008,
+        0.0961,
+        -0.0104,
+        -0.0721,
+        0.0879,
+        -0.0279,
+        0.033,
+        -0.0196,
+        -0.0256,
+        0.033,
+        0.0283,
+        -0.0079,
+        -0.0194,
+        0.0456,
+        0.0236,
+        -0.0015,
+        0.1212,
+        -0.1702,
+        -0.0427,
+        0.0492,
+        0.056,
+        -0.0069,
+        0.0498,
+        -0.0363,
+        0.1278,
+        0.0383,
+        0.0648
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "column": "transfer_discharge_imbalance_proxy",
+      "acf_values": [
+        1.0,
+        0.753,
+        0.6049,
+        0.6246,
+        0.7273,
+        0.7472,
+        0.6323,
+        0.5406,
+        0.567,
+        0.6276,
+        0.6249,
+        0.5236,
+        0.4649,
+        0.5149,
+        0.5507,
+        0.5095,
+        0.4349,
+        0.4154,
+        0.4223,
+        0.4612,
+        0.4362,
+        0.3595,
+        0.3296,
+        0.3889,
+        0.4054,
+        0.346,
+        0.3028,
+        0.3216,
+        0.3563,
+        0.3459,
+        0.3071
+      ],
+      "pacf_values": [
+        1.0,
+        0.754,
+        0.0882,
+        0.3356,
+        0.4005,
+        0.2428,
+        -0.0498,
+        -0.0952,
+        -0.0053,
+        0.0381,
+        0.0657,
+        -0.0718,
+        -0.0397,
+        0.0648,
+        0.0055,
+        -0.0151,
+        -0.0177,
+        -0.0042,
+        -0.1027,
+        0.0834,
+        0.0327,
+        -0.06,
+        -0.0338,
+        0.1021,
+        -0.0032,
+        -0.0439,
+        0.0448,
+        0.046,
+        0.0172,
+        -0.0095,
+        0.0194
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    },
+    "cbp_apprehensions": {
+      "column": "cbp_apprehensions",
+      "acf_values": [
+        1.0,
+        0.8123,
+        0.8236,
+        0.8127,
+        0.8039,
+        0.7737,
+        0.7685,
+        0.7254,
+        0.7336,
+        0.7075,
+        0.71,
+        0.6721,
+        0.6753,
+        0.6619,
+        0.6444,
+        0.6427,
+        0.6387,
+        0.6195,
+        0.6051,
+        0.6243,
+        0.5826,
+        0.5757,
+        0.564,
+        0.5496,
+        0.5383,
+        0.5332,
+        0.5182,
+        0.51,
+        0.545,
+        0.5329,
+        0.5217
+      ],
+      "pacf_values": [
+        1.0,
+        0.8134,
+        0.4854,
+        0.292,
+        0.1901,
+        0.0344,
+        0.0468,
+        -0.0951,
+        0.0443,
+        0.0043,
+        0.0802,
+        -0.0467,
+        0.0225,
+        0.0329,
+        -0.0251,
+        0.055,
+        0.0472,
+        0.009,
+        -0.0558,
+        0.113,
+        -0.0864,
+        -0.0508,
+        -0.0322,
+        -0.0275,
+        0.0104,
+        0.0122,
+        0.0413,
+        -0.0056,
+        0.2286,
+        0.0802,
+        0.0247
+      ],
+      "significant_lags": [],
+      "memory_length": 0,
+      "forecast_horizon_insight": "No lags show significant autocorrelation \u2014 the series behaves close to white noise; lag features may add little value."
+    }
+  },
+  "change_points": {
+    "hhs_care_population": {
+      "column": "hhs_care_population",
+      "method": "pelt",
+      "change_points": [
+        {
+          "index": 135,
+          "timestamp": "2023-08-08",
+          "magnitude": 2823.0374,
+          "mean_before": 7484.5926,
+          "mean_after": 10307.63,
+          "operational_interpretation": "A large level increase (~38% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 235,
+          "timestamp": "2024-01-08",
+          "magnitude": 2527.102,
+          "mean_before": 10307.63,
+          "mean_after": 7780.528,
+          "operational_interpretation": "A moderate level decrease (~25% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 360,
+          "timestamp": "2024-07-07",
+          "magnitude": 1777.8137,
+          "mean_before": 7780.528,
+          "mean_after": 6002.7143,
+          "operational_interpretation": "A moderate level decrease (~23% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 500,
+          "timestamp": "2025-01-28",
+          "magnitude": 3684.5825,
+          "mean_before": 6002.7143,
+          "mean_after": 2318.1318,
+          "operational_interpretation": "A large level decrease (~61% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        }
+      ]
+    },
+    "hhs_discharges": {
+      "column": "hhs_discharges",
+      "method": "pelt",
+      "change_points": [
+        {
+          "index": 135,
+          "timestamp": "2023-08-08",
+          "magnitude": 83.6852,
+          "mean_before": 252.4148,
+          "mean_after": 336.1,
+          "operational_interpretation": "A large level increase (~33% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 245,
+          "timestamp": "2024-01-23",
+          "magnitude": 101.2913,
+          "mean_before": 336.1,
+          "mean_after": 234.8087,
+          "operational_interpretation": "A large level decrease (~30% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 360,
+          "timestamp": "2024-07-07",
+          "magnitude": 75.022,
+          "mean_before": 234.8087,
+          "mean_after": 159.7867,
+          "operational_interpretation": "A large level decrease (~32% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 510,
+          "timestamp": "2025-02-11",
+          "magnitude": 146.2867,
+          "mean_before": 159.7867,
+          "mean_after": 13.5,
+          "operational_interpretation": "A large level decrease (~92% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        }
+      ]
+    },
+    "cbp_custody_population": {
+      "column": "cbp_custody_population",
+      "method": "pelt",
+      "change_points": [
+        {
+          "index": 15,
+          "timestamp": "2023-02-12",
+          "magnitude": 172.314,
+          "mean_before": 59.0667,
+          "mean_after": 231.3806,
+          "operational_interpretation": "A large level increase (~292% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 170,
+          "timestamp": "2023-10-02",
+          "magnitude": 75.9306,
+          "mean_before": 231.3806,
+          "mean_after": 155.45,
+          "operational_interpretation": "A large level decrease (~33% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 250,
+          "timestamp": "2024-01-30",
+          "magnitude": 272.3833,
+          "mean_before": 155.45,
+          "mean_after": 427.8333,
+          "operational_interpretation": "A large level increase (~175% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 280,
+          "timestamp": "2024-03-13",
+          "magnitude": 160.6633,
+          "mean_before": 427.8333,
+          "mean_after": 267.17,
+          "operational_interpretation": "A large level decrease (~38% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 480,
+          "timestamp": "2024-12-30",
+          "magnitude": 233.7492,
+          "mean_before": 267.17,
+          "mean_after": 33.4208,
+          "operational_interpretation": "A large level decrease (~87% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        }
+      ]
+    },
+    "cbp_transfers": {
+      "column": "cbp_transfers",
+      "method": "pelt",
+      "change_points": [
+        {
+          "index": 15,
+          "timestamp": "2023-02-12",
+          "magnitude": 114.0057,
+          "mean_before": 46.8667,
+          "mean_after": 160.8723,
+          "operational_interpretation": "A large level increase (~243% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 250,
+          "timestamp": "2024-01-30",
+          "magnitude": 97.4677,
+          "mean_before": 160.8723,
+          "mean_after": 258.34,
+          "operational_interpretation": "A large level increase (~61% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 350,
+          "timestamp": "2024-06-20",
+          "magnitude": 72.2246,
+          "mean_before": 258.34,
+          "mean_after": 186.1154,
+          "operational_interpretation": "A moderate level decrease (~28% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 480,
+          "timestamp": "2024-12-30",
+          "magnitude": 97.9154,
+          "mean_before": 186.1154,
+          "mean_after": 88.2,
+          "operational_interpretation": "A large level decrease (~53% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 500,
+          "timestamp": "2025-01-28",
+          "magnitude": 77.5636,
+          "mean_before": 88.2,
+          "mean_after": 10.6364,
+          "operational_interpretation": "A large level decrease (~88% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        }
+      ]
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "column": "transfer_discharge_imbalance_proxy",
+      "method": "pelt",
+      "change_points": [
+        {
+          "index": 140,
+          "timestamp": "2023-08-20",
+          "magnitude": 85.2961,
+          "mean_before": -97.5857,
+          "mean_after": -182.8818,
+          "operational_interpretation": "A small level decrease (~-87% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 250,
+          "timestamp": "2024-01-30",
+          "magnitude": 202.7079,
+          "mean_before": -182.8818,
+          "mean_after": 19.8261,
+          "operational_interpretation": "A small level increase (~-111% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 480,
+          "timestamp": "2024-12-30",
+          "magnitude": 92.8594,
+          "mean_before": 19.8261,
+          "mean_after": -73.0333,
+          "operational_interpretation": "A large level decrease (~468% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        },
+        {
+          "index": 510,
+          "timestamp": "2025-02-11",
+          "magnitude": 69.2143,
+          "mean_before": -73.0333,
+          "mean_after": -3.819,
+          "operational_interpretation": "A small level increase (~-95% relative change) \u2014 worth reviewing against known operational events (policy change, capacity change, reporting-system migration) around this date; if confirmed as a genuine regime change, consider segmenting or reweighting training data at this point."
+        }
+      ]
+    }
+  },
+  "anomalies": {
+    "hhs_care_population": {
+      "column": "hhs_care_population",
+      "method_counts": {
+        "rolling_zscore": 0,
+        "isolation_forest": 36,
+        "residual": 0
+      },
+      "anomalies": [
+        {
+          "index": 219,
+          "timestamp": "2023-12-13",
+          "value": 11192.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 220,
+          "timestamp": "2023-12-14",
+          "value": 11242.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 222,
+          "timestamp": "2023-12-18",
+          "value": 11149.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 223,
+          "timestamp": "2023-12-19",
+          "value": 11291.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 224,
+          "timestamp": "2023-12-20",
+          "value": 11516.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 225,
+          "timestamp": "2023-12-21",
+          "value": 11375.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 227,
+          "timestamp": "2023-12-26",
+          "value": 11217.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 228,
+          "timestamp": "2023-12-27",
+          "value": 11206.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 229,
+          "timestamp": "2023-12-28",
+          "value": 11230.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 487,
+          "timestamp": "2025-01-09",
+          "value": 5507.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 488,
+          "timestamp": "2025-01-12",
+          "value": 5092.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 489,
+          "timestamp": "2025-01-13",
+          "value": 5019.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 490,
+          "timestamp": "2025-01-14",
+          "value": 4957.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 491,
+          "timestamp": "2025-01-15",
+          "value": 4903.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 492,
+          "timestamp": "2025-01-16",
+          "value": 4881.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 493,
+          "timestamp": "2025-01-19",
+          "value": 4628.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 494,
+          "timestamp": "2025-01-20",
+          "value": 4638.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 495,
+          "timestamp": "2025-01-21",
+          "value": 4728.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 496,
+          "timestamp": "2025-01-22",
+          "value": 4717.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 497,
+          "timestamp": "2025-01-23",
+          "value": 4621.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 498,
+          "timestamp": "2025-01-26",
+          "value": 4241.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 499,
+          "timestamp": "2025-01-27",
+          "value": 4161.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 500,
+          "timestamp": "2025-01-28",
+          "value": 4096.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 501,
+          "timestamp": "2025-01-29",
+          "value": 4036.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 502,
+          "timestamp": "2025-01-30",
+          "value": 3923.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 503,
+          "timestamp": "2025-02-02",
+          "value": 3483.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 504,
+          "timestamp": "2025-02-03",
+          "value": 3403.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 505,
+          "timestamp": "2025-02-04",
+          "value": 3359.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 506,
+          "timestamp": "2025-02-05",
+          "value": 3290.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 507,
+          "timestamp": "2025-02-06",
+          "value": 3181.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 508,
+          "timestamp": "2025-02-09",
+          "value": 2878.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 509,
+          "timestamp": "2025-02-10",
+          "value": 2834.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 510,
+          "timestamp": "2025-02-11",
+          "value": 2799.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 511,
+          "timestamp": "2025-02-12",
+          "value": 2752.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 512,
+          "timestamp": "2025-02-13",
+          "value": 2703.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 637,
+          "timestamp": "2025-08-21",
+          "value": 1972.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    },
+    "hhs_discharges": {
+      "column": "hhs_discharges",
+      "method_counts": {
+        "rolling_zscore": 0,
+        "isolation_forest": 36,
+        "residual": 0
+      },
+      "anomalies": [
+        {
+          "index": 0,
+          "timestamp": "2023-01-12",
+          "value": 436.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 85,
+          "timestamp": "2023-05-25",
+          "value": 408.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 144,
+          "timestamp": "2023-08-24",
+          "value": 443.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 145,
+          "timestamp": "2023-08-27",
+          "value": 488.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 149,
+          "timestamp": "2023-08-31",
+          "value": 505.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 158,
+          "timestamp": "2023-09-14",
+          "value": 414.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 159,
+          "timestamp": "2023-09-17",
+          "value": 427.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 163,
+          "timestamp": "2023-09-21",
+          "value": 428.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 168,
+          "timestamp": "2023-09-28",
+          "value": 447.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 169,
+          "timestamp": "2023-10-01",
+          "value": 493.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 173,
+          "timestamp": "2023-10-05",
+          "value": 427.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 178,
+          "timestamp": "2023-10-15",
+          "value": 434.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 182,
+          "timestamp": "2023-10-19",
+          "value": 406.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 183,
+          "timestamp": "2023-10-22",
+          "value": 454.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 188,
+          "timestamp": "2023-10-29",
+          "value": 418.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 202,
+          "timestamp": "2023-11-19",
+          "value": 435.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 211,
+          "timestamp": "2023-12-03",
+          "value": 417.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 215,
+          "timestamp": "2023-12-07",
+          "value": 466.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 216,
+          "timestamp": "2023-12-10",
+          "value": 411.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 221,
+          "timestamp": "2023-12-17",
+          "value": 456.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 225,
+          "timestamp": "2023-12-21",
+          "value": 497.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 238,
+          "timestamp": "2024-01-11",
+          "value": 476.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 376,
+          "timestamp": "2024-07-30",
+          "value": 92.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 495,
+          "timestamp": "2025-01-21",
+          "value": 54.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 496,
+          "timestamp": "2025-01-22",
+          "value": 83.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 505,
+          "timestamp": "2025-02-04",
+          "value": 74.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 509,
+          "timestamp": "2025-02-10",
+          "value": 63.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 510,
+          "timestamp": "2025-02-11",
+          "value": 50.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 511,
+          "timestamp": "2025-02-12",
+          "value": 66.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 512,
+          "timestamp": "2025-02-13",
+          "value": 72.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 521,
+          "timestamp": "2025-02-27",
+          "value": 37.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 525,
+          "timestamp": "2025-03-05",
+          "value": 40.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 603,
+          "timestamp": "2025-07-02",
+          "value": 38.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 608,
+          "timestamp": "2025-07-10",
+          "value": 39.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 700,
+          "timestamp": "2025-11-23",
+          "value": 1.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 704,
+          "timestamp": "2025-11-30",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    },
+    "cbp_custody_population": {
+      "column": "cbp_custody_population",
+      "method_counts": {
+        "rolling_zscore": 0,
+        "isolation_forest": 35,
+        "residual": 0
+      },
+      "anomalies": [
+        {
+          "index": 251,
+          "timestamp": "2024-01-31",
+          "value": 477.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 252,
+          "timestamp": "2024-02-01",
+          "value": 459.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 253,
+          "timestamp": "2024-02-04",
+          "value": 531.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 254,
+          "timestamp": "2024-02-05",
+          "value": 466.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 255,
+          "timestamp": "2024-02-06",
+          "value": 455.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 256,
+          "timestamp": "2024-02-07",
+          "value": 453.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 257,
+          "timestamp": "2024-02-08",
+          "value": 499.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 258,
+          "timestamp": "2024-02-11",
+          "value": 515.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 259,
+          "timestamp": "2024-02-12",
+          "value": 430.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 262,
+          "timestamp": "2024-02-15",
+          "value": 508.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 263,
+          "timestamp": "2024-02-19",
+          "value": 420.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 264,
+          "timestamp": "2024-02-20",
+          "value": 395.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 265,
+          "timestamp": "2024-02-21",
+          "value": 430.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 266,
+          "timestamp": "2024-02-22",
+          "value": 400.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 267,
+          "timestamp": "2024-02-25",
+          "value": 482.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 268,
+          "timestamp": "2024-02-26",
+          "value": 438.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 270,
+          "timestamp": "2024-02-28",
+          "value": 447.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 271,
+          "timestamp": "2024-02-29",
+          "value": 444.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 272,
+          "timestamp": "2024-03-03",
+          "value": 468.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 273,
+          "timestamp": "2024-03-04",
+          "value": 509.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 274,
+          "timestamp": "2024-03-05",
+          "value": 472.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 275,
+          "timestamp": "2024-03-06",
+          "value": 457.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 304,
+          "timestamp": "2024-04-16",
+          "value": 392.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 307,
+          "timestamp": "2024-04-21",
+          "value": 380.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 309,
+          "timestamp": "2024-04-23",
+          "value": 427.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 310,
+          "timestamp": "2024-04-24",
+          "value": 411.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 314,
+          "timestamp": "2024-04-30",
+          "value": 443.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 315,
+          "timestamp": "2024-05-01",
+          "value": 437.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 316,
+          "timestamp": "2024-05-02",
+          "value": 411.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 324,
+          "timestamp": "2024-05-14",
+          "value": 419.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 334,
+          "timestamp": "2024-05-29",
+          "value": 462.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 335,
+          "timestamp": "2024-05-30",
+          "value": 406.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 519,
+          "timestamp": "2025-02-25",
+          "value": 7.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 611,
+          "timestamp": "2025-07-15",
+          "value": 8.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 620,
+          "timestamp": "2025-07-29",
+          "value": 8.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    },
+    "cbp_transfers": {
+      "column": "cbp_transfers",
+      "method_counts": {
+        "rolling_zscore": 0,
+        "isolation_forest": 36,
+        "residual": 1
+      },
+      "anomalies": [
+        {
+          "index": 254,
+          "timestamp": "2024-02-05",
+          "value": 345.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 255,
+          "timestamp": "2024-02-06",
+          "value": 323.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 256,
+          "timestamp": "2024-02-07",
+          "value": 330.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 257,
+          "timestamp": "2024-02-08",
+          "value": 358.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 259,
+          "timestamp": "2024-02-12",
+          "value": 440.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 260,
+          "timestamp": "2024-02-13",
+          "value": 349.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 263,
+          "timestamp": "2024-02-19",
+          "value": 371.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 265,
+          "timestamp": "2024-02-21",
+          "value": 318.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 266,
+          "timestamp": "2024-02-22",
+          "value": 292.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 267,
+          "timestamp": "2024-02-25",
+          "value": 366.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 268,
+          "timestamp": "2024-02-26",
+          "value": 326.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 269,
+          "timestamp": "2024-02-27",
+          "value": 306.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 271,
+          "timestamp": "2024-02-29",
+          "value": 354.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 272,
+          "timestamp": "2024-03-03",
+          "value": 347.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 273,
+          "timestamp": "2024-03-04",
+          "value": 340.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 274,
+          "timestamp": "2024-03-05",
+          "value": 345.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 276,
+          "timestamp": "2024-03-07",
+          "value": 328.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 277,
+          "timestamp": "2024-03-10",
+          "value": 326.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 307,
+          "timestamp": "2024-04-21",
+          "value": 343.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 309,
+          "timestamp": "2024-04-23",
+          "value": 307.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 310,
+          "timestamp": "2024-04-24",
+          "value": 307.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 311,
+          "timestamp": "2024-04-25",
+          "value": 333.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 312,
+          "timestamp": "2024-04-28",
+          "value": 365.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 315,
+          "timestamp": "2024-05-01",
+          "value": 295.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 316,
+          "timestamp": "2024-05-02",
+          "value": 293.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 325,
+          "timestamp": "2024-05-15",
+          "value": 341.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 327,
+          "timestamp": "2024-05-19",
+          "value": 278.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 331,
+          "timestamp": "2024-05-23",
+          "value": 314.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 335,
+          "timestamp": "2024-05-30",
+          "value": 339.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 336,
+          "timestamp": "2024-06-02",
+          "value": 322.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 340,
+          "timestamp": "2024-06-06",
+          "value": 282.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 520,
+          "timestamp": "2025-02-26",
+          "value": 1.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 533,
+          "timestamp": "2025-03-17",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 607,
+          "timestamp": "2025-07-09",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 610,
+          "timestamp": "2025-07-14",
+          "value": 1.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 612,
+          "timestamp": "2025-07-16",
+          "value": 0.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "column": "transfer_discharge_imbalance_proxy",
+      "method_counts": {
+        "rolling_zscore": 0,
+        "isolation_forest": 36,
+        "residual": 7
+      },
+      "anomalies": [
+        {
+          "index": 0,
+          "timestamp": "2023-01-12",
+          "value": -402.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 5,
+          "timestamp": "2023-01-29",
+          "value": -292.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 9,
+          "timestamp": "2023-02-02",
+          "value": -275.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 10,
+          "timestamp": "2023-02-05",
+          "value": -327.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 85,
+          "timestamp": "2023-05-25",
+          "value": -344.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 144,
+          "timestamp": "2023-08-24",
+          "value": -270.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 145,
+          "timestamp": "2023-08-27",
+          "value": -296.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 149,
+          "timestamp": "2023-08-31",
+          "value": -268.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 169,
+          "timestamp": "2023-10-01",
+          "value": -341.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 173,
+          "timestamp": "2023-10-05",
+          "value": -374.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 177,
+          "timestamp": "2023-10-12",
+          "value": -316.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 178,
+          "timestamp": "2023-10-15",
+          "value": -366.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 181,
+          "timestamp": "2023-10-18",
+          "value": -300.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 182,
+          "timestamp": "2023-10-19",
+          "value": -299.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 183,
+          "timestamp": "2023-10-22",
+          "value": -323.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 187,
+          "timestamp": "2023-10-26",
+          "value": -338.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 188,
+          "timestamp": "2023-10-29",
+          "value": -321.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 189,
+          "timestamp": "2023-10-30",
+          "value": -267.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 190,
+          "timestamp": "2023-10-31",
+          "value": -261.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 202,
+          "timestamp": "2023-11-19",
+          "value": -271.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 215,
+          "timestamp": "2023-12-07",
+          "value": -278.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 221,
+          "timestamp": "2023-12-17",
+          "value": -331.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 224,
+          "timestamp": "2023-12-20",
+          "value": -267.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 225,
+          "timestamp": "2023-12-21",
+          "value": -320.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 238,
+          "timestamp": "2024-01-11",
+          "value": -465.0,
+          "flagged_by": [
+            "isolation_forest",
+            "residual"
+          ],
+          "agreement_count": 2
+        },
+        {
+          "index": 255,
+          "timestamp": "2024-02-06",
+          "value": 145.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 259,
+          "timestamp": "2024-02-12",
+          "value": 206.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 260,
+          "timestamp": "2024-02-13",
+          "value": 189.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 263,
+          "timestamp": "2024-02-19",
+          "value": 153.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 274,
+          "timestamp": "2024-03-05",
+          "value": 131.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 309,
+          "timestamp": "2024-04-23",
+          "value": 173.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 310,
+          "timestamp": "2024-04-24",
+          "value": 153.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 335,
+          "timestamp": "2024-05-30",
+          "value": 149.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 391,
+          "timestamp": "2024-08-20",
+          "value": 133.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 394,
+          "timestamp": "2024-08-27",
+          "value": 125.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        },
+        {
+          "index": 461,
+          "timestamp": "2024-12-03",
+          "value": 135.0,
+          "flagged_by": [
+            "isolation_forest"
+          ],
+          "agreement_count": 1
+        }
+      ]
+    }
+  },
+  "distribution": {
+    "hhs_care_population": {
+      "column": "hhs_care_population",
+      "skewness": -0.1153,
+      "kurtosis": -1.1387,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 0,
+      "outlier_percentage": 0.0,
+      "distribution_shift_detected": true,
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is roughly symmetric and light-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    },
+    "hhs_discharges": {
+      "column": "hhs_discharges",
+      "skewness": 0.1445,
+      "kurtosis": -0.9023,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 0,
+      "outlier_percentage": 0.0,
+      "distribution_shift_detected": true,
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is roughly symmetric and moderate-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    },
+    "cbp_custody_population": {
+      "column": "cbp_custody_population",
+      "skewness": 0.3252,
+      "kurtosis": -0.8193,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 0,
+      "outlier_percentage": 0.0,
+      "distribution_shift_detected": true,
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is roughly symmetric and moderate-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    },
+    "cbp_transfers": {
+      "column": "cbp_transfers",
+      "skewness": 0.1334,
+      "kurtosis": -0.9653,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 0,
+      "outlier_percentage": 0.0,
+      "distribution_shift_detected": true,
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is roughly symmetric and moderate-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "column": "transfer_discharge_imbalance_proxy",
+      "skewness": -1.0033,
+      "kurtosis": 1.3036,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 35,
+      "outlier_percentage": 0.0486,
+      "distribution_shift_detected": true,
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is left-skewed and heavy-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. 4.9% of observations are IQR outliers. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    },
+    "cbp_apprehensions": {
+      "column": "cbp_apprehensions",
+      "skewness": 0.3107,
+      "kurtosis": -0.8263,
+      "normality_test_name": "Shapiro-Wilk",
+      "normality_p_value": 0.0,
+      "is_approximately_normal": false,
+      "outlier_count_iqr": 0,
+      "outlier_percentage": 0.0,
+      "distribution_shift_detected": true,
+      "shift_p_value": 0.0,
+      "interpretation": "The distribution is roughly symmetric and moderate-tailed; it is not well-approximated by a normal distribution \u2014 prefer models/metrics robust to non-normality (e.g., tree-based models, quantile-based intervals) over methods assuming Gaussian residuals. A distribution shift was detected between the first and second half of the series \u2014 treat early-period statistics with caution when used to inform current operations."
+    }
+  },
+  "cross_series_lag_correlations": {
+    "cbp_apprehensions": {
+      "hhs_care_population_lag0": 0.6913,
+      "hhs_care_population_lag1": 0.6957,
+      "hhs_care_population_lag3": 0.7006,
+      "hhs_care_population_lag5": 0.7086,
+      "hhs_discharges_lag0": 0.6278,
+      "hhs_discharges_lag1": 0.6345,
+      "hhs_discharges_lag3": 0.6416,
+      "hhs_discharges_lag5": 0.6219,
+      "transfer_discharge_imbalance_proxy_lag0": 0.0782,
+      "transfer_discharge_imbalance_proxy_lag1": 0.1006,
+      "transfer_discharge_imbalance_proxy_lag3": 0.0283,
+      "transfer_discharge_imbalance_proxy_lag5": 0.0166
+    },
+    "cbp_custody_population": {
+      "hhs_care_population_lag0": 0.6637,
+      "hhs_care_population_lag1": 0.6686,
+      "hhs_care_population_lag3": 0.6764,
+      "hhs_care_population_lag5": 0.6852,
+      "hhs_discharges_lag0": 0.6021,
+      "hhs_discharges_lag1": 0.6058,
+      "hhs_discharges_lag3": 0.6027,
+      "hhs_discharges_lag5": 0.599,
+      "transfer_discharge_imbalance_proxy_lag0": 0.1495,
+      "transfer_discharge_imbalance_proxy_lag1": 0.1788,
+      "transfer_discharge_imbalance_proxy_lag3": 0.1214,
+      "transfer_discharge_imbalance_proxy_lag5": 0.0856
+    },
+    "cbp_transfers": {
+      "hhs_care_population_lag0": 0.7139,
+      "hhs_care_population_lag1": 0.7162,
+      "hhs_care_population_lag3": 0.7222,
+      "hhs_care_population_lag5": 0.7271,
+      "hhs_discharges_lag0": 0.6573,
+      "hhs_discharges_lag1": 0.6611,
+      "hhs_discharges_lag3": 0.6371,
+      "hhs_discharges_lag5": 0.6621,
+      "transfer_discharge_imbalance_proxy_lag0": 0.1533,
+      "transfer_discharge_imbalance_proxy_lag1": 0.0677,
+      "transfer_discharge_imbalance_proxy_lag3": 0.0697,
+      "transfer_discharge_imbalance_proxy_lag5": 0.011
+    }
+  },
+  "strategy_recommendations": [
+    {
+      "model_family": "Seasonal Naive / Moving Average (baseline)",
+      "recommended": true,
+      "evidence": [
+        "Always included as the mandatory accuracy floor (seasonality strength observed: 0.22)"
+      ],
+      "advantages": [
+        "Zero training cost",
+        "Fully interpretable",
+        "Surprisingly hard to beat on strongly seasonal data"
+      ],
+      "limitations": [
+        "Cannot adapt to trend or structural change",
+        "No uncertainty quantification beyond historical spread"
+      ],
+      "computational_cost": "negligible",
+      "interpretability": "complete",
+      "data_requirements": "minimal \u2014 works with as little as 21 days of history"
+    },
+    {
+      "model_family": "SARIMA / Exponential Smoothing (ETS)",
+      "recommended": false,
+      "evidence": [
+        "720 days of history",
+        "seasonality strength 0.22",
+        "stationary fraction 0.00"
+      ],
+      "advantages": [
+        "Interpretable parameters",
+        "Well-understood confidence intervals",
+        "Strong on regular seasonal patterns with limited data"
+      ],
+      "limitations": [
+        "Assumes fairly stable seasonal structure",
+        "Struggles with irregular events unless modeled as exogenous regressors"
+      ],
+      "computational_cost": "low",
+      "interpretability": "high",
+      "data_requirements": "at least ~3 full seasonal cycles (>=90 days for weekly seasonality) for stable parameter estimation"
+    },
+    {
+      "model_family": "Gradient Boosting (XGBoost / LightGBM)",
+      "recommended": true,
+      "evidence": [
+        "720 days of history",
+        "268 engineered features available from Phase 2"
+      ],
+      "advantages": [
+        "Captures nonlinearities and interactions automatically",
+        "Handles many exogenous features naturally",
+        "Strong general tabular performance"
+      ],
+      "limitations": [
+        "No native sense of time \u2014 relies entirely on engineered features",
+        "Cannot extrapolate beyond the observed target range"
+      ],
+      "computational_cost": "low-to-moderate",
+      "interpretability": "moderate (via SHAP)",
+      "data_requirements": "benefits from a rich feature set (>=~20 features) and moderate history (>=60 days)"
+    },
+    {
+      "model_family": "Regularized Linear Regression (Ridge/Lasso) on engineered features",
+      "recommended": false,
+      "evidence": [
+        "stationary fraction across target series: 0.00",
+        "268 features available"
+      ],
+      "advantages": [
+        "Fast, fully interpretable coefficients",
+        "Good sanity-check baseline above seasonal naive"
+      ],
+      "limitations": [
+        "Sensitive to multicollinearity \u2014 check the Correlation Lab's VIF flags first",
+        "Assumes linear relationships"
+      ],
+      "computational_cost": "negligible",
+      "interpretability": "complete",
+      "data_requirements": "stationary or well-transformed input series recommended (see Stationarity Lab)"
+    },
+    {
+      "model_family": "Deep Learning (LSTM / Temporal Fusion Transformer)",
+      "recommended": false,
+      "evidence": [
+        "720 days of history (recommend >=730 for LSTM/TFT)",
+        "268 features"
+      ],
+      "advantages": [
+        "Can model complex nonlinear temporal dependencies",
+        "TFT offers native interpretability via attention/variable-selection weights"
+      ],
+      "limitations": [
+        "Data-hungry \u2014 high overfitting risk on a single facility's daily series",
+        "Harder to explain to non-technical stakeholders than SHAP-on-tabular",
+        "Heavier infra/maintenance cost"
+      ],
+      "computational_cost": "high",
+      "interpretability": "low (LSTM) to moderate (TFT)",
+      "data_requirements": "multi-year and/or multi-facility pooled history strongly recommended before considering this family"
+    }
+  ],
+  "figure_paths": [
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\uac_cadence_and_accounting.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\uac_five_targets_overview.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\readiness_dashboard.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\trend_hhs_care_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\rolling_stats_hhs_care_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\acf_pacf_hhs_care_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\change_points_hhs_care_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\distribution_hhs_care_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\trend_hhs_discharges.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\rolling_stats_hhs_discharges.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\acf_pacf_hhs_discharges.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\change_points_hhs_discharges.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\distribution_hhs_discharges.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\trend_cbp_custody_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\rolling_stats_cbp_custody_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\acf_pacf_cbp_custody_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\change_points_cbp_custody_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\distribution_cbp_custody_population.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\trend_cbp_transfers.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\rolling_stats_cbp_transfers.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\acf_pacf_cbp_transfers.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\change_points_cbp_transfers.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\distribution_cbp_transfers.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\trend_transfer_discharge_imbalance_proxy.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\rolling_stats_transfer_discharge_imbalance_proxy.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\acf_pacf_transfer_discharge_imbalance_proxy.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\change_points_transfer_discharge_imbalance_proxy.png",
+    "healthtwin-ai\\reports\\uac_forecast_lab\\figures\\distribution_transfer_discharge_imbalance_proxy.png"
+  ]
+}

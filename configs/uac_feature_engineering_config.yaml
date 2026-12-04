@@ -1,0 +1,39 @@
+# Official UAC Domain — Feature Engineering Config (Phase 0.2)
+# Observation-indexed windows (5 obs ~ 1 reporting week; 20 obs ~ 4 reporting weeks).
+
+paths:
+  processed_data_path: "data/uac_processed/uac_processed_latest.csv"
+  feature_store_dir: "data/uac_feature_store"
+  registry_dir: "reports/uac_feature_registry"
+  reports_dir: "reports/uac_feature_engineering"
+
+schema:
+  date_column: "date"
+  feature_input_columns:
+    - "hhs_care_population"
+    - "hhs_discharges"
+    - "cbp_custody_population"
+    - "cbp_transfers"
+    - "cbp_apprehensions"
+    - "transfer_discharge_imbalance_proxy"
+  target_columns:
+    - "hhs_care_population"
+    - "hhs_discharges"
+    - "cbp_custody_population"
+    - "cbp_transfers"
+    - "transfer_discharge_imbalance_proxy"
+
+generators:
+  lag_windows: [1, 2, 3, 5, 10, 20]
+  rolling_windows: [5, 10, 20]
+  rolling_stats: ["mean", "median", "std", "min", "max"]
+  ewma_spans: [5, 20]
+  trend_window: 10
+  momentum_window: 5
+  volatility_window: 10
+  rate_of_change_periods: [1, 5]
+  rolling_zscore_window: 10
+  difference_periods: [1, 5]
+
+pipeline_version: "0.2.0-uac"
+registry_version: "0.2.0-uac"

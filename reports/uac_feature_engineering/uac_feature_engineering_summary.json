@@ -1,0 +1,67 @@
+{
+  "run_id": "c57f1d835f95",
+  "generated_at_utc": "2026-12-04T09:51:16.538974+00:00",
+  "feature_store_version": "54f594bc1b-2026-12-04",
+  "feature_matrix_shape": [
+    720,
+    269
+  ],
+  "feature_count": 268,
+  "target_summaries": {
+    "hhs_care_population": {
+      "target_name": "hhs_care_population",
+      "aligned_rows": 720,
+      "complete_case_rows": 653,
+      "feature_count": 268,
+      "leakage_check_passed": true,
+      "date_min": "2023-01-12 00:00:00",
+      "date_max": "2025-12-21 00:00:00",
+      "target_mean": 6061.27,
+      "target_std": 2833.07
+    },
+    "hhs_discharges": {
+      "target_name": "hhs_discharges",
+      "aligned_rows": 720,
+      "complete_case_rows": 653,
+      "feature_count": 268,
+      "leakage_check_passed": true,
+      "date_min": "2023-01-12 00:00:00",
+      "date_max": "2025-12-21 00:00:00",
+      "target_mean": 173.41,
+      "target_std": 125.7
+    },
+    "cbp_custody_population": {
+      "target_name": "cbp_custody_population",
+      "aligned_rows": 720,
+      "complete_case_rows": 653,
+      "feature_count": 268,
+      "leakage_check_passed": true,
+      "date_min": "2023-01-12 00:00:00",
+      "date_max": "2025-12-21 00:00:00",
+      "target_mean": 171.49,
+      "target_std": 126.35
+    },
+    "cbp_transfers": {
+      "target_name": "cbp_transfers",
+      "aligned_rows": 720,
+      "complete_case_rows": 653,
+      "feature_count": 268,
+      "leakage_check_passed": true,
+      "date_min": "2023-01-12 00:00:00",
+      "date_max": "2025-12-21 00:00:00",
+      "target_mean": 128.67,
+      "target_std": 97.32
+    },
+    "transfer_discharge_imbalance_proxy": {
+      "target_name": "transfer_discharge_imbalance_proxy",
+      "aligned_rows": 720,
+      "complete_case_rows": 653,
+      "feature_count": 268,
+      "leakage_check_passed": true,
+      "date_min": "2023-01-12 00:00:00",
+      "date_max": "2025-12-21 00:00:00",
+      "target_mean": -44.74,
+      "target_std": 95.86
+    }
+  }
+}

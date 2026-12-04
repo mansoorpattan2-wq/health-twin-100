@@ -1,0 +1,56 @@
+# Official UAC Domain — Time-Series Research & Readiness Config (Phase 0.2)
+# Respects irregular 5-day Sun-Thu reporting cadence without calendar zero-filling or interpolation.
+
+paths:
+  processed_data_path: "data/uac_processed/uac_processed_latest.csv"
+  feature_store_dir: "data/uac_feature_store"
+  reports_dir: "reports/uac_forecast_lab"
+  figures_dir: "reports/uac_forecast_lab/figures"
+
+schema:
+  date_column: "date"
+  target_columns:
+    - "hhs_care_population"
+    - "hhs_discharges"
+    - "cbp_custody_population"
+    - "cbp_transfers"
+    - "transfer_discharge_imbalance_proxy"
+  upstream_driver_columns:
+    - "cbp_apprehensions"
+
+diagnostics:
+  # 5 observations ~ 1 Sun-Thu reporting week; we also test calendar-equivalent 7-step window explicitly
+  observation_seasonal_period: 5
+  calendar_seasonal_period: 7
+  max_acf_lags: 30
+  stationarity_alpha: 0.05
+  min_observations_for_stl: 21
+
+change_points:
+  method: "pelt"
+  penalty: 10.0
+  min_size: 10
+
+anomaly:
+  rolling_window: 10
+  rolling_zscore_threshold: 3.0
+  isolation_forest_contamination: 0.05
+  residual_zscore_threshold: 3.0
+  random_state: 42
+
+correlation:
+  high_correlation_threshold: 0.90
+  max_cross_lag_steps: 10
+
+readiness:
+  data_quality_weight: 0.15
+  historical_depth_weight: 0.10
+  trend_clarity_weight: 0.10
+  seasonality_strength_weight: 0.15
+  stationarity_weight: 0.15
+  missingness_weight: 0.15
+  feature_richness_weight: 0.10
+  operational_stability_weight: 0.10
+  min_acceptable_score: 0.65
+
+pipeline_version: "0.2.0-uac"

@@ -1,0 +1,33 @@
+# Official HHS Unaccompanied Alien Children (UAC) Program — Data Engineering Config (Phase 0.2)
+# Preserves legacy hospital configs intact while configuring UAC-specific paths, schema, and policies.
+
+paths:
+  raw_data_path: "../../HHS_Unaccompanied_Alien_Children_Program.csv"
+  processed_output_dir: "data/uac_processed"
+  reports_output_dir: "reports/uac_data_engineering"
+  log_dir: "logs"
+
+schema:
+  date_column: "Date"
+  canonical_date_column: "date"
+  duplicate_check_columns:
+    - "date"
+  sort_ascending: true
+  drop_completely_blank_rows: true
+
+cadence_policy:
+  # Official dataset is reported ~5 days/week (predominantly Sun-Thu; Fri/Sat usually absent).
+  # Missing calendar dates MUST NOT be zero-filled or blindly interpolated.
+  expected_reporting_pattern: "Sun-Thu (irregular 5-day reporting cadence with weekend/holiday gaps)"
+  missing_calendar_date_policy: "preserve_irregular_observations_with_gap_indicator"
+  zero_fill_missing_dates: false
+  blind_interpolation: false
+  forward_fill_variables: false
+
+validation:
+  allow_negative_counts: false
+  require_integer_counts: true
+  max_expected_gap_days: 10
+  warn_on_non_chronological_raw: true
+
+pipeline_version: "0.2.0-uac"

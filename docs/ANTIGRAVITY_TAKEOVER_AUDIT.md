@@ -1,8 +1,8 @@
 # HealthTwin AI — Antigravity Takeover Forensic Audit
 
-**Audit Date:** 2026-12-03 (Updated after Phase 0.1 Repair & Stabilization: 2026-12-04)  
+**Audit Date:** 2026-12-03 (Updated after Phase 0.1 Repair: 2026-12-04; Updated after Phase 0.2 UAC Domain Adaptation: 2026-12-04)  
 **Scope Transition:** Hospital-ward synthetic prototype (`admissions`, `discharges`, `transfers`, `occupancy_rate`) -> **Predictive Forecasting of Care Load & Placement Demand** on aggregated **U.S. HHS Unaccompanied Alien Children (UAC) Program** operational data.  
-**Rule Adherence:** Phase 0.1 stabilized existing infrastructure, security, preprocessing, alignment, model compatibility, and audit logging without starting UAC domain adaptation or modifying existing synthetic model/report artifacts.
+**Rule Adherence:** Phase 0.1 stabilized infrastructure/security/serving; Phase 0.2 completed official UAC dataset integration, UAC feature engineering, statistical research/readiness, Phase 0.3 benchmark preparation configs, and UAC backend API endpoints while preserving legacy synthetic tests in isolation and keeping benchmarking (Phase 0.3) and Streamlit dashboard (future phase) unexecuted.
 
 ---
 
@@ -16,10 +16,14 @@ The inherited repository (`healthtwin-ai/`) contains a Python modular monolith s
   3. Fixed `Preprocessor._handle_duplicates` to respect `duplicate_check_columns`, dropped `NaT` date rows cleanly, added `DataValidator._check_rate_bounds`, and flagged invalid negative/out-of-bounds values non-destructively.
   4. Replaced positional `iloc[:len(df)]` feature alignment in `ForecastBenchmarkPipeline` and `ExplainabilityPipeline` with date-keyed `align_features_and_target()`.
   5. Extended `BenchmarkModelRegistry` with `joblib` model persistence/loading and extended `ForecastGenerator` (plus Phase 6, 7, and 8 callers) to support baseline, classical (`ARIMA`, `SARIMA`, `ETS`), and ML (`LinearRegression`, `RandomForest`, `XGBoost`, `LightGBM`, `CatBoost`) models while refusing to fabricate predictions when `X_future` is missing.
-- **Verified Post-Repair Test Totals:** `195/195` passing in `tests/` + `34/34` passing in `backend/tests/` (**229/229 total passing**), plus FastAPI import & lifespan smoke check passing (`/api/v1/health` and `/api/v1/readiness`).
-- **Remaining Work Before/During UAC Integration:** UAC schema/metric mapping & configs (`_VALID_METRICS`, capacity/resource/scenario terminology), multi-target benchmarking, PDF reporting (`FR-9`), Streamlit dashboard (`dashboard/`, `FR-8`), and multi-tenant `facility_id` scoping.
+- **Phase 0.2 UAC Adaptation Completed (2026-12-04):** See [PHASE_0_2_IMPLEMENTATION_REPORT.md](file:///c:/Users/manso/Downloads/healthtwin-ai-phase1-through-8/healthtwin-ai/docs/PHASE_0_2_IMPLEMENTATION_REPORT.md).
+  1. Integrated `HHS_Unaccompanied_Alien_Children_Program.csv` (`1,170` raw rows, `450` blank rows audited, `720` populated Sun–Thu observations from `2023-01-12` to `2025-12-21`) in `src/uac/data_engineering.py` (`99.06%` quality score, zero interpolation/zero-fill).
+  2. Built `src/uac/feature_engineering.py` (`268` leakage-free features in Feature Store `54f594bc1b-2026-12-04`, aligned across all 5 UAC targets via `align_features_and_target`) and `src/uac/research.py` (`0.6978` composite readiness, per-target readiness `66.62%`–`73.29%`, `28` figures).
+  3. Adapted backend Clean Architecture under `/api/v1/uac/*` (`domain`, `quality`, `research`, `readiness`, `features`, `boundaries`, `history/{metric}`, `forecast/{target}`) with RBAC and audit logging (`status="pending_phase_0_3_benchmark"` before Phase 0.3 benchmarking).
+- **Verified Post-Phase 0.2 Test Totals:** `206/206` passing in `tests/` + `37/37` passing in `backend/tests/` (**243/243 total passing**), plus FastAPI import & lifespan smoke check passing (`/api/v1/health` and `/api/v1/readiness`).
+- **Remaining Work (Phase 0.3+):** Multi-target UAC walk-forward benchmarking & Optuna tuning (`configs/uac_benchmark_config.yaml`), UAC explainability/drift/interval calibration, UAC decision & scenario simulation calibration, PDF reporting (`FR-9`), and Streamlit dashboard (`dashboard/`, `FR-8`).
 
-**Go/No-Go Verdict for UAC Dataset Integration:** **GO for UAC Domain Adaptation & Integration (Phase 1+ UAC work)** — Phase 0.1 stabilization blockers are resolved and verified. Do not mix synthetic hospital metrics with official UAC results.
+**Go/No-Go Verdict for Phase 0.3 UAC Benchmarking:** **GO for Phase 0.3 Benchmarking & Champion Selection** — All Phase 0.2 data, feature, research, boundary, and API readiness gates are verified.
 
 ---
 

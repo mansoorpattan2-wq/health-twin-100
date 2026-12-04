@@ -1,6 +1,6 @@
 # HealthTwin AI — Implementation Status Checklist
 
-**Last Updated:** 2026-12-04 (Post Phase 0.1 Repair)  
+**Last Updated:** 2026-12-04 (Post Phase 0.2 UAC Domain Adaptation & Official Dataset Integration)  
 **Legend:**  
 - `[x]` Completed & verified in this audit  
 - `[~]` Implemented for synthetic hospital prototype — requires repair or UAC adaptation  
@@ -14,8 +14,8 @@
 - [x] Reproducible Python virtual environment created (`healthtwin-ai/.venv`, Python 3.14.3)
 - [x] Core ML dependencies (`requirements.txt`) installed and verified (`pip check` clean)
 - [x] Backend dependencies (`backend/requirements-backend.txt`) — `email-validator>=2.1` added & installed; `app.main` imports cleanly
-- [x] ML test suite (`tests/`) executed: **195/195 passing** (with writable `--basetemp`)
-- [x] Backend test suite (`backend/tests/`) executed: **34/34 passing** (dynamic root discovery in `backend/tests/conftest.py`)
+- [x] ML & UAC test suite (`tests/`) executed: **206/206 passing** (`195` core + `11` new UAC tests in `tests/uac/`)
+- [x] Backend & UAC API test suite (`backend/tests/`) executed: **37/37 passing** (`34` core + `3` new UAC API/RBAC tests in `backend/tests/test_uac_routes.py`)
 - [ ] `.env.example` template created
 - [ ] Reference design documents saved under `docs/` (`HealthTwin_AI_PRD_SRS.md`, `HealthTwin_AI_ML_Research_Blueprint.md`)
 
@@ -55,12 +55,13 @@
 
 ## 4. Official UAC Scope Readiness
 
-- [ ] Official HHS UAC dataset ingested and validated
-- [ ] UAC target metrics defined (children in HHS care, discharge/placement demand, CBP-to-HHS transfer vs. discharge imbalance, care-load pressure)
-- [ ] Phase 1–7 YAML configs adapted to UAC operational thresholds & staffing/shelter capacity rules
-- [ ] Multi-horizon UAC benchmarking executed across statistical and ML models
-- [ ] Empirical prediction-interval calibration check on UAC forecasts
-- [ ] UAC explainability, drift, decision intelligence, and scenario simulation verified
+- [x] Official HHS UAC dataset located (`C:\Users\manso\Downloads\HHS_Unaccompanied_Alien_Children_Program.csv`), ingested, validated, profiled, and quality-audited (`99.06%`, `450` blank rows audited, irregular ~5-day Sun–Thu cadence preserved without zero-fill/interpolation) — `src/uac/data_engineering.py`
+- [x] UAC target metrics defined (`hhs_care_population`, `hhs_discharges`, `cbp_custody_population`, `cbp_transfers`, `transfer_discharge_imbalance_proxy`) plus explicit accounting-proxy & non-clinical domain exclusions (`src/uac/domain.py`)
+- [x] Leakage-free UAC Feature Engineering (`268` features, Feature Store `54f594bc1b-2026-12-04`), date-keyed alignment verified across all 5 targets, and `ForecastLab` research/readiness (`0.6978`, `28` plots) completed (`src/uac/feature_engineering.py`, `src/uac/research.py`)
+- [x] Dedicated UAC YAML configs (`configs/uac_*.yaml`) & FastAPI UAC endpoints (`/api/v1/uac/*`, `backend/app/presentation/api/v1/uac_routes.py`) verified with RBAC and audit logging (no fabricated predictions before Phase 0.3)
+- [ ] Multi-horizon UAC benchmarking & champion selection across all 5 targets (Phase 0.3 — prepared in `configs/uac_benchmark_config.yaml`)
+- [ ] Empirical prediction-interval calibration check on UAC forecasts (Phase 0.3)
+- [ ] UAC explainability, drift, decision intelligence, and scenario simulation verified (Phase 0.3/0.4)
 
 ---
 
