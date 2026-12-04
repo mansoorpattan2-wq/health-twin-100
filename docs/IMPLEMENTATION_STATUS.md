@@ -1,6 +1,6 @@
 # HealthTwin AI — Implementation Status Checklist
 
-**Last Updated:** 2026-12-04 (Post Phase 0.5 Decision Intelligence & Scenario Simulation)  
+**Last Updated:** 2026-12-04 (Post Phase 0.6 Operational Intelligence Dashboard & Executive Reporting)  
 **Legend:**  
 - `[x]` Completed & verified in this audit  
 - `[~]` Implemented for synthetic hospital prototype — requires repair or UAC adaptation  
@@ -14,8 +14,8 @@
 - [x] Reproducible Python virtual environment created (`healthtwin-ai/.venv`, Python 3.14.3)
 - [x] Core ML dependencies (`requirements.txt`) installed and verified (`pip check` clean)
 - [x] Backend dependencies (`backend/requirements-backend.txt`) — `email-validator>=2.1` added & installed; `app.main` imports cleanly
-- [x] ML & UAC test suite (`tests/`) executed: **226/226 passing** (`195` core + `31` UAC tests in `tests/uac/`)
-- [x] Backend & UAC API test suite (`backend/tests/`) executed: **39/39 passing** (`34` core + `5` UAC Phase 0.2–0.5 API/DB/RBAC tests in `backend/tests/test_uac_routes.py`)
+- [x] ML, UAC, PDF & Dashboard test suite (`tests/`) executed: **237/237 passing** (`195` core + `42` UAC/PDF/Frontend tests in `tests/uac/`)
+- [x] Backend & UAC API test suite (`backend/tests/`) executed: **40/40 passing** (`34` core + `6` UAC Phase 0.2–0.6 API/DB/RBAC/PDF tests in `backend/tests/test_uac_routes.py`)
 - [ ] `.env.example` template created
 - [ ] Reference design documents saved under `docs/` (`HealthTwin_AI_PRD_SRS.md`, `HealthTwin_AI_ML_Research_Blueprint.md`)
 
@@ -35,8 +35,8 @@
 - [~] **FR-5 Explainability & Drift (ExplainX AI):** Global/local/interaction/sensitivity/counterfactual SHAP + PSI drift + Trust + Responsible AI implemented; ethical framing & target metric need UAC alignment.
 - [~] **FR-6 Scenario Simulation (Digital Twin):** 10 templates + `DigitalTwinSimulationEngine` + cost/impact/comparison/optimizer/uncertainty/timeline/policy; templates & cost unit assumptions are hospital-themed (`flu_season`, `nurse_delta`, `bed_capacity_delta`).
 - [~] **FR-7 Recommendation & Policy Engines:** Evidence-linked rules & governance policies implemented; thresholds/actions/capacity formulas need UAC calibration.
-- [ ] **FR-8 Dashboard (Streamlit):** `dashboard/` directory and all 8 Streamlit screens are **missing**.
-- [ ] **FR-9 PDF Reporting:** Only Markdown + JSON reports exist; **no PDF generator** (WeasyPrint/ReportLab) or PDF API endpoint exists.
+- [x] **FR-8 Dashboard (Streamlit):** `dashboard/` (`app.py`, `api_client.py`, `auth.py`, `theme.py`, `components.py`, all 8 interactive views under `dashboard/views/`) implemented & verified via headless Chrome + `AppTest`.
+- [x] **FR-9 PDF Reporting:** `src/uac/pdf_reporting.py` (`ReportLab 5.1.3`) + `GET /api/v1/uac/reports/pdf` supporting 6 institutional PDF templates implemented & verified (`187,914` bytes executive PDF).
 - [x] **FR-10 Authentication & RBAC:** JWT + bcrypt + role hierarchy enforced; public `/auth/register` restricted to `viewer` only (`403` on privilege escalation).
 - [x] **FR-11 Audit Logging:** `AuditLogModel` (`audit_logs`) persisted for auth, user-management, forecast, simulation, and report endpoints without storing secrets/tokens; admin `GET /api/v1/audit-logs` added.
 - [~] **FR-12 Model Registry & MLflow:** `BenchmarkModelRegistry` now supports `joblib` artifact persistence/loading (`save_model`, `load_model`, `load_latest_model`); `mlruns/`/`mlflow.db` not yet populated from a live UAC run.
@@ -64,7 +64,8 @@
 - [x] UAC multi-horizon forecast serving (`UACForecastServer`, `ForecastGenerator.generate_uac`, `forecast_integration.py`, `/api/v1/uac/forecast/{target}`, `/uac/champions`, `/uac/benchmarks`) verified with RBAC and audit logging
 - [x] UAC ExplainX (`src/uac/explainx.py`), Composite Reliability (`src/uac/reliability.py`), Interval Audit, Residual Diagnostics, Multi-Signal Drift (`20` alerts), Regime Shifts, and `s=5` Alignment (`539/715 = 75.38%`) verified across all `35` champions (`reports/uac_explainability/`, `13` figures, `uac_dashboard_contracts.json`, and `7` FastAPI endpoints under `/api/v1/uac/*`) (Phase 0.4)
 - [x] UAC Decision Intelligence (`src/uac/decision_intelligence.py`: `105` signals, `80` review recommendations), What-If Scenario Simulation (`src/uac/scenario_simulation.py`: `7` scenario types, no silent clamping, signed proxy preservation), `uac_scenarios` DB persistence, `8` future dashboard contracts, `8` charts (`reports/uac_decision_engine/`), and `7` FastAPI endpoints under `/api/v1/uac/*` verified (Phase 0.5)
-- [ ] Streamlit interactive dashboard UI & executive PDF report generation (Phase 0.6+)
+- [x] Streamlit 8-screen Operational Intelligence Dashboard (`dashboard/`) + Executive PDF Reporting (`src/uac/pdf_reporting.py`, `GET /api/v1/uac/reports/pdf`) + Playwright Chrome visual review (`reports/phase_0_6/ui_review/`, `0` console/runtime errors) verified (Phase 0.6)
+- [ ] Dockerfiles, CI/CD, and production cloud deployment hardening (Phase 0.7+)
 
 ---
 

@@ -376,3 +376,38 @@ def test_uac_phase05_decision_insights_scenarios_db_and_rbac_routes(client, admi
     audits = client.get("/api/v1/audit-logs", headers=admin_headers).json()
     assert any(a["action"].startswith(f"uac.scenario.create:{s1['scenario_id']}") for a in audits)
     assert any(a["action"].startswith(f"uac.scenario.compare:{cdata['comparison_id']}") for a in audits)
+
+
+def test_uac_phase06_executive_pdf_report_endpoint_and_audit(client, admin_headers, viewer_headers):
+    # Unauthenticated PDF request rejected
+    assert client.get("/api/v1/uac/reports/pdf").status_code == 401
+
+    # Viewer allowed to download Executive PDF report
+    r_exec = client.get("/api/v1/uac/reports/pdf?report_type=executive&horizon_key=cal_7d", headers=viewer_headers)
+    assert r_exec.status_code == 200
+    assert r_exec.headers["content-type"] == "application/pdf"
+    assert r_exec.content.startswith(b"%PDF-1.")
+    assert len(r_exec.content) > 5000
+
+    # Target focus PDF filtered cleanly
+    r_tgt = client.get(
+        "/api/v1/uac/reports/pdf?report_type=target_focus&target=hhs_discharges&date_start=2025-01-01&date_end=2025-12-31",
+        headers=viewer_headers,
+    )
+    assert r_tgt.status_code == 200
+    assert r_tgt.content.startswith(b"%PDF-1.")
+
+    # Invalid target or report_type rejected cleanly
+    assert (
+        client.get("/api/v1/uac/reports/pdf?report_type=target_focus&target=invalid_metric", headers=viewer_headers).status_code
+        == 400
+    )
+    assert (
+        client.get("/api/v1/uac/reports/pdf?report_type=nonexistent_tpl", headers=viewer_headers).status_code
+        == 422
+    )
+
+    # Audit trail records PDF generation without secrets
+    audits = client.get("/api/v1/audit-logs", headers=admin_headers).json()
+    assert any(a["action"] == "uac.reports.pdf:executive:all" for a in audits)
+    assert any(a["action"] == "uac.reports.pdf:target_focus:hhs_discharges" for a in audits)

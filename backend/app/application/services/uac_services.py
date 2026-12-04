@@ -396,3 +396,39 @@ class UACDomainService:
                 spec = ScenarioRequestSpec(**rq)
                 loaded.append(sim.run_scenario(spec, created_by=created_by))
         return sim.compare_scenarios(loaded)
+
+    def generate_pdf_report(
+        self,
+        report_type: str = "executive",
+        target: str | None = None,
+        horizon_key: str = "cal_7d",
+        date_start: str | None = None,
+        date_end: str | None = None,
+        scenario_repo: Any = None,
+        generated_by: str | None = None,
+    ) -> bytes:
+        if target is not None:
+            self._validate_target(target)
+        from src.uac.pdf_reporting import UACPDFReportGenerator
+
+        saved_scenarios = None
+        if scenario_repo is not None and report_type in {"executive", "scenario_comparison"}:
+            summaries = scenario_repo.list_scenarios(limit=10, target=target)
+            if summaries:
+                saved_scenarios = [
+                    full
+                    for s in summaries
+                    for full in [scenario_repo.get_by_scenario_id(s["scenario_id"])]
+                    if full is not None
+                ]
+
+        gen = UACPDFReportGenerator(self.repo.root)
+        return gen.generate_pdf_bytes(
+            report_type=report_type,
+            target=target,
+            horizon_key=horizon_key,
+            date_start=date_start,
+            date_end=date_end,
+            scenarios=saved_scenarios,
+            generated_by=generated_by,
+        )

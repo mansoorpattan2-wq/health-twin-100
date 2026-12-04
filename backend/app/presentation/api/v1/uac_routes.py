@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from sqlalchemy.orm import Session
 
 from app.application.services.audit_service import AuditService
@@ -421,3 +421,55 @@ def get_uac_scenario(
         return svc.get_scenario(scenario_id=scenario_id, scenario_repo=repo)
     except KeyError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from exc
+
+
+# ------------------------------------------------------------------
+# Phase 0.6: Executive & Operational PDF Reporting
+# ------------------------------------------------------------------
+
+
+@router.get("/reports/pdf")
+def download_uac_pdf_report(
+    request: Request,
+    report_type: str = Query(
+        "executive",
+        pattern="^(executive|forecast_summary|reliability|drift_regime|scenario_comparison|target_focus)$",
+    ),
+    target: str | None = Query(None),
+    horizon_key: str = Query("cal_7d"),
+    date_start: str | None = Query(None),
+    date_end: str | None = Query(None),
+    user: User = Depends(require_role(UserRole.VIEWER)),
+    svc: UACDomainService = Depends(_uac_service),
+    db: Session = Depends(get_db),
+    audit: AuditService = Depends(get_audit_service),
+):
+    repo = SqlAlchemyUACScenarioRepository(db)
+    try:
+        pdf_bytes = svc.generate_pdf_report(
+            report_type=report_type,
+            target=target,
+            horizon_key=horizon_key,
+            date_start=date_start,
+            date_end=date_end,
+            scenario_repo=repo,
+            generated_by=user.email,
+        )
+    except ValueError as exc:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Required UAC reporting artifacts unavailable.") from exc
+
+    audit.log_event(
+        user_email=user.email,
+        action=f"uac.reports.pdf:{report_type}:{target or 'all'}",
+        endpoint=str(request.url.path),
+        status_code=status.HTTP_200_OK,
+        request_id=getattr(request.state, "request_id", None),
+    )
+    fname = f"healthtwin_uac_{report_type}_{target or 'all'}.pdf"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
