@@ -51,15 +51,17 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         h_label = st.selectbox("Forecast Horizon", h_labels, index=idx_h)
         st.session_state["selected_horizon_label"] = h_label
     with c3:
-        hist_limit = st.slider("Historical Window (obs)", min_value=30, max_value=360, value=90, step=15)
+        hist_limit = st.slider("Historical Window (obs)", min_value=20, max_value=360, value=45, step=15)
 
     hk, ht, hv = parse_horizon_label(h_label)
     is_signed = target == "transfer_discharge_imbalance_proxy"
+    b1, b2 = st.columns(2)
     clamp_display = False
     if not is_signed:
-        clamp_display = st.checkbox("Apply non-negative display lower bound (>= 0) on chart", value=True)
+        clamp_display = b1.checkbox("Apply non-negative display lower bound (>= 0) on chart", value=True)
     else:
-        st.caption("Signed target (`transfer_discharge_imbalance_proxy`): negative bounds preserved unclipped.")
+        b1.caption("Signed target (`transfer_discharge_imbalance_proxy`): negative bounds preserved unclipped.")
+    show_95 = b2.checkbox("Show wide 95% conformal band overlay", value=False)
 
     tok = _tok_key(cli)
     with st.spinner("Fetching persisted forecast & interval trace..."):
@@ -148,6 +150,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             fc_pt,
             TARGET_DISPLAY_NAMES[target],
             use_non_neg_display=clamp_display,
+            show_95_band=show_95,
         ),
         use_container_width=True,
     )

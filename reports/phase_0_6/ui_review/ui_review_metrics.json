@@ -1,52 +1,52 @@
 {
-  "captured_at_utc": "2026-12-04T15:09:02Z",
+  "captured_at_utc": "2026-12-04T18:15:46Z",
   "screens_verified": 9,
   "console_error_count": 0,
   "console_errors": [],
   "latencies": [
     {
       "screen": "00_login_screen",
-      "load_ms": 3446.6,
+      "load_ms": 4571.4,
       "errors": 0
     },
     {
       "screen": "01_executive_overview_2d",
-      "load_ms": 14112.3,
+      "load_ms": 6001.7,
       "errors": 0
     },
     {
       "screen": "02_forecast_explorer",
-      "load_ms": 5225.1,
+      "load_ms": 2812.2,
       "errors": 0
     },
     {
       "screen": "03_explainx",
-      "load_ms": 7195.8,
+      "load_ms": 4288.2,
       "errors": 0
     },
     {
       "screen": "04_reliability_intelligence",
-      "load_ms": 6197.7,
+      "load_ms": 2482.8,
       "errors": 0
     },
     {
       "screen": "05_drift_regime_monitoring",
-      "load_ms": 4015.0,
+      "load_ms": 2298.8,
       "errors": 0
     },
     {
       "screen": "06_scenario_simulator",
-      "load_ms": 9745.0,
+      "load_ms": 7853.2,
       "errors": 0
     },
     {
       "screen": "07_decision_intelligence",
-      "load_ms": 2487.7,
+      "load_ms": 3614.7,
       "errors": 0
     },
     {
       "screen": "08_reports_and_admin",
-      "load_ms": 12816.0,
+      "load_ms": 17221.4,
       "errors": 0
     }
   ]

@@ -117,22 +117,35 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                 {
                     "Horizon": h["horizon_key"],
                     "Champion": h["champion_model"],
-                    "Rel. Ind. (0-100)": h["reliability_indicator"],
+                    "Rel. Ind. (0-100)": round(float(h["reliability_indicator"]), 1),
                     "Band": h["reliability_band"],
-                    "Full MAE": km.get("full_mae"),
-                    "RMSE": km.get("full_rmse"),
-                    "WAPE": round(cm.get("wape"), 4) if cm.get("wape") is not None else None,
-                    "sMAPE": km.get("full_smape"),
-                    "Bias": km.get("full_bias"),
-                    "Fold CV": round(cm.get("prediction_stability_cv"), 4) if cm.get("prediction_stability_cv") is not None else None,
-                    "Locked 2025 MAE": km.get("locked_2025_mae"),
-                    "80% Cov": c80.get("empirical_coverage"),
-                    "95% Cov": c95.get("empirical_coverage"),
-                    "Avg Width 80%": c80.get("average_width"),
-                    "Cal / Eval n": f"{c80.get('calibration_sample_size')} / {c80.get('evaluated_sample_size')}",
+                    "Full MAE": round(float(km["full_mae"]), 2) if km.get("full_mae") is not None else None,
+                    "RMSE": round(float(km["full_rmse"]), 2) if km.get("full_rmse") is not None else None,
+                    "WAPE": round(float(cm["wape"]), 3) if cm.get("wape") is not None else None,
+                    "sMAPE": round(float(km["full_smape"]), 2) if km.get("full_smape") is not None else None,
+                    "Bias": round(float(km["full_bias"]), 2) if km.get("full_bias") is not None else None,
+                    "Fold CV": round(float(cm["prediction_stability_cv"]), 3) if cm.get("prediction_stability_cv") is not None else None,
+                    "2025 MAE": round(float(km["locked_2025_mae"]), 2) if km.get("locked_2025_mae") is not None else None,
+                    "80% Cov": f"{c80['empirical_coverage']:.1%}" if c80.get("empirical_coverage") is not None else None,
+                    "95% Cov": f"{c95['empirical_coverage']:.1%}" if c95.get("empirical_coverage") is not None else None,
+                    "Width 80%": round(float(c80["average_width"]), 1) if c80.get("average_width") is not None else None,
+                    "Cal / Eval": f"{c80.get('calibration_sample_size')} / {c80.get('evaluated_sample_size')}",
                 }
             )
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(
+            pd.DataFrame(rows),
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "Rel. Ind. (0-100)": st.column_config.ProgressColumn(
+                    "Rel. Ind. (0-100)",
+                    help="Operational composite index (NOT a probability)",
+                    min_value=0,
+                    max_value=100,
+                    format="%.1f",
+                )
+            },
+        )
 
     # 13-Model Benchmark Comparison for selected target & horizon
     rank_list = (

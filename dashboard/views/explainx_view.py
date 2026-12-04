@@ -8,6 +8,7 @@ import streamlit as st
 
 from dashboard.api_client import APIClientError, HealthTwinAPIClient
 from dashboard.components import (
+    EXPLAIN_METHOD_LABELS,
     HORIZON_OPTIONS,
     TARGET_DISPLAY_NAMES,
     parse_horizon_label,
@@ -86,13 +87,14 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         return
 
     method = explain_payload.get("explanation_method", "unknown")
+    method_pretty = EXPLAIN_METHOD_LABELS.get(method, method)
     shap_ok = bool(explain_payload.get("shap_applicable"))
     recon = explain_payload.get("consistency_check") or {}
 
     st.markdown(
         f"""
         <div class="ht-surface-card">
-          <div style="display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
             <div>
               <div class="ht-card-label">Champion Model</div>
               <div class="ht-kpi-value" style="font-size:1.25rem;">{explain_payload.get('champion_model')}</div>
@@ -100,12 +102,12 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             </div>
             <div>
               <div class="ht-card-label">Explanation Method</div>
-              <div class="ht-kpi-value" style="font-size:1.0rem;">{method}</div>
+              <div class="ht-kpi-value" style="font-size:1.05rem;color:#20C6D2;">{method_pretty}</div>
               <div class="ht-kpi-sub">SHAP Applicable: <strong>{'YES' if shap_ok else 'NO (Model-Native)'}</strong></div>
             </div>
             <div>
-              <div class="ht-card-label">Reference -> Explained</div>
-              <div class="ht-kpi-value" style="font-size:1.2rem;">{explain_payload.get('baseline_reference_prediction')} -> {explain_payload.get('explained_prediction')}</div>
+              <div class="ht-card-label">Reference &rarr; Explained</div>
+              <div class="ht-kpi-value" style="font-size:1.2rem;">{explain_payload.get('baseline_reference_prediction')} &rarr; {explain_payload.get('explained_prediction')}</div>
               <div class="ht-kpi-sub">{explain_payload.get('output_transformation_note') or 'Direct mapping'}</div>
             </div>
             <div>

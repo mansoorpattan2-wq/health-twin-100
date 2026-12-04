@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 from app.domain.uac import VALID_UAC_METRICS, VALID_UAC_TARGETS, build_uac_domain_metadata
 from app.infrastructure.integrations.uac_integration import UACArtifactRepository
 from src.uac.domain import UAC_METRICS
+
+_INSIGHTS_CACHE: dict[tuple[str, str, float], dict[str, Any]] = {}
+_FORECAST_CACHE: dict[tuple[str, str, str, float, float], dict[str, Any]] = {}
 
 
 class UACDomainService:
@@ -68,6 +73,15 @@ class UACDomainService:
             )
         from src.uac.serving import UACForecastServer
 
+        h_key = UACForecastServer.resolve_horizon_key(horizon_type, int(horizon))
+        csv_p = Path(self.repo.root) / "data/uac_processed/uac_processed_latest.csv"
+        idx_p = Path(self.repo.root) / f"data/uac_model_registry/champion_{target}__{h_key}.json"
+        csv_mt = csv_p.stat().st_mtime if csv_p.exists() else -1.0
+        idx_mt = idx_p.stat().st_mtime if idx_p.exists() else -1.0
+        ck = (str(self.repo.root), target, h_key, csv_mt, idx_mt)
+        if ck in _FORECAST_CACHE:
+            return dict(_FORECAST_CACHE[ck])
+
         server = UACForecastServer(self.repo.root)
         served = server.forecast(target=target, horizon_type=horizon_type, horizon_value=horizon)
         payload = served.to_public_dict()
@@ -90,7 +104,8 @@ class UACDomainService:
             if served.status == "ready" and served.point_forecast is not None
             else []
         )
-        return payload
+        _FORECAST_CACHE[ck] = payload
+        return dict(payload)
 
     def list_champions(self) -> dict[str, Any]:
         from src.uac.serving import UACForecastServer
@@ -286,10 +301,35 @@ class UACDomainService:
         horizon: int = 1,
         horizon_type: str = "obs",
     ) -> dict[str, Any]:
+        from src.uac.serving import UACForecastServer
+
+        h_key = UACForecastServer.resolve_horizon_key(horizon_type, int(horizon))
+        root_p = Path(self.repo.root)
+        summary_p = root_p / "reports/uac_decision_engine/uac_decision_insights_summary.json"
+        csv_p = root_p / "data/uac_processed/uac_processed_latest.csv"
+        mtime_sig = (summary_p.stat().st_mtime if summary_p.exists() else 0.0) + (
+            csv_p.stat().st_mtime if csv_p.exists() else 0.0
+        )
+        ck = (str(root_p), h_key, mtime_sig)
+        if ck in _INSIGHTS_CACHE:
+            return _INSIGHTS_CACHE[ck]
+
+        if summary_p.exists():
+            try:
+                raw_sum = json.loads(summary_p.read_text(encoding="utf-8"))
+                h_digest = (raw_sum.get("horizons") or {}).get(h_key)
+                if h_digest and len(h_digest.get("targets") or {}) == len(VALID_UAC_TARGETS):
+                    _INSIGHTS_CACHE[ck] = h_digest
+                    return h_digest
+            except Exception:
+                pass
+
         from src.uac.decision_intelligence import UACDecisionIntelligenceEngine
 
         engine = UACDecisionIntelligenceEngine(self.repo.root)
-        return engine.build_all_insights(horizon_type=horizon_type, horizon_value=horizon)
+        computed = engine.build_all_insights(horizon_type=horizon_type, horizon_value=horizon)
+        _INSIGHTS_CACHE[ck] = computed
+        return computed
 
     def get_target_decision_insights(
         self,
@@ -298,6 +338,10 @@ class UACDomainService:
         horizon_type: str = "obs",
     ) -> dict[str, Any]:
         self._validate_target(target)
+        all_h = self.get_decision_insights(horizon=horizon, horizon_type=horizon_type)
+        t_data = (all_h.get("targets") or {}).get(target)
+        if t_data is not None:
+            return t_data
         from src.uac.decision_intelligence import UACDecisionIntelligenceEngine
 
         engine = UACDecisionIntelligenceEngine(self.repo.root)
