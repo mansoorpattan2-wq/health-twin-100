@@ -1,6 +1,6 @@
 # HealthTwin AI — Implementation Status Checklist
 
-**Last Updated:** 2026-12-04 (Post Phase 0.4 ExplainX & Forecast Reliability)  
+**Last Updated:** 2026-12-04 (Post Phase 0.5 Decision Intelligence & Scenario Simulation)  
 **Legend:**  
 - `[x]` Completed & verified in this audit  
 - `[~]` Implemented for synthetic hospital prototype — requires repair or UAC adaptation  
@@ -14,8 +14,8 @@
 - [x] Reproducible Python virtual environment created (`healthtwin-ai/.venv`, Python 3.14.3)
 - [x] Core ML dependencies (`requirements.txt`) installed and verified (`pip check` clean)
 - [x] Backend dependencies (`backend/requirements-backend.txt`) — `email-validator>=2.1` added & installed; `app.main` imports cleanly
-- [x] ML & UAC test suite (`tests/`) executed: **221/221 passing** (`195` core + `26` UAC tests in `tests/uac/`)
-- [x] Backend & UAC API test suite (`backend/tests/`) executed: **38/38 passing** (`34` core + `4` UAC Phase 0.2–0.4 API/RBAC/ExplainX tests in `backend/tests/test_uac_routes.py`)
+- [x] ML & UAC test suite (`tests/`) executed: **226/226 passing** (`195` core + `31` UAC tests in `tests/uac/`)
+- [x] Backend & UAC API test suite (`backend/tests/`) executed: **39/39 passing** (`34` core + `5` UAC Phase 0.2–0.5 API/DB/RBAC tests in `backend/tests/test_uac_routes.py`)
 - [ ] `.env.example` template created
 - [ ] Reference design documents saved under `docs/` (`HealthTwin_AI_PRD_SRS.md`, `HealthTwin_AI_ML_Research_Blueprint.md`)
 
@@ -47,7 +47,7 @@
 
 - [x] Domain / Application / Infrastructure / Presentation layer boundaries preserved
 - [x] FastAPI application startup (`uvicorn app.main:app` / `TestClient` lifespan): `/api/v1/health` and `/api/v1/readiness` verified `200 OK`
-- [~] Database schema (`backend/app/infrastructure/database/models.py`) — 2 of 14 PRD tables implemented (`users`, `audit_logs` on SQLite); missing `facilities`, `raw_data_records`, `feature_store`, `models`, `experiments`, `forecasts`, `predictions`, `explanations`, `scenarios`, `recommendations`, `reports`, `settings`
+- [~] Database schema (`backend/app/infrastructure/database/models.py`) — `users`, `audit_logs`, and `uac_scenarios` persisted on unified SQLite DB via `init_db()`
 - [~] Backend ML integration (`forecast_integration.py`, `simulation_integration.py`, `diagnostics_loader.py`) — `os.chdir()` removed from `simulation_integration.py`, `BenchmarkModelRegistry` integrated in `forecast_integration.py`; `_VALID_METRICS` still hardcoded to hospital columns pending UAC adaptation
 - [ ] Multi-tenant `facility_id` scoping across auth, DB, pipelines, and API routes
 
@@ -63,7 +63,8 @@
 - [x] Empirical prediction-interval calibration check on UAC forecasts (`80%` & `95%` rolling OOS conformal, empirical signed quantile, and native parametric comparisons) — `src/uac/calibration.py`
 - [x] UAC multi-horizon forecast serving (`UACForecastServer`, `ForecastGenerator.generate_uac`, `forecast_integration.py`, `/api/v1/uac/forecast/{target}`, `/uac/champions`, `/uac/benchmarks`) verified with RBAC and audit logging
 - [x] UAC ExplainX (`src/uac/explainx.py`), Composite Reliability (`src/uac/reliability.py`), Interval Audit, Residual Diagnostics, Multi-Signal Drift (`20` alerts), Regime Shifts, and `s=5` Alignment (`539/715 = 75.38%`) verified across all `35` champions (`reports/uac_explainability/`, `13` figures, `uac_dashboard_contracts.json`, and `7` FastAPI endpoints under `/api/v1/uac/*`) (Phase 0.4)
-- [ ] UAC decision intelligence, scenario simulation, PDF reporting, and Streamlit dashboard UI (Phase 0.5+)
+- [x] UAC Decision Intelligence (`src/uac/decision_intelligence.py`: `105` signals, `80` review recommendations), What-If Scenario Simulation (`src/uac/scenario_simulation.py`: `7` scenario types, no silent clamping, signed proxy preservation), `uac_scenarios` DB persistence, `8` future dashboard contracts, `8` charts (`reports/uac_decision_engine/`), and `7` FastAPI endpoints under `/api/v1/uac/*` verified (Phase 0.5)
+- [ ] Streamlit interactive dashboard UI & executive PDF report generation (Phase 0.6+)
 
 ---
 

@@ -1,0 +1,456 @@
+{
+  "schema_version": "0.5.0-uac-decision-contracts",
+  "generated_at_utc": "2026-12-04T13:28:27.234195+00:00",
+  "contracts": {
+    "1_executive_decision_summary": {
+      "schema": "UACDecisionSummaryResponse",
+      "field_descriptions": {
+        "horizon_key": "Active benchmark horizon key (e.g. cal_7d).",
+        "signal_counts_by_severity": "Counts of detected operational signals by INFO/WATCH/WARNING/CRITICAL.",
+        "targets": "Per-target latest observation, point forecast, interval bounds, and reliability indicator."
+      },
+      "data_types": {
+        "horizon_key": "string",
+        "signal_counts_by_severity": "dict[string, int]",
+        "targets": "dict[string, object]"
+      },
+      "missing_data_behavior": "Missing forecast artifacts mark target status='unavailable'; zero synthetic interpolation.",
+      "provenance": {
+        "source_endpoint": "GET /api/v1/uac/decision-summary",
+        "pipeline_version": "0.5.0-uac-decision"
+      },
+      "validation_rules": [
+        "horizon_type in {'obs','cal'}",
+        "horizon_value in valid Phase 0.3 set"
+      ],
+      "example_response": {
+        "horizon_key": "cal_7d",
+        "signal_counts_by_severity": {
+          "INFO": 3,
+          "WATCH": 2,
+          "WARNING": 10,
+          "CRITICAL": 0
+        },
+        "total_signals": 15,
+        "total_recommendations": 13
+      }
+    },
+    "2_forecast_interpretation": {
+      "schema": "UACForecastInterpretation",
+      "field_descriptions": {
+        "output_type": "Distinguishes persisted_champion_forecast from hypothetical outputs.",
+        "forecast_summary": "Direction, absolute & relative delta vs latest observation and trailing 20-obs mean.",
+        "uncertainty_context": "Reliability indicator (non-probability), raw vs non-negative constrained intervals."
+      },
+      "data_types": {
+        "output_type": "string",
+        "forecast_summary": "object",
+        "uncertainty_context": "object"
+      },
+      "missing_data_behavior": "Explicitly returns status='unavailable' and omits fabricated bounds.",
+      "provenance": {
+        "champion_model": "sarima",
+        "model_version": "0.3.0-uac-5894cb98d90f",
+        "dataset_version": "05b17fc34ffe895b",
+        "feature_version": "54f594bc1b-2026-12-04"
+      },
+      "validation_rules": [
+        "target in official 5 UAC targets",
+        "no silent horizon substitution"
+      ],
+      "example_response": {
+        "target": "hhs_care_population",
+        "horizon_key": "cal_7d",
+        "output_type": "persisted_champion_forecast",
+        "forecast_summary": {
+          "origin_timestamp": "2025-12-21",
+          "expected_observation_timestamp": "2025-12-28",
+          "horizon_obs": 5,
+          "horizon_cal_days": 7,
+          "point_forecast": 2491.9143,
+          "forecast_direction": "stable",
+          "change_from_latest_observed": 7.9143,
+          "pct_change_from_latest_observed": 0.32,
+          "change_from_trailing_20obs_mean": 61.7143,
+          "pct_change_from_trailing_20obs_mean": 2.54,
+          "z_score_vs_2025_regime": -0.061,
+          "data_freshness": {
+            "origin_matches_latest_observation": true,
+            "latest_observed_date": "2025-12-21"
+          }
+        }
+      }
+    },
+    "3_operational_signal_monitoring": {
+      "schema": "list[OperationalSignal]",
+      "field_descriptions": {
+        "signal_id": "Deterministic signal identifier.",
+        "signal_category": "Directional, activity, uncertainty, deviation, or degradation category.",
+        "severity": "INFO | WATCH | WARNING | CRITICAL.",
+        "detection_rule": "Explicit threshold expression."
+      },
+      "data_types": {
+        "observed_value": "float",
+        "forecast_value": "float",
+        "severity": "string"
+      },
+      "missing_data_behavior": "If forecast is unavailable, signals list returns empty [] cleanly.",
+      "provenance": {
+        "source_endpoint": "GET /api/v1/uac/decision-insights/{target}"
+      },
+      "validation_rules": [
+        "Non-causal language mandatory on all recommended_review_action strings."
+      ],
+      "example_response": [
+        {
+          "signal_id": "sig_hhs_care_population_cal_7d_direction",
+          "target": "hhs_care_population",
+          "horizon_key": "cal_7d",
+          "signal_category": "increasing_hhs_care_population",
+          "severity": "INFO",
+          "observed_value": 2484.0,
+          "forecast_value": 2491.91,
+          "historical_baseline": {
+            "latest_observed_value": 2484.0,
+            "latest_observed_date": "2025-12-21",
+            "trailing_20_obs_mean": 2430.2,
+            "regime_2025_mean": 2542.8368
+          },
+          "detection_rule": "|pct_change_from_latest| >= 1.5% (WATCH) / 4.0% (WARNING)",
+          "evidence": "Projected HHS care change +7.91 (+0.32%) from 2484.0 -> 2491.9.",
+          "timestamp": "2026-12-04T13:28:23.755205+00:00",
+          "recommended_review_action": "Routine monitoring; projected care population stays close to latest observed level."
+        },
+        {
+          "signal_id": "sig_hhs_care_population_cal_7d_uncertainty",
+          "target": "hhs_care_population",
+          "horizon_key": "cal_7d",
+          "signal_category": "significant_forecast_uncertainty",
+          "severity": "WATCH",
+          "observed_value": 2484.0,
+          "forecast_value": 2491.91,
+          "historical_baseline": {
+            "latest_observed_value": 2484.0,
+            "latest_observed_date": "2025-12-21",
+            "trailing_20_obs_mean": 2430.2,
+            "regime_2025_mean": 2542.8368
+          },
+          "detection_rule": "relative_width_80 >= 0.3 or evaluated_sample_size < 15",
+          "evidence": "80% conformal width=523.6404 (relative_width=0.2101), calibrated over n_eval=9 OOS origins.",
+          "timestamp": "2026-12-04T13:28:23.755205+00:00",
+          "recommended_review_action": "Communicate full prediction interval bounds rather than point estimate alone."
+        }
+      ]
+    },
+    "4_scenario_simulator": {
+      "schema": "UACScenarioResponse",
+      "field_descriptions": {
+        "output_type": "Strictly 'hypothetical_scenario_arithmetic' (is_actual_forecast=False).",
+        "assumptions": "Validated percentage or absolute adjustment inputs.",
+        "hypothetical_output": "Adjusted indicator, delta, calculation formula, limitations."
+      },
+      "data_types": {
+        "scenario_id": "string",
+        "is_actual_forecast": "bool",
+        "adjusted_indicator": "float"
+      },
+      "missing_data_behavior": "Rejects execution with HTTP 404/422 if baseline champion forecast is unavailable.",
+      "provenance": {
+        "cbp_transfers": {
+          "champion_model": "lightgbm",
+          "model_version": "0.3.0-uac-2a184bd5a881",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        },
+        "hhs_discharges": {
+          "champion_model": "catboost",
+          "model_version": "0.3.0-uac-8bfddb21a444",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        },
+        "transfer_discharge_imbalance_proxy": {
+          "champion_model": "moving_average",
+          "model_version": "0.3.0-uac-6841713b85ac",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        }
+      },
+      "validation_rules": [
+        "adjustment_percentage in [-95.0, 500.0]",
+        "Never silently clamp user input",
+        "Reject negative hypothetical counts on non-negative targets"
+      ],
+      "example_response": {
+        "scenario_id": "scn_8b78162e5a3b",
+        "scenario_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "is_actual_forecast": false,
+        "hypothetical_output": {
+          "adjusted_cbp_transfers": 10.0594,
+          "adjusted_hhs_discharges": 14.807,
+          "adjusted_indicator": -4.7476,
+          "absolute_difference": 5.7137,
+          "percentage_difference": 54.6175,
+          "signed_negative_allowed": true,
+          "component_deltas": {
+            "cbp_transfers_diff": 2.0119,
+            "cbp_transfers_pct": 25.0,
+            "hhs_discharges_diff": -3.7018,
+            "hhs_discharges_pct": -20.0
+          }
+        }
+      }
+    },
+    "5_scenario_comparison": {
+      "schema": "UACScenarioComparisonResponse",
+      "field_descriptions": {
+        "baseline_vs_scenario": "Each scenario diff relative to persisted forecast baseline.",
+        "scenario_to_scenario_comparison": "Pairwise deltas across matching target/horizon scenarios.",
+        "objective_ranking_omitted": "Always True \u2014 refuses to rank without external objective weights."
+      },
+      "data_types": {
+        "scenario_count": "int",
+        "objective_ranking_omitted": "bool"
+      },
+      "missing_data_behavior": "Different target/horizon pairs set same_target_and_horizon=False and diff=null.",
+      "provenance": {
+        "source_endpoint": "POST /api/v1/uac/scenarios/compare"
+      },
+      "validation_rules": [
+        "1 <= len(scenarios) <= 10"
+      ],
+      "example_response": {
+        "comparison_id": "cmp_eb857d6a6636",
+        "objective_ranking_omitted": true,
+        "baseline_vs_scenario": [
+          {
+            "scenario_id": "scn_8b78162e5a3b",
+            "scenario_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+            "scenario_type": "combined_transfer_discharge",
+            "target": "transfer_discharge_imbalance_proxy",
+            "horizon_key": "cal_7d",
+            "baseline_value": -10.4613,
+            "hypothetical_value": -4.7476,
+            "absolute_change_vs_baseline": 5.7137,
+            "percentage_change_vs_baseline": 54.6175,
+            "reliability_indicator": 58.56
+          },
+          {
+            "scenario_id": "scn_fa695fa5c89b",
+            "scenario_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+            "scenario_type": "combined_transfer_discharge",
+            "target": "transfer_discharge_imbalance_proxy",
+            "horizon_key": "cal_7d",
+            "baseline_value": -10.4613,
+            "hypothetical_value": -17.6234,
+            "absolute_change_vs_baseline": -7.1621,
+            "percentage_change_vs_baseline": -68.4628,
+            "reliability_indicator": 58.56
+          }
+        ]
+      }
+    },
+    "6_decision_support_recommendations": {
+      "schema": "list[ReviewRecommendation]",
+      "field_descriptions": {
+        "triggering_evidence": "Exact observed/diagnostic signal that triggered review advice.",
+        "recommended_review_action": "Non-policy planner review guidance."
+      },
+      "data_types": {
+        "severity": "string",
+        "supporting_references": "object",
+        "limitations": "list[string]"
+      },
+      "missing_data_behavior": "Returns explicit artifact-restoration warning if champion missing.",
+      "provenance": {
+        "source_endpoint": "GET /api/v1/uac/decision-insights/{target}"
+      },
+      "validation_rules": [
+        "Never mention shelter beds, nurse ratios, or budget figures."
+      ],
+      "example_response": [
+        {
+          "recommendation_id": "rec_hhs_care_population_cal_7d_interval_range",
+          "triggering_evidence": "80% conformal width=523.6404 (relative_width=0.2101), calibrated over n_eval=9 OOS origins.",
+          "target": "hhs_care_population",
+          "horizon_key": "cal_7d",
+          "severity": "WATCH",
+          "recommended_review_action": "Present the 80% and 95% interval bounds alongside the point forecast in operational briefs.",
+          "explanation": "Historical 2024 volatility produces wide conformal bands relative to late-2025 caseload volume, and n_eval < 15 prevents narrow coverage guarantees.",
+          "supporting_references": {
+            "champion_model": "sarima",
+            "model_version": "0.3.0-uac-5894cb98d90f",
+            "dataset_version": "05b17fc34ffe895b",
+            "reliability_indicator": 72.18,
+            "calibration_sample_size": 14,
+            "evaluated_sample_size": 9
+          },
+          "limitations": [
+            "Forecast represents aggregated HHS/CBP agency series dynamics under the persisted Phase 0.3 model.",
+            "Data cadence follows irregular Sun-Thu agency reporting (~720 obs over 1,042 calendar days; latest=2025-12-21).",
+            "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions.",
+            "Model uses 5-observation seasonality (s=5), matching exact weekday on 75.38% of pairs (span 5-17d)."
+          ]
+        },
+        {
+          "recommendation_id": "rec_hhs_care_population_cal_7d_drift_review",
+          "triggering_evidence": "2024->2025 target PSI=12.1593 (CRITICAL)",
+          "target": "hhs_care_population",
+          "horizon_key": "cal_7d",
+          "severity": "WARNING",
+          "recommended_review_action": "Inspect Phase 0.4 drift monitoring and regime comparison before relying on multi-week projections.",
+          "explanation": "Distribution shift between 2024 reference and 2025 current caseload regimes reordered candidate model rankings across 27/35 horizons; monitor incoming post-2025 observations.",
+          "supporting_references": {
+            "champion_model": "sarima",
+            "model_version": "0.3.0-uac-5894cb98d90f",
+            "dataset_version": "05b17fc34ffe895b",
+            "reliability_indicator": 72.18,
+            "calibration_sample_size": 14,
+            "evaluated_sample_size": 9
+          },
+          "limitations": [
+            "Forecast represents aggregated HHS/CBP agency series dynamics under the persisted Phase 0.3 model.",
+            "Data cadence follows irregular Sun-Thu agency reporting (~720 obs over 1,042 calendar days; latest=2025-12-21).",
+            "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions.",
+            "Model uses 5-observation seasonality (s=5), matching exact weekday on 75.38% of pairs (span 5-17d)."
+          ]
+        }
+      ]
+    },
+    "7_uncertainty_and_reliability_context": {
+      "schema": "UncertaintyContext",
+      "field_descriptions": {
+        "reliability_indicator": "Composite 0-100 index (is_probability_of_correctness=False).",
+        "calibration_sample_size": "Rolling conformal warmup/evaluation counts."
+      },
+      "data_types": {
+        "reliability_indicator": "float",
+        "is_probability_of_correctness": "bool"
+      },
+      "missing_data_behavior": "Marks uncertainty_context.status='unavailable' rather than guessing.",
+      "provenance": {
+        "phase04_source": "uac_reliability_report.json"
+      },
+      "validation_rules": [
+        "Never relabel indicator as probability."
+      ],
+      "example_response": {
+        "status": "ready",
+        "reliability_indicator": 72.18,
+        "indicator_label": "operational_reliability_indicator_0_to_100_not_probability",
+        "is_probability_of_correctness": false,
+        "reliability_band": "MODERATE",
+        "confidence_band": "MODERATE",
+        "component_scores": {
+          "accuracy_efficiency": 91.98,
+          "stability_consistency": 58.59,
+          "bias_control": 85.8,
+          "interval_calibration": 68.82,
+          "freshness_and_readiness": 45.0
+        },
+        "calibration_sample_size": 14,
+        "evaluated_sample_size": 9,
+        "empirical_coverage_80": 1.0,
+        "wilson_95_ci_coverage_80": [
+          0.7008,
+          1.0
+        ],
+        "small_sample_calibration_warning": true,
+        "historical_full_mae": 80.2841,
+        "locked_2025_mae": 19.3283,
+        "pre_post_2025_mae_ratio": 2.4602,
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": 2230.0941,
+          "raw_calibrated_upper": 2753.7345,
+          "interval_width": 523.6404,
+          "relative_width": 0.2101,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 2230.0941,
+            "upper_bound": 2753.7345
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": 2228.2014,
+          "raw_calibrated_upper": 2755.6272,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 2228.2014,
+            "upper_bound": 2755.6272
+          }
+        },
+        "reliability_caveats": [
+          "reliability_indicator is a composite operational confidence index (0-100), NOT a probability of forecast correctness.",
+          "Small conformal evaluation window (n=9 < 15); empirical coverage has wide binomial uncertainty.",
+          "Substantial pre/post-2025 error amplitude shift detected (ratio=2.46x)."
+        ]
+      }
+    },
+    "8_historical_trend_analysis": {
+      "schema": "UACHistoricalContextAndSeries",
+      "field_descriptions": {
+        "historical_context": "Latest date, trailing 5/20 obs means, 2025 regime stats, p85/p95.",
+        "recent_observations": "Irregular Sun-Thu observations without synthetic gap fill."
+      },
+      "data_types": {
+        "date": "ISO-8601 string",
+        "values": "float"
+      },
+      "missing_data_behavior": "Preserves agency gap structure cleanly.",
+      "provenance": {
+        "dataset": "data/uac_processed/uac_processed_latest.csv"
+      },
+      "validation_rules": [
+        "Chronological date order strictly preserved."
+      ],
+      "example_response": {
+        "summary": {
+          "latest_observed_date": "2025-12-21",
+          "latest_observed_value": 2484.0,
+          "trailing_5_obs_mean": 2475.0,
+          "trailing_20_obs_mean": 2430.2,
+          "trailing_20_obs_std": 35.8206,
+          "regime_2025_mean": 2542.8368,
+          "regime_2025_std": 841.4535,
+          "full_history_p85": 8791.5,
+          "full_history_p95": 10744.85,
+          "latest_percentile_in_2025_regime": 78.24,
+          "populated_observations": 720
+        },
+        "recent_observations": [
+          {
+            "date": "2025-12-15",
+            "hhs_care_population": 2470.0,
+            "hhs_discharges": 7.0,
+            "cbp_transfers": 9.0
+          },
+          {
+            "date": "2025-12-16",
+            "hhs_care_population": 2468.0,
+            "hhs_discharges": 9.0,
+            "cbp_transfers": 15.0
+          },
+          {
+            "date": "2025-12-17",
+            "hhs_care_population": 2481.0,
+            "hhs_discharges": 10.0,
+            "cbp_transfers": 11.0
+          },
+          {
+            "date": "2025-12-18",
+            "hhs_care_population": 2472.0,
+            "hhs_discharges": 16.0,
+            "cbp_transfers": 6.0
+          },
+          {
+            "date": "2025-12-21",
+            "hhs_care_population": 2484.0,
+            "hhs_discharges": 14.0,
+            "cbp_transfers": 11.0
+          }
+        ]
+      }
+    }
+  }
+}

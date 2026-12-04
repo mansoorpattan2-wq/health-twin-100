@@ -1,6 +1,6 @@
 from __future__ import annotations
 from datetime import datetime, timezone
-from sqlalchemy import Boolean, DateTime, Integer, String
+from sqlalchemy import Boolean, DateTime, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from app.infrastructure.database.session import Base
 
@@ -24,4 +24,25 @@ class AuditLogModel(Base):
     endpoint: Mapped[str] = mapped_column(String(255), nullable=False)
     status_code: Mapped[int] = mapped_column(Integer, nullable=False)
     request_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class UACScenarioModel(Base):
+    """Persistent storage for validated UAC hypothetical what-if scenarios (Phase 0.5)."""
+
+    __tablename__ = "uac_scenarios"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    scenario_id: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
+    scenario_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    scenario_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    baseline_target: Mapped[str] = mapped_column(String(128), index=True, nullable=False)
+    horizon_key: Mapped[str] = mapped_column(String(32), nullable=False)
+    duration_obs: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    reproducibility_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    assumptions_json: Mapped[str] = mapped_column(Text, nullable=False)
+    baseline_forecast_json: Mapped[str] = mapped_column(Text, nullable=False)
+    hypothetical_output_json: Mapped[str] = mapped_column(Text, nullable=False)
+    provenance_json: Mapped[str] = mapped_column(Text, nullable=False)
+    payload_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))

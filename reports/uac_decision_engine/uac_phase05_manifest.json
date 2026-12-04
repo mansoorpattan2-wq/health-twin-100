@@ -1,0 +1,28 @@
+{
+  "pipeline_version": "0.5.0-uac-decision",
+  "generated_at_utc": "2026-12-04T13:28:39.884687+00:00",
+  "insights_summary": {
+    "horizons_covered": 7,
+    "target_horizon_pairs": 35,
+    "total_operational_signals": 105,
+    "total_review_recommendations": 80,
+    "signal_counts_by_severity": {
+      "INFO": 24,
+      "WATCH": 11,
+      "WARNING": 70,
+      "CRITICAL": 0
+    }
+  },
+  "reference_scenarios_executed": 7,
+  "dashboard_contracts_count": 8,
+  "figure_paths": [
+    "reports/uac_decision_engine/figures/fig01_baseline_vs_hypothetical_scenarios.png",
+    "reports/uac_decision_engine/figures/fig02_percentage_scenario_sensitivity_grid.png",
+    "reports/uac_decision_engine/figures/fig03_target_wise_forecast_changes_vs_latest.png",
+    "reports/uac_decision_engine/figures/fig04_horizon_wise_scenario_differences.png",
+    "reports/uac_decision_engine/figures/fig05_scenario_comparison_matrix_chart.png",
+    "reports/uac_decision_engine/figures/fig06_historical_vs_multih_forecast_trend.png",
+    "reports/uac_decision_engine/figures/fig07_uncertainty_aware_scenario_comparison.png",
+    "reports/uac_decision_engine/figures/fig08_operational_signals_and_reliability_summary.png"
+  ]
+}

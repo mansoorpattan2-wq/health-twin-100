@@ -256,3 +256,123 @@ def test_uac_phase04_explainx_reliability_drift_and_rbac_routes(client, admin_he
     audits = client.get("/api/v1/audit-logs", headers=admin_headers).json()
     assert any(a["action"] == "uac.explain.serve:hhs_discharges:cal_7" for a in audits)
     assert any(a["action"] == "uac.diagnostics.view:hhs_care_population:obs_1" for a in audits)
+
+
+def test_uac_phase05_decision_insights_scenarios_db_and_rbac_routes(client, admin_headers, viewer_headers):
+    # Unauthenticated checks across all 7 Phase 0.5 routes
+    assert client.get("/api/v1/uac/decision-insights").status_code == 401
+    assert client.get("/api/v1/uac/decision-insights/hhs_care_population").status_code == 401
+    assert client.get("/api/v1/uac/decision-summary").status_code == 401
+    assert client.post("/api/v1/uac/scenarios", json={}).status_code == 401
+    assert client.get("/api/v1/uac/scenarios").status_code == 401
+    assert client.get("/api/v1/uac/scenarios/scn_none").status_code == 401
+    assert client.post("/api/v1/uac/scenarios/compare", json={}).status_code == 401
+
+    # Viewer allowed on GET decision endpoints & scenario listing
+    ins_all = client.get("/api/v1/uac/decision-insights?horizon=7&horizon_type=cal", headers=viewer_headers)
+    assert ins_all.status_code == 200
+    assert ins_all.json()["horizon_key"] == "cal_7d"
+    assert len(ins_all.json()["targets"]) == 5
+
+    ins_tgt = client.get("/api/v1/uac/decision-insights/hhs_care_population?horizon=1&horizon_type=obs", headers=viewer_headers)
+    assert ins_tgt.status_code == 200
+    assert ins_tgt.json()["interpretation"]["uncertainty_context"]["is_probability_of_correctness"] is False
+
+    summary = client.get("/api/v1/uac/decision-summary?horizon=7&horizon_type=cal", headers=viewer_headers)
+    assert summary.status_code == 200
+    assert summary.json()["domain_guardrails"]["official_capacity_known"] is False
+
+    # Viewer forbidden on scenario creation & comparison
+    scen_req = {
+        "scenario_type": "transfer_increase",
+        "name": "API Transfers +20%",
+        "baseline_target": "cbp_transfers",
+        "horizon_type": "cal",
+        "horizon_value": 7,
+        "adjustment_percentage": 20.0,
+        "duration_obs": 5,
+        "description": "Test what-if scenario",
+    }
+    assert client.post("/api/v1/uac/scenarios", json=scen_req, headers=viewer_headers).status_code == 403
+    assert client.post("/api/v1/uac/scenarios/compare", json={"scenarios": [scen_req]}, headers=viewer_headers).status_code == 403
+
+    # Analyst creates & persists scenarios to SQLAlchemy DB
+    _register_and_login(client, "uac_p05_analyst@example.com")
+    assert (
+        client.put(
+            "/api/v1/users/uac_p05_analyst@example.com/role",
+            json={"role": "analyst"},
+            headers=admin_headers,
+        ).status_code
+        == 200
+    )
+    a_tok = client.post(
+        "/api/v1/auth/login",
+        json={"email": "uac_p05_analyst@example.com", "password": "StrongPass123!"},
+    ).json()["access_token"]
+
+    r1 = client.post("/api/v1/uac/scenarios", json=scen_req, headers=_headers(a_tok))
+    assert r1.status_code == 201
+    s1 = r1.json()
+    assert s1["is_actual_forecast"] is False
+    assert s1["output_type"] == "hypothetical_scenario_arithmetic"
+    assert s1["created_by"] == "uac_p05_analyst@example.com"
+    assert "C:\\" not in r1.text and "/home/" not in r1.text
+
+    # Second combined scenario persisted
+    comb_req = {
+        "scenario_type": "combined_transfer_discharge",
+        "name": "Combined API Test",
+        "baseline_target": "transfer_discharge_imbalance_proxy",
+        "horizon_type": "cal",
+        "horizon_value": 7,
+        "transfer_adjustment_percentage": -30.0,
+        "discharge_adjustment_percentage": 25.0,
+        "duration_obs": 5,
+    }
+    r2 = client.post("/api/v1/uac/scenarios", json=comb_req, headers=_headers(a_tok))
+    assert r2.status_code == 201
+    s2 = r2.json()
+    assert s2["hypothetical_output"]["signed_negative_allowed"] is True
+
+    # Persisted listing & exact ID retrieval work cleanly
+    lst = client.get("/api/v1/uac/scenarios", headers=viewer_headers)
+    assert lst.status_code == 200
+    assert lst.json()["count"] >= 2
+
+    fetched = client.get(f"/api/v1/uac/scenarios/{s1['scenario_id']}", headers=viewer_headers)
+    assert fetched.status_code == 200
+    assert fetched.json()["reproducibility_hash"] == s1["reproducibility_hash"]
+
+    # Missing scenario ID -> 404
+    assert client.get("/api/v1/uac/scenarios/scn_does_not_exist", headers=viewer_headers).status_code == 404
+
+    # Compare persisted IDs
+    cmp_res = client.post(
+        "/api/v1/uac/scenarios/compare",
+        json={"scenario_ids": [s1["scenario_id"], s2["scenario_id"]]},
+        headers=_headers(a_tok),
+    )
+    assert cmp_res.status_code == 200
+    cdata = cmp_res.json()
+    assert cdata["objective_ranking_omitted"] is True
+    assert cdata["scenario_count"] == 2
+
+    # Validation checks: extreme % & negative count output rejected cleanly (400)
+    bad_ext = dict(scen_req, adjustment_percentage=700.0)
+    assert client.post("/api/v1/uac/scenarios", json=bad_ext, headers=_headers(a_tok)).status_code == 400
+    bad_neg = {
+        "scenario_type": "custom_absolute",
+        "name": "Negative Discharges",
+        "baseline_target": "hhs_discharges",
+        "horizon_type": "obs",
+        "horizon_value": 1,
+        "absolute_adjustment": -500.0,
+    }
+    assert client.post("/api/v1/uac/scenarios", json=bad_neg, headers=_headers(a_tok)).status_code == 400
+    assert client.get("/api/v1/uac/decision-insights/bad_target", headers=viewer_headers).status_code == 400
+
+    # Audit log verified persisted for scenario creation & comparison
+    audits = client.get("/api/v1/audit-logs", headers=admin_headers).json()
+    assert any(a["action"].startswith(f"uac.scenario.create:{s1['scenario_id']}") for a in audits)
+    assert any(a["action"].startswith(f"uac.scenario.compare:{cdata['comparison_id']}") for a in audits)

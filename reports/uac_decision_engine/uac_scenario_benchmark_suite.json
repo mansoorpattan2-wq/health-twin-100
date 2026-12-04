@@ -1,0 +1,1123 @@
+{
+  "pipeline_version": "0.5.0-uac-decision",
+  "generated_at_utc": "2026-12-04T13:28:27.227880+00:00",
+  "scenario_count": 7,
+  "scenarios": [
+    {
+      "scenario_id": "scn_13dc79bff123",
+      "scenario_name": "Transfers +25% (cal_7d)",
+      "scenario_type": "transfer_increase",
+      "output_type": "hypothetical_scenario_arithmetic",
+      "is_actual_forecast": false,
+      "description": "Hypothetical +25% increase in CBP transfers at 7-day calendar horizon.",
+      "target": "cbp_transfers",
+      "horizon_key": "cal_7d",
+      "horizon_type": "cal",
+      "horizon_value": 7,
+      "duration_obs": 5,
+      "assumptions": {
+        "baseline_target": "cbp_transfers",
+        "adjustment_percentage": 25.0,
+        "absolute_adjustment": null
+      },
+      "baseline_forecast": {
+        "point_forecast": 8.0475,
+        "origin_timestamp": "2025-12-21",
+        "expected_observation_timestamp": "2025-12-28",
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": -36.0842,
+          "raw_calibrated_upper": 52.1792,
+          "interval_width": 88.2634,
+          "relative_width": 9.4399,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 52.1792
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": -37.4355,
+          "raw_calibrated_upper": 53.5305,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 53.5305
+          }
+        }
+      },
+      "hypothetical_output": {
+        "adjusted_indicator": 10.0594,
+        "absolute_difference": 2.0119,
+        "percentage_difference": 25.0,
+        "signed_negative_allowed": false,
+        "hypothetical_interval_reference": {
+          "raw_calibrated_baseline_80": [
+            -36.0842,
+            52.1792
+          ],
+          "hypothetical_shifted_80": [
+            -45.1054,
+            65.2242
+          ],
+          "note": "Shifted bounds preserve baseline conformal error geometry for visual reference only."
+        }
+      },
+      "calculation_explanation": "scenario_value = 8.0475 * (1 + +25.0000 / 100) = 10.0594",
+      "uncertainty_and_reliability": {
+        "status": "ready",
+        "reliability_indicator": 64.61,
+        "is_probability_of_correctness": false,
+        "reliability_band": "MODERATE",
+        "calibration_sample_size": 14,
+        "evaluated_sample_size": 9,
+        "historical_full_mae": 13.478,
+        "reliability_warnings": [
+          "Baseline conformal interval calibrated over small sample (n_eval=9)."
+        ]
+      },
+      "provenance": {
+        "champion_model": "lightgbm",
+        "model_version": "0.3.0-uac-2a184bd5a881",
+        "dataset_version": "05b17fc34ffe895b",
+        "feature_version": "54f594bc1b-2026-12-04"
+      },
+      "limitations": [
+        "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+        "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+        "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+        "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+      ],
+      "created_by": "phase05_pipeline",
+      "created_at": "2026-12-04T13:28:25.163555+00:00",
+      "reproducibility_hash": "81548db67c101390"
+    },
+    {
+      "scenario_id": "scn_37912f8c4c33",
+      "scenario_name": "Transfers -25% (cal_7d)",
+      "scenario_type": "transfer_decrease",
+      "output_type": "hypothetical_scenario_arithmetic",
+      "is_actual_forecast": false,
+      "description": "Hypothetical -25% decrease in CBP transfers at 7-day calendar horizon.",
+      "target": "cbp_transfers",
+      "horizon_key": "cal_7d",
+      "horizon_type": "cal",
+      "horizon_value": 7,
+      "duration_obs": 5,
+      "assumptions": {
+        "baseline_target": "cbp_transfers",
+        "adjustment_percentage": -25.0,
+        "absolute_adjustment": null
+      },
+      "baseline_forecast": {
+        "point_forecast": 8.0475,
+        "origin_timestamp": "2025-12-21",
+        "expected_observation_timestamp": "2025-12-28",
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": -36.0842,
+          "raw_calibrated_upper": 52.1792,
+          "interval_width": 88.2634,
+          "relative_width": 9.4399,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 52.1792
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": -37.4355,
+          "raw_calibrated_upper": 53.5305,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 53.5305
+          }
+        }
+      },
+      "hypothetical_output": {
+        "adjusted_indicator": 6.0356,
+        "absolute_difference": -2.0119,
+        "percentage_difference": -25.0,
+        "signed_negative_allowed": false,
+        "hypothetical_interval_reference": {
+          "raw_calibrated_baseline_80": [
+            -36.0842,
+            52.1792
+          ],
+          "hypothetical_shifted_80": [
+            -27.063,
+            39.1342
+          ],
+          "note": "Shifted bounds preserve baseline conformal error geometry for visual reference only."
+        }
+      },
+      "calculation_explanation": "scenario_value = 8.0475 * (1 + -25.0000 / 100) = 6.0356",
+      "uncertainty_and_reliability": {
+        "status": "ready",
+        "reliability_indicator": 64.61,
+        "is_probability_of_correctness": false,
+        "reliability_band": "MODERATE",
+        "calibration_sample_size": 14,
+        "evaluated_sample_size": 9,
+        "historical_full_mae": 13.478,
+        "reliability_warnings": [
+          "Baseline conformal interval calibrated over small sample (n_eval=9)."
+        ]
+      },
+      "provenance": {
+        "champion_model": "lightgbm",
+        "model_version": "0.3.0-uac-2a184bd5a881",
+        "dataset_version": "05b17fc34ffe895b",
+        "feature_version": "54f594bc1b-2026-12-04"
+      },
+      "limitations": [
+        "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+        "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+        "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+        "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+      ],
+      "created_by": "phase05_pipeline",
+      "created_at": "2026-12-04T13:28:25.504073+00:00",
+      "reproducibility_hash": "20e7ded109586d75"
+    },
+    {
+      "scenario_id": "scn_89afef8b8a60",
+      "scenario_name": "Discharges +30% (cal_7d)",
+      "scenario_type": "discharge_increase",
+      "output_type": "hypothetical_scenario_arithmetic",
+      "is_actual_forecast": false,
+      "description": "Hypothetical +30% increase in HHS discharges at 7-day calendar horizon.",
+      "target": "hhs_discharges",
+      "horizon_key": "cal_7d",
+      "horizon_type": "cal",
+      "horizon_value": 7,
+      "duration_obs": 5,
+      "assumptions": {
+        "baseline_target": "hhs_discharges",
+        "adjustment_percentage": 30.0,
+        "absolute_adjustment": null
+      },
+      "baseline_forecast": {
+        "point_forecast": 18.5088,
+        "origin_timestamp": "2025-12-21",
+        "expected_observation_timestamp": "2025-12-28",
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": -45.1878,
+          "raw_calibrated_upper": 82.2054,
+          "interval_width": 127.3932,
+          "relative_width": 6.8828,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 82.2054
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": -47.5458,
+          "raw_calibrated_upper": 84.5634,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 84.5634
+          }
+        }
+      },
+      "hypothetical_output": {
+        "adjusted_indicator": 24.0614,
+        "absolute_difference": 5.5526,
+        "percentage_difference": 30.0,
+        "signed_negative_allowed": false,
+        "hypothetical_interval_reference": {
+          "raw_calibrated_baseline_80": [
+            -45.1878,
+            82.2054
+          ],
+          "hypothetical_shifted_80": [
+            -58.744,
+            106.8668
+          ],
+          "note": "Shifted bounds preserve baseline conformal error geometry for visual reference only."
+        }
+      },
+      "calculation_explanation": "scenario_value = 18.5088 * (1 + +30.0000 / 100) = 24.0614",
+      "uncertainty_and_reliability": {
+        "status": "ready",
+        "reliability_indicator": 58.38,
+        "is_probability_of_correctness": false,
+        "reliability_band": "ELEVATED_CAUTION",
+        "calibration_sample_size": 14,
+        "evaluated_sample_size": 9,
+        "historical_full_mae": 17.9984,
+        "reliability_warnings": [
+          "Baseline conformal interval calibrated over small sample (n_eval=9).",
+          "Baseline reliability_indicator is 58.38 (ELEVATED_CAUTION)."
+        ]
+      },
+      "provenance": {
+        "champion_model": "catboost",
+        "model_version": "0.3.0-uac-8bfddb21a444",
+        "dataset_version": "05b17fc34ffe895b",
+        "feature_version": "54f594bc1b-2026-12-04"
+      },
+      "limitations": [
+        "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+        "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+        "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+        "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+      ],
+      "created_by": "phase05_pipeline",
+      "created_at": "2026-12-04T13:28:25.805208+00:00",
+      "reproducibility_hash": "b3b2e9e621fa9244"
+    },
+    {
+      "scenario_id": "scn_ac2f37e04348",
+      "scenario_name": "Discharges -30% (cal_7d)",
+      "scenario_type": "discharge_decrease",
+      "output_type": "hypothetical_scenario_arithmetic",
+      "is_actual_forecast": false,
+      "description": "Hypothetical -30% decrease in HHS discharges at 7-day calendar horizon.",
+      "target": "hhs_discharges",
+      "horizon_key": "cal_7d",
+      "horizon_type": "cal",
+      "horizon_value": 7,
+      "duration_obs": 5,
+      "assumptions": {
+        "baseline_target": "hhs_discharges",
+        "adjustment_percentage": -30.0,
+        "absolute_adjustment": null
+      },
+      "baseline_forecast": {
+        "point_forecast": 18.5088,
+        "origin_timestamp": "2025-12-21",
+        "expected_observation_timestamp": "2025-12-28",
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": -45.1878,
+          "raw_calibrated_upper": 82.2054,
+          "interval_width": 127.3932,
+          "relative_width": 6.8828,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 82.2054
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": -47.5458,
+          "raw_calibrated_upper": 84.5634,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 0.0,
+            "upper_bound": 84.5634
+          }
+        }
+      },
+      "hypothetical_output": {
+        "adjusted_indicator": 12.9562,
+        "absolute_difference": -5.5526,
+        "percentage_difference": -30.0,
+        "signed_negative_allowed": false,
+        "hypothetical_interval_reference": {
+          "raw_calibrated_baseline_80": [
+            -45.1878,
+            82.2054
+          ],
+          "hypothetical_shifted_80": [
+            -31.6316,
+            57.544
+          ],
+          "note": "Shifted bounds preserve baseline conformal error geometry for visual reference only."
+        }
+      },
+      "calculation_explanation": "scenario_value = 18.5088 * (1 + -30.0000 / 100) = 12.9562",
+      "uncertainty_and_reliability": {
+        "status": "ready",
+        "reliability_indicator": 58.38,
+        "is_probability_of_correctness": false,
+        "reliability_band": "ELEVATED_CAUTION",
+        "calibration_sample_size": 14,
+        "evaluated_sample_size": 9,
+        "historical_full_mae": 17.9984,
+        "reliability_warnings": [
+          "Baseline conformal interval calibrated over small sample (n_eval=9).",
+          "Baseline reliability_indicator is 58.38 (ELEVATED_CAUTION)."
+        ]
+      },
+      "provenance": {
+        "champion_model": "catboost",
+        "model_version": "0.3.0-uac-8bfddb21a444",
+        "dataset_version": "05b17fc34ffe895b",
+        "feature_version": "54f594bc1b-2026-12-04"
+      },
+      "limitations": [
+        "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+        "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+        "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+        "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+      ],
+      "created_by": "phase05_pipeline",
+      "created_at": "2026-12-04T13:28:26.021756+00:00",
+      "reproducibility_hash": "bc7a77f6aa989c44"
+    },
+    {
+      "scenario_id": "scn_8b78162e5a3b",
+      "scenario_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+      "scenario_type": "combined_transfer_discharge",
+      "output_type": "hypothetical_scenario_arithmetic",
+      "is_actual_forecast": false,
+      "description": "Hypothetical net flow pressure scenario (not causal care prediction).",
+      "target": "transfer_discharge_imbalance_proxy",
+      "horizon_key": "cal_7d",
+      "horizon_type": "cal",
+      "horizon_value": 7,
+      "duration_obs": 5,
+      "assumptions": {
+        "transfer_adjustment_percentage": 25.0,
+        "transfer_absolute_adjustment": null,
+        "discharge_adjustment_percentage": -20.0,
+        "discharge_absolute_adjustment": null
+      },
+      "baseline_forecast": {
+        "cbp_transfers_forecast": 8.0475,
+        "hhs_discharges_forecast": 18.5088,
+        "component_derived_imbalance_proxy": -10.4613,
+        "independent_proxy_champion_forecast": -0.8,
+        "point_forecast": -10.4613,
+        "origin_timestamp": "2025-12-21",
+        "expected_observation_timestamp": "2025-12-28",
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": -52.0222,
+          "raw_calibrated_upper": 50.4222,
+          "interval_width": 102.4444,
+          "relative_width": 102.4444,
+          "constrained_presentation": {
+            "applied": false,
+            "lower_bound_non_negative": null,
+            "reason": "transfer_discharge_imbalance_proxy is signed; negative bounds remain valid."
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": -52.2,
+          "raw_calibrated_upper": 50.6,
+          "constrained_presentation": {
+            "applied": false,
+            "lower_bound_non_negative": null
+          }
+        }
+      },
+      "hypothetical_output": {
+        "adjusted_cbp_transfers": 10.0594,
+        "adjusted_hhs_discharges": 14.807,
+        "adjusted_indicator": -4.7476,
+        "absolute_difference": 5.7137,
+        "percentage_difference": 54.6175,
+        "signed_negative_allowed": true,
+        "component_deltas": {
+          "cbp_transfers_diff": 2.0119,
+          "cbp_transfers_pct": 25.0,
+          "hhs_discharges_diff": -3.7018,
+          "hhs_discharges_pct": -20.0
+        }
+      },
+      "calculation_explanation": "Transfers: scenario_value = 8.0475 * (1 + +25.0000 / 100) = 10.0594 | Discharges: scenario_value = 18.5088 * (1 + -20.0000 / 100) = 14.8070 | Hypothetical Imbalance Proxy = 10.0594 - 14.8070 = -4.7476",
+      "uncertainty_and_reliability": {
+        "status": "ready",
+        "reliability_indicator": 58.56,
+        "is_probability_of_correctness": false,
+        "component_reliability": {
+          "cbp_transfers": 64.61,
+          "hhs_discharges": 58.38,
+          "transfer_discharge_imbalance_proxy": 58.56
+        },
+        "reliability_warnings": [
+          "Combined proxy is arithmetic difference (hypothetical_cbp_transfers - hypothetical_hhs_discharges); NOT an exact HHS care census identity.",
+          "Does NOT modify or forecast hhs_care_population directly.",
+          "Component forecast conformal bounds are calibrated on small OOS windows (n < 15)."
+        ]
+      },
+      "provenance": {
+        "cbp_transfers": {
+          "champion_model": "lightgbm",
+          "model_version": "0.3.0-uac-2a184bd5a881",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        },
+        "hhs_discharges": {
+          "champion_model": "catboost",
+          "model_version": "0.3.0-uac-8bfddb21a444",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        },
+        "transfer_discharge_imbalance_proxy": {
+          "champion_model": "moving_average",
+          "model_version": "0.3.0-uac-6841713b85ac",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        }
+      },
+      "limitations": [
+        "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+        "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+        "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+        "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+      ],
+      "created_by": "phase05_pipeline",
+      "created_at": "2026-12-04T13:28:26.208433+00:00",
+      "reproducibility_hash": "471f94c65013ccaa"
+    },
+    {
+      "scenario_id": "scn_fa695fa5c89b",
+      "scenario_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+      "scenario_type": "combined_transfer_discharge",
+      "output_type": "hypothetical_scenario_arithmetic",
+      "is_actual_forecast": false,
+      "description": "Hypothetical net placement drawdown scenario.",
+      "target": "transfer_discharge_imbalance_proxy",
+      "horizon_key": "cal_7d",
+      "horizon_type": "cal",
+      "horizon_value": 7,
+      "duration_obs": 5,
+      "assumptions": {
+        "transfer_adjustment_percentage": -20.0,
+        "transfer_absolute_adjustment": null,
+        "discharge_adjustment_percentage": 30.0,
+        "discharge_absolute_adjustment": null
+      },
+      "baseline_forecast": {
+        "cbp_transfers_forecast": 8.0475,
+        "hhs_discharges_forecast": 18.5088,
+        "component_derived_imbalance_proxy": -10.4613,
+        "independent_proxy_champion_forecast": -0.8,
+        "point_forecast": -10.4613,
+        "origin_timestamp": "2025-12-21",
+        "expected_observation_timestamp": "2025-12-28",
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": -52.0222,
+          "raw_calibrated_upper": 50.4222,
+          "interval_width": 102.4444,
+          "relative_width": 102.4444,
+          "constrained_presentation": {
+            "applied": false,
+            "lower_bound_non_negative": null,
+            "reason": "transfer_discharge_imbalance_proxy is signed; negative bounds remain valid."
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": -52.2,
+          "raw_calibrated_upper": 50.6,
+          "constrained_presentation": {
+            "applied": false,
+            "lower_bound_non_negative": null
+          }
+        }
+      },
+      "hypothetical_output": {
+        "adjusted_cbp_transfers": 6.438,
+        "adjusted_hhs_discharges": 24.0614,
+        "adjusted_indicator": -17.6234,
+        "absolute_difference": -7.1621,
+        "percentage_difference": -68.4628,
+        "signed_negative_allowed": true,
+        "component_deltas": {
+          "cbp_transfers_diff": -1.6095,
+          "cbp_transfers_pct": -20.0,
+          "hhs_discharges_diff": 5.5526,
+          "hhs_discharges_pct": 30.0
+        }
+      },
+      "calculation_explanation": "Transfers: scenario_value = 8.0475 * (1 + -20.0000 / 100) = 6.4380 | Discharges: scenario_value = 18.5088 * (1 + +30.0000 / 100) = 24.0614 | Hypothetical Imbalance Proxy = 6.4380 - 24.0614 = -17.6234",
+      "uncertainty_and_reliability": {
+        "status": "ready",
+        "reliability_indicator": 58.56,
+        "is_probability_of_correctness": false,
+        "component_reliability": {
+          "cbp_transfers": 64.61,
+          "hhs_discharges": 58.38,
+          "transfer_discharge_imbalance_proxy": 58.56
+        },
+        "reliability_warnings": [
+          "Combined proxy is arithmetic difference (hypothetical_cbp_transfers - hypothetical_hhs_discharges); NOT an exact HHS care census identity.",
+          "Does NOT modify or forecast hhs_care_population directly.",
+          "Component forecast conformal bounds are calibrated on small OOS windows (n < 15)."
+        ]
+      },
+      "provenance": {
+        "cbp_transfers": {
+          "champion_model": "lightgbm",
+          "model_version": "0.3.0-uac-2a184bd5a881",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        },
+        "hhs_discharges": {
+          "champion_model": "catboost",
+          "model_version": "0.3.0-uac-8bfddb21a444",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        },
+        "transfer_discharge_imbalance_proxy": {
+          "champion_model": "moving_average",
+          "model_version": "0.3.0-uac-6841713b85ac",
+          "dataset_version": "05b17fc34ffe895b",
+          "feature_version": "54f594bc1b-2026-12-04"
+        }
+      },
+      "limitations": [
+        "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+        "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+        "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+        "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+      ],
+      "created_by": "phase05_pipeline",
+      "created_at": "2026-12-04T13:28:26.591729+00:00",
+      "reproducibility_hash": "24a08907d8b68898"
+    },
+    {
+      "scenario_id": "scn_d6c1f939cda9",
+      "scenario_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+      "scenario_type": "custom_percentage",
+      "output_type": "hypothetical_scenario_arithmetic",
+      "is_actual_forecast": false,
+      "description": "Hypothetical +10% stress assumption on HHS care stock baseline.",
+      "target": "hhs_care_population",
+      "horizon_key": "cal_7d",
+      "horizon_type": "cal",
+      "horizon_value": 7,
+      "duration_obs": 5,
+      "assumptions": {
+        "baseline_target": "hhs_care_population",
+        "adjustment_percentage": 10.0,
+        "absolute_adjustment": null
+      },
+      "baseline_forecast": {
+        "point_forecast": 2491.9143,
+        "origin_timestamp": "2025-12-21",
+        "expected_observation_timestamp": "2025-12-28",
+        "prediction_interval_80": {
+          "status": "ready",
+          "raw_calibrated_lower": 2230.0941,
+          "raw_calibrated_upper": 2753.7345,
+          "interval_width": 523.6404,
+          "relative_width": 0.2101,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 2230.0941,
+            "upper_bound": 2753.7345
+          }
+        },
+        "prediction_interval_95": {
+          "status": "ready",
+          "raw_calibrated_lower": 2228.2014,
+          "raw_calibrated_upper": 2755.6272,
+          "constrained_presentation": {
+            "applied": true,
+            "lower_bound_non_negative": 2228.2014,
+            "upper_bound": 2755.6272
+          }
+        }
+      },
+      "hypothetical_output": {
+        "adjusted_indicator": 2741.1057,
+        "absolute_difference": 249.1914,
+        "percentage_difference": 10.0,
+        "signed_negative_allowed": false,
+        "hypothetical_interval_reference": {
+          "raw_calibrated_baseline_80": [
+            2230.0941,
+            2753.7345
+          ],
+          "hypothetical_shifted_80": [
+            2453.1035,
+            3029.1079
+          ],
+          "note": "Shifted bounds preserve baseline conformal error geometry for visual reference only."
+        }
+      },
+      "calculation_explanation": "scenario_value = 2491.9143 * (1 + +10.0000 / 100) = 2741.1057",
+      "uncertainty_and_reliability": {
+        "status": "ready",
+        "reliability_indicator": 72.18,
+        "is_probability_of_correctness": false,
+        "reliability_band": "MODERATE",
+        "calibration_sample_size": 14,
+        "evaluated_sample_size": 9,
+        "historical_full_mae": 80.2841,
+        "reliability_warnings": [
+          "Baseline conformal interval calibrated over small sample (n_eval=9)."
+        ]
+      },
+      "provenance": {
+        "champion_model": "sarima",
+        "model_version": "0.3.0-uac-5894cb98d90f",
+        "dataset_version": "05b17fc34ffe895b",
+        "feature_version": "54f594bc1b-2026-12-04"
+      },
+      "limitations": [
+        "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+        "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+        "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+        "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+      ],
+      "created_by": "phase05_pipeline",
+      "created_at": "2026-12-04T13:28:27.032478+00:00",
+      "reproducibility_hash": "eb5066e0248bb7d0"
+    }
+  ],
+  "combined_proxy_comparison": {
+    "comparison_id": "cmp_eb857d6a6636",
+    "generated_at_utc": "2026-12-04T13:28:27.227474+00:00",
+    "output_type": "hypothetical_scenario_comparison",
+    "scenario_count": 2,
+    "objective_ranking_omitted": true,
+    "ranking_policy": "Scenarios are NOT ranked as objectively best because no external agency objective function (cost, shelter capacity, or policy preference) exists in the dataset.",
+    "baseline_vs_scenario": [
+      {
+        "scenario_id": "scn_8b78162e5a3b",
+        "scenario_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "scenario_type": "combined_transfer_discharge",
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "cal_7d",
+        "baseline_value": -10.4613,
+        "hypothetical_value": -4.7476,
+        "absolute_change_vs_baseline": 5.7137,
+        "percentage_change_vs_baseline": 54.6175,
+        "reliability_indicator": 58.56
+      },
+      {
+        "scenario_id": "scn_fa695fa5c89b",
+        "scenario_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "scenario_type": "combined_transfer_discharge",
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "cal_7d",
+        "baseline_value": -10.4613,
+        "hypothetical_value": -17.6234,
+        "absolute_change_vs_baseline": -7.1621,
+        "percentage_change_vs_baseline": -68.4628,
+        "reliability_indicator": 58.56
+      }
+    ],
+    "scenario_to_scenario_comparison": [
+      {
+        "scenario_a_id": "scn_8b78162e5a3b",
+        "scenario_a_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "scenario_b_id": "scn_fa695fa5c89b",
+        "scenario_b_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "same_target_and_horizon": true,
+        "difference_b_minus_a": -12.8758,
+        "pct_difference_b_vs_a": -271.2065
+      }
+    ],
+    "assumption_summaries": [
+      {
+        "scenario_id": "scn_8b78162e5a3b",
+        "scenario_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "assumptions": {
+          "transfer_adjustment_percentage": 25.0,
+          "transfer_absolute_adjustment": null,
+          "discharge_adjustment_percentage": -20.0,
+          "discharge_absolute_adjustment": null
+        },
+        "calculation": "Transfers: scenario_value = 8.0475 * (1 + +25.0000 / 100) = 10.0594 | Discharges: scenario_value = 18.5088 * (1 + -20.0000 / 100) = 14.8070 | Hypothetical Imbalance Proxy = 10.0594 - 14.8070 = -4.7476"
+      },
+      {
+        "scenario_id": "scn_fa695fa5c89b",
+        "scenario_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "assumptions": {
+          "transfer_adjustment_percentage": -20.0,
+          "transfer_absolute_adjustment": null,
+          "discharge_adjustment_percentage": 30.0,
+          "discharge_absolute_adjustment": null
+        },
+        "calculation": "Transfers: scenario_value = 8.0475 * (1 + -20.0000 / 100) = 6.4380 | Discharges: scenario_value = 18.5088 * (1 + +30.0000 / 100) = 24.0614 | Hypothetical Imbalance Proxy = 6.4380 - 24.0614 = -17.6234"
+      }
+    ],
+    "reliability_caveats": [
+      "Combined proxy is arithmetic difference (hypothetical_cbp_transfers - hypothetical_hhs_discharges); NOT an exact HHS care census identity.",
+      "Does NOT modify or forecast hhs_care_population directly.",
+      "Component forecast conformal bounds are calibrated on small OOS windows (n < 15).",
+      "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+      "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+      "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+      "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+    ]
+  },
+  "all_reference_comparison": {
+    "comparison_id": "cmp_def72c86c508",
+    "generated_at_utc": "2026-12-04T13:28:27.227844+00:00",
+    "output_type": "hypothetical_scenario_comparison",
+    "scenario_count": 7,
+    "objective_ranking_omitted": true,
+    "ranking_policy": "Scenarios are NOT ranked as objectively best because no external agency objective function (cost, shelter capacity, or policy preference) exists in the dataset.",
+    "baseline_vs_scenario": [
+      {
+        "scenario_id": "scn_13dc79bff123",
+        "scenario_name": "Transfers +25% (cal_7d)",
+        "scenario_type": "transfer_increase",
+        "target": "cbp_transfers",
+        "horizon_key": "cal_7d",
+        "baseline_value": 8.0475,
+        "hypothetical_value": 10.0594,
+        "absolute_change_vs_baseline": 2.0119,
+        "percentage_change_vs_baseline": 25.0,
+        "reliability_indicator": 64.61
+      },
+      {
+        "scenario_id": "scn_37912f8c4c33",
+        "scenario_name": "Transfers -25% (cal_7d)",
+        "scenario_type": "transfer_decrease",
+        "target": "cbp_transfers",
+        "horizon_key": "cal_7d",
+        "baseline_value": 8.0475,
+        "hypothetical_value": 6.0356,
+        "absolute_change_vs_baseline": -2.0119,
+        "percentage_change_vs_baseline": -25.0,
+        "reliability_indicator": 64.61
+      },
+      {
+        "scenario_id": "scn_89afef8b8a60",
+        "scenario_name": "Discharges +30% (cal_7d)",
+        "scenario_type": "discharge_increase",
+        "target": "hhs_discharges",
+        "horizon_key": "cal_7d",
+        "baseline_value": 18.5088,
+        "hypothetical_value": 24.0614,
+        "absolute_change_vs_baseline": 5.5526,
+        "percentage_change_vs_baseline": 30.0,
+        "reliability_indicator": 58.38
+      },
+      {
+        "scenario_id": "scn_ac2f37e04348",
+        "scenario_name": "Discharges -30% (cal_7d)",
+        "scenario_type": "discharge_decrease",
+        "target": "hhs_discharges",
+        "horizon_key": "cal_7d",
+        "baseline_value": 18.5088,
+        "hypothetical_value": 12.9562,
+        "absolute_change_vs_baseline": -5.5526,
+        "percentage_change_vs_baseline": -30.0,
+        "reliability_indicator": 58.38
+      },
+      {
+        "scenario_id": "scn_8b78162e5a3b",
+        "scenario_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "scenario_type": "combined_transfer_discharge",
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "cal_7d",
+        "baseline_value": -10.4613,
+        "hypothetical_value": -4.7476,
+        "absolute_change_vs_baseline": 5.7137,
+        "percentage_change_vs_baseline": 54.6175,
+        "reliability_indicator": 58.56
+      },
+      {
+        "scenario_id": "scn_fa695fa5c89b",
+        "scenario_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "scenario_type": "combined_transfer_discharge",
+        "target": "transfer_discharge_imbalance_proxy",
+        "horizon_key": "cal_7d",
+        "baseline_value": -10.4613,
+        "hypothetical_value": -17.6234,
+        "absolute_change_vs_baseline": -7.1621,
+        "percentage_change_vs_baseline": -68.4628,
+        "reliability_indicator": 58.56
+      },
+      {
+        "scenario_id": "scn_d6c1f939cda9",
+        "scenario_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "scenario_type": "custom_percentage",
+        "target": "hhs_care_population",
+        "horizon_key": "cal_7d",
+        "baseline_value": 2491.9143,
+        "hypothetical_value": 2741.1057,
+        "absolute_change_vs_baseline": 249.1914,
+        "percentage_change_vs_baseline": 10.0,
+        "reliability_indicator": 72.18
+      }
+    ],
+    "scenario_to_scenario_comparison": [
+      {
+        "scenario_a_id": "scn_13dc79bff123",
+        "scenario_a_name": "Transfers +25% (cal_7d)",
+        "scenario_b_id": "scn_37912f8c4c33",
+        "scenario_b_name": "Transfers -25% (cal_7d)",
+        "same_target_and_horizon": true,
+        "difference_b_minus_a": -4.0238,
+        "pct_difference_b_vs_a": -40.0004
+      },
+      {
+        "scenario_a_id": "scn_13dc79bff123",
+        "scenario_a_name": "Transfers +25% (cal_7d)",
+        "scenario_b_id": "scn_89afef8b8a60",
+        "scenario_b_name": "Discharges +30% (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_13dc79bff123",
+        "scenario_a_name": "Transfers +25% (cal_7d)",
+        "scenario_b_id": "scn_ac2f37e04348",
+        "scenario_b_name": "Discharges -30% (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_13dc79bff123",
+        "scenario_a_name": "Transfers +25% (cal_7d)",
+        "scenario_b_id": "scn_8b78162e5a3b",
+        "scenario_b_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_13dc79bff123",
+        "scenario_a_name": "Transfers +25% (cal_7d)",
+        "scenario_b_id": "scn_fa695fa5c89b",
+        "scenario_b_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_13dc79bff123",
+        "scenario_a_name": "Transfers +25% (cal_7d)",
+        "scenario_b_id": "scn_d6c1f939cda9",
+        "scenario_b_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_37912f8c4c33",
+        "scenario_a_name": "Transfers -25% (cal_7d)",
+        "scenario_b_id": "scn_89afef8b8a60",
+        "scenario_b_name": "Discharges +30% (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_37912f8c4c33",
+        "scenario_a_name": "Transfers -25% (cal_7d)",
+        "scenario_b_id": "scn_ac2f37e04348",
+        "scenario_b_name": "Discharges -30% (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_37912f8c4c33",
+        "scenario_a_name": "Transfers -25% (cal_7d)",
+        "scenario_b_id": "scn_8b78162e5a3b",
+        "scenario_b_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_37912f8c4c33",
+        "scenario_a_name": "Transfers -25% (cal_7d)",
+        "scenario_b_id": "scn_fa695fa5c89b",
+        "scenario_b_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_37912f8c4c33",
+        "scenario_a_name": "Transfers -25% (cal_7d)",
+        "scenario_b_id": "scn_d6c1f939cda9",
+        "scenario_b_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_89afef8b8a60",
+        "scenario_a_name": "Discharges +30% (cal_7d)",
+        "scenario_b_id": "scn_ac2f37e04348",
+        "scenario_b_name": "Discharges -30% (cal_7d)",
+        "same_target_and_horizon": true,
+        "difference_b_minus_a": -11.1052,
+        "pct_difference_b_vs_a": -46.1536
+      },
+      {
+        "scenario_a_id": "scn_89afef8b8a60",
+        "scenario_a_name": "Discharges +30% (cal_7d)",
+        "scenario_b_id": "scn_8b78162e5a3b",
+        "scenario_b_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_89afef8b8a60",
+        "scenario_a_name": "Discharges +30% (cal_7d)",
+        "scenario_b_id": "scn_fa695fa5c89b",
+        "scenario_b_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_89afef8b8a60",
+        "scenario_a_name": "Discharges +30% (cal_7d)",
+        "scenario_b_id": "scn_d6c1f939cda9",
+        "scenario_b_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_ac2f37e04348",
+        "scenario_a_name": "Discharges -30% (cal_7d)",
+        "scenario_b_id": "scn_8b78162e5a3b",
+        "scenario_b_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_ac2f37e04348",
+        "scenario_a_name": "Discharges -30% (cal_7d)",
+        "scenario_b_id": "scn_fa695fa5c89b",
+        "scenario_b_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_ac2f37e04348",
+        "scenario_a_name": "Discharges -30% (cal_7d)",
+        "scenario_b_id": "scn_d6c1f939cda9",
+        "scenario_b_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_8b78162e5a3b",
+        "scenario_a_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "scenario_b_id": "scn_fa695fa5c89b",
+        "scenario_b_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "same_target_and_horizon": true,
+        "difference_b_minus_a": -12.8758,
+        "pct_difference_b_vs_a": -271.2065
+      },
+      {
+        "scenario_a_id": "scn_8b78162e5a3b",
+        "scenario_a_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "scenario_b_id": "scn_d6c1f939cda9",
+        "scenario_b_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      },
+      {
+        "scenario_a_id": "scn_fa695fa5c89b",
+        "scenario_a_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "scenario_b_id": "scn_d6c1f939cda9",
+        "scenario_b_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "same_target_and_horizon": false,
+        "difference_b_minus_a": null,
+        "pct_difference_b_vs_a": null
+      }
+    ],
+    "assumption_summaries": [
+      {
+        "scenario_id": "scn_13dc79bff123",
+        "scenario_name": "Transfers +25% (cal_7d)",
+        "assumptions": {
+          "baseline_target": "cbp_transfers",
+          "adjustment_percentage": 25.0,
+          "absolute_adjustment": null
+        },
+        "calculation": "scenario_value = 8.0475 * (1 + +25.0000 / 100) = 10.0594"
+      },
+      {
+        "scenario_id": "scn_37912f8c4c33",
+        "scenario_name": "Transfers -25% (cal_7d)",
+        "assumptions": {
+          "baseline_target": "cbp_transfers",
+          "adjustment_percentage": -25.0,
+          "absolute_adjustment": null
+        },
+        "calculation": "scenario_value = 8.0475 * (1 + -25.0000 / 100) = 6.0356"
+      },
+      {
+        "scenario_id": "scn_89afef8b8a60",
+        "scenario_name": "Discharges +30% (cal_7d)",
+        "assumptions": {
+          "baseline_target": "hhs_discharges",
+          "adjustment_percentage": 30.0,
+          "absolute_adjustment": null
+        },
+        "calculation": "scenario_value = 18.5088 * (1 + +30.0000 / 100) = 24.0614"
+      },
+      {
+        "scenario_id": "scn_ac2f37e04348",
+        "scenario_name": "Discharges -30% (cal_7d)",
+        "assumptions": {
+          "baseline_target": "hhs_discharges",
+          "adjustment_percentage": -30.0,
+          "absolute_adjustment": null
+        },
+        "calculation": "scenario_value = 18.5088 * (1 + -30.0000 / 100) = 12.9562"
+      },
+      {
+        "scenario_id": "scn_8b78162e5a3b",
+        "scenario_name": "Combined Tightening (+25% Transfers / -20% Discharges, cal_7d)",
+        "assumptions": {
+          "transfer_adjustment_percentage": 25.0,
+          "transfer_absolute_adjustment": null,
+          "discharge_adjustment_percentage": -20.0,
+          "discharge_absolute_adjustment": null
+        },
+        "calculation": "Transfers: scenario_value = 8.0475 * (1 + +25.0000 / 100) = 10.0594 | Discharges: scenario_value = 18.5088 * (1 + -20.0000 / 100) = 14.8070 | Hypothetical Imbalance Proxy = 10.0594 - 14.8070 = -4.7476"
+      },
+      {
+        "scenario_id": "scn_fa695fa5c89b",
+        "scenario_name": "Combined Easing (-20% Transfers / +30% Discharges, cal_7d)",
+        "assumptions": {
+          "transfer_adjustment_percentage": -20.0,
+          "transfer_absolute_adjustment": null,
+          "discharge_adjustment_percentage": 30.0,
+          "discharge_absolute_adjustment": null
+        },
+        "calculation": "Transfers: scenario_value = 8.0475 * (1 + -20.0000 / 100) = 6.4380 | Discharges: scenario_value = 18.5088 * (1 + +30.0000 / 100) = 24.0614 | Hypothetical Imbalance Proxy = 6.4380 - 24.0614 = -17.6234"
+      },
+      {
+        "scenario_id": "scn_d6c1f939cda9",
+        "scenario_name": "HHS Care Population +10% Custom Sensitivity (cal_7d)",
+        "assumptions": {
+          "baseline_target": "hhs_care_population",
+          "adjustment_percentage": 10.0,
+          "absolute_adjustment": null
+        },
+        "calculation": "scenario_value = 2491.9143 * (1 + +10.0000 / 100) = 2741.1057"
+      }
+    ],
+    "reliability_caveats": [
+      "Baseline conformal interval calibrated over small sample (n_eval=9).",
+      "Baseline reliability_indicator is 58.38 (ELEVATED_CAUTION).",
+      "Combined proxy is arithmetic difference (hypothetical_cbp_transfers - hypothetical_hhs_discharges); NOT an exact HHS care census identity.",
+      "Does NOT modify or forecast hhs_care_population directly.",
+      "Component forecast conformal bounds are calibrated on small OOS windows (n < 15).",
+      "Hypothetical scenario output computed via deterministic arithmetic on a persisted baseline forecast; NOT an independently retrained or re-validated predictive model.",
+      "CBP transfers do NOT represent total HHS care admissions and do NOT directly/causally determine HHS care population.",
+      "No facility shelter bed capacity, staffing availability, or budget constraints are recorded in the HHS UAC dataset.",
+      "Signals and review recommendations are descriptive operational heuristics derived from historical UAC series, persisted champion forecasts, and monitoring statistics. They do NOT prove causal mechanisms, predict individual child outcomes, or reflect unrecorded HHS shelter capacity, staffing, or policy actions."
+    ]
+  }
+}

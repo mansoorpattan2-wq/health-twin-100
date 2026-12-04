@@ -269,10 +269,130 @@ class UACDomainService:
             if h_key not in t_data:
                 raise ValueError(f"Interval calibration unavailable for '{h_key}' on '{target}'.")
             return t_data[h_key]
-        return {
+            return {
             "target": target,
             "pipeline_version": report.get("pipeline_version"),
             "generated_at_utc": report.get("generated_at_utc"),
             "summary": report.get("summary"),
             "horizons": t_data,
         }
+
+    # ------------------------------------------------------------------
+    # Phase 0.5: Decision Intelligence & Scenario Simulation
+    # ------------------------------------------------------------------
+
+    def get_decision_insights(
+        self,
+        horizon: int = 1,
+        horizon_type: str = "obs",
+    ) -> dict[str, Any]:
+        from src.uac.decision_intelligence import UACDecisionIntelligenceEngine
+
+        engine = UACDecisionIntelligenceEngine(self.repo.root)
+        return engine.build_all_insights(horizon_type=horizon_type, horizon_value=horizon)
+
+    def get_target_decision_insights(
+        self,
+        target: str,
+        horizon: int = 1,
+        horizon_type: str = "obs",
+    ) -> dict[str, Any]:
+        self._validate_target(target)
+        from src.uac.decision_intelligence import UACDecisionIntelligenceEngine
+
+        engine = UACDecisionIntelligenceEngine(self.repo.root)
+        return engine.build_target_insight(target=target, horizon_type=horizon_type, horizon_value=horizon)
+
+    def get_decision_summary(
+        self,
+        horizon: int = 1,
+        horizon_type: str = "obs",
+    ) -> dict[str, Any]:
+        all_ins = self.get_decision_insights(horizon=horizon, horizon_type=horizon_type)
+        targets_overview = {}
+        for t, tinfo in all_ins["targets"].items():
+            itp = tinfo["interpretation"]
+            fs = itp.get("forecast_summary", {})
+            unc = itp.get("uncertainty_context", {})
+            pi80 = unc.get("prediction_interval_80") or {}
+            targets_overview[t] = {
+                "status": tinfo["status"],
+                "champion_model": (itp.get("provenance") or {}).get("champion_model"),
+                "latest_observed": (itp.get("historical_context") or {}).get("latest_observed_value"),
+                "point_forecast": fs.get("point_forecast"),
+                "forecast_direction": fs.get("forecast_direction"),
+                "raw_calibrated_80": [
+                    pi80.get("raw_calibrated_lower"),
+                    pi80.get("raw_calibrated_upper"),
+                ]
+                if pi80.get("status") == "ready"
+                else None,
+                "reliability_indicator": unc.get("reliability_indicator"),
+                "reliability_band": unc.get("reliability_band"),
+                "signal_count": len(tinfo["operational_signals"]),
+            }
+        return {
+            "pipeline_version": all_ins["pipeline_version"],
+            "generated_at_utc": all_ins["generated_at_utc"],
+            "horizon_key": all_ins["horizon_key"],
+            "signal_counts_by_severity": all_ins["signal_counts_by_severity"],
+            "total_signals": all_ins["total_signals"],
+            "total_recommendations": all_ins["total_recommendations"],
+            "targets_overview": targets_overview,
+            "top_recommendations": all_ins["recommendations"][:8],
+            "domain_guardrails": all_ins["domain_guardrails"],
+            "non_causal_boundary": all_ins["non_causal_boundary"],
+        }
+
+    def create_and_persist_scenario(
+        self,
+        req_data: dict[str, Any],
+        created_by: str,
+        scenario_repo: Any,
+    ) -> dict[str, Any]:
+        from src.uac.scenario_simulation import ScenarioRequestSpec, UACScenarioSimulator
+
+        sim = UACScenarioSimulator(self.repo.root)
+        spec = ScenarioRequestSpec(**req_data)
+        payload = sim.run_scenario(spec, created_by=created_by)
+        return scenario_repo.save(payload)
+
+    def list_scenarios(
+        self,
+        scenario_repo: Any,
+        limit: int = 50,
+        target: str | None = None,
+    ) -> dict[str, Any]:
+        if target is not None:
+            self._validate_target(target)
+        items = scenario_repo.list_scenarios(limit=limit, target=target)
+        return {"count": len(items), "scenarios": items}
+
+    def get_scenario(self, scenario_id: str, scenario_repo: Any) -> dict[str, Any]:
+        found = scenario_repo.get_by_scenario_id(scenario_id)
+        if found is None:
+            raise KeyError(f"Scenario '{scenario_id}' not found.")
+        return found
+
+    def compare_scenarios(
+        self,
+        scenario_ids: list[str] | None,
+        inline_requests: list[dict[str, Any]] | None,
+        created_by: str,
+        scenario_repo: Any,
+    ) -> dict[str, Any]:
+        from src.uac.scenario_simulation import ScenarioRequestSpec, UACScenarioSimulator
+
+        sim = UACScenarioSimulator(self.repo.root)
+        loaded: list[dict[str, Any]] = []
+        if scenario_ids:
+            for sid in scenario_ids:
+                item = scenario_repo.get_by_scenario_id(sid)
+                if item is None:
+                    raise KeyError(f"Persisted scenario '{sid}' not found.")
+                loaded.append(item)
+        elif inline_requests:
+            for rq in inline_requests:
+                spec = ScenarioRequestSpec(**rq)
+                loaded.append(sim.run_scenario(spec, created_by=created_by))
+        return sim.compare_scenarios(loaded)

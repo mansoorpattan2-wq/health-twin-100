@@ -1,0 +1,48 @@
+# HealthTwin AI — Phase 0.5 Decision Intelligence & Scenario Simulation Configuration
+
+pipeline_version: "0.5.0-uac-decision"
+
+paths:
+  processed_data_path: "data/uac_processed/uac_processed_latest.csv"
+  benchmark_results_path: "reports/uac_benchmark_suite/uac_benchmark_results.json"
+  explain_summary_path: "reports/uac_explainability/uac_explainx_summary.json"
+  reliability_report_path: "reports/uac_explainability/uac_reliability_report.json"
+  residual_diagnostics_path: "reports/uac_explainability/uac_residual_diagnostics.json"
+  drift_monitoring_path: "reports/uac_explainability/uac_drift_monitoring.json"
+  regime_analysis_path: "reports/uac_explainability/uac_regime_analysis.json"
+  reports_dir: "reports/uac_decision_engine"
+  figures_dir: "reports/uac_decision_engine/figures"
+
+domain_guardrails:
+  is_clinical_system: false
+  predicts_individual_children: false
+  official_capacity_known: false
+  official_staffing_known: false
+  non_negative_targets:
+    - "hhs_care_population"
+    - "hhs_discharges"
+    - "cbp_custody_population"
+    - "cbp_transfers"
+  signed_proxy_target: "transfer_discharge_imbalance_proxy"
+
+signals:
+  stock_change_watch_pct: 1.5
+  stock_change_warning_pct: 4.0
+  flow_change_watch_pct: 20.0
+  flow_change_warning_pct: 45.0
+  imbalance_shift_watch_abs: 10.0
+  imbalance_shift_warning_abs: 25.0
+  historical_z_watch: 1.5
+  historical_z_warning: 2.5
+  high_uncertainty_relative_width: 0.30
+  weak_reliability_threshold: 60.0
+  stable_band_pct: 0.5
+
+scenario_validation:
+  min_pct_adjustment: -95.0
+  max_pct_adjustment: 500.0
+  max_abs_adjustment_stock: 10000.0
+  max_abs_adjustment_flow: 5000.0
+  max_duration_obs: 30
+  min_duration_obs: 1
+  max_scenarios_compare: 10
