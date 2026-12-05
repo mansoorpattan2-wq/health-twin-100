@@ -208,10 +208,12 @@ class HealthTwinAPIClient:
             allow_refresh=False,
         )
 
-    def logout(self) -> None:
+    def logout(self, refresh_token: str | None = None) -> None:
         if self.access_token:
+            tok_ref = refresh_token if refresh_token is not None else self.refresh_token
+            body = {"refresh_token": tok_ref} if tok_ref else None
             try:
-                self._request("POST", "/api/v1/auth/logout", allow_refresh=False)
+                self._request("POST", "/api/v1/auth/logout", json_body=body, allow_refresh=False)
             except APIClientError:
                 pass
 

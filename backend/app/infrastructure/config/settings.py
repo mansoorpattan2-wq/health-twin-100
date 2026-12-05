@@ -22,6 +22,13 @@ class Settings(BaseSettings):
     firebase_messaging_sender_id: str | None = None
     firebase_app_id: str | None = None
     firebase_measurement_id: str | None = None
+    firebase_credentials_path: str | None = None
+    firebase_check_revoked: bool = True
+
+    demo_login_enabled: bool = False
+    auth_rate_limit_requests_per_minute: int = 20
+    auth_max_failed_attempts: int = 5
+    auth_lockout_seconds: int = 300
 
     database_url: str = "sqlite:///./backend/data/healthtwin_backend.db"
 
@@ -38,6 +45,27 @@ class Settings(BaseSettings):
     decision_diagnostics_path: str = "reports/decision_engine/decision_engine_diagnostics.json"
     digital_twin_diagnostics_path: str = "reports/digital_twin/digital_twin_diagnostics.json"
     feature_store_dir: str = "data/feature_store"
+
+
+DEFAULT_INSECURE_SECRET_KEY = "CHANGE_ME_IN_PRODUCTION_ENV_VAR"
+MIN_PRODUCTION_SECRET_LENGTH = 32
+
+
+def validate_security_configuration(cfg: Settings | None = None) -> None:
+    """Fail-closed validation preventing unsafe startup configuration in production."""
+    target = cfg or settings
+    if str(target.environment or "").strip().lower() != "production":
+        return
+    raw_secret = str(target.secret_key or "").strip()
+    if not raw_secret or raw_secret == DEFAULT_INSECURE_SECRET_KEY or len(raw_secret) < MIN_PRODUCTION_SECRET_LENGTH:
+        raise RuntimeError(
+            "Invalid production security configuration: HEALTHTWIN_SECRET_KEY must be set to a strong "
+            "non-default secret of at least 32 characters."
+        )
+    if target.demo_login_enabled:
+        raise RuntimeError(
+            "Invalid production security configuration: HEALTHTWIN_DEMO_LOGIN_ENABLED must be disabled in production."
+        )
 
 
 settings = Settings()

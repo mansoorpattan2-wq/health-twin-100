@@ -54,6 +54,8 @@ class AuthService:
         self,
         email: str,
         full_name: str | None = None,
+        *,
+        email_verified: bool = False,
         create_if_missing: bool = True,
     ) -> tuple[User, dict, bool]:
         """Look up user in RBAC repository or provision strictly as VIEWER; never grants elevated claims."""
@@ -74,15 +76,22 @@ class AuthService:
                 )
             )
             was_created = True
+        else:
+            if user.role != UserRole.VIEWER and not email_verified:
+                raise AuthError(
+                    "Verified email is required before linking Firebase authentication to an elevated account"
+                )
         if not user.is_active:
             raise AuthError("This account has been deactivated")
         return user, self.issue_tokens_for_user(user), was_created
 
-    def refresh(self, refresh_token: str) -> dict:
+    def refresh(self, refresh_token: str, revoked_repo: object | None = None) -> dict:
         try:
             payload = decode_token(refresh_token, expected_type="refresh")
         except TokenError as exc:
             raise AuthError(str(exc)) from exc
+        if revoked_repo is not None and revoked_repo.is_revoked(payload.get("jti")):
+            raise AuthError("Refresh token has been revoked")
         user = self.repo.get_by_email(payload["sub"])
         if user is None or not user.is_active:
             raise AuthError("User no longer exists or is inactive")

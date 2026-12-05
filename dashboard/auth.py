@@ -16,7 +16,8 @@ import streamlit as st
 
 from dashboard.api_client import APIClientError, HealthTwinAPIClient
 
-AUTH_VERIFY_TTL_SECONDS = 120.0
+AUTH_VERIFY_TTL_DEV_SECONDS = 15.0
+AUTH_VERIFY_TTL_PROD_SECONDS = 0.0
 
 ROLE_RANK = {
     "viewer": 0,
@@ -33,6 +34,7 @@ def init_session_state() -> None:
         "auth_user": None,
         "auth_verified_tok": None,
         "auth_verified_at": 0.0,
+        "auth_backend_env": "development",
         "active_screen": "01. Executive Overview",
         "selected_target": "hhs_care_population",
         "selected_horizon_label": "cal_7d (7 Calendar Days)",
@@ -85,17 +87,20 @@ def perform_logout() -> None:
 
 
 def verify_or_refresh_user(cli: HealthTwinAPIClient) -> dict | None:
-    """Validate current JWT against /api/v1/users/me with TTL caching to eliminate per-click latency."""
+    """Validate current JWT against /api/v1/users/me; strict immediate check in production."""
     tok = st.session_state.get("auth_access_token")
     if not tok:
         return None
     cached_user = st.session_state.get("auth_user")
     verified_tok = st.session_state.get("auth_verified_tok")
     verified_at = float(st.session_state.get("auth_verified_at") or 0.0)
+    env_name = str(st.session_state.get("auth_backend_env") or "development").lower()
+    ttl = AUTH_VERIFY_TTL_PROD_SECONDS if env_name == "production" else AUTH_VERIFY_TTL_DEV_SECONDS
     if (
-        cached_user is not None
+        ttl > 0.0
+        and cached_user is not None
         and verified_tok == tok
-        and (time.monotonic() - verified_at) < AUTH_VERIFY_TTL_SECONDS
+        and (time.monotonic() - verified_at) < ttl
     ):
         return cached_user
     try:
@@ -105,7 +110,7 @@ def verify_or_refresh_user(cli: HealthTwinAPIClient) -> dict | None:
         st.session_state["auth_verified_at"] = time.monotonic()
         return profile
     except APIClientError as exc:
-        if exc.status_code == 401:
+        if exc.status_code in (401, 403):
             st.session_state["auth_access_token"] = None
             st.session_state["auth_refresh_token"] = None
             st.session_state["auth_user"] = None
@@ -184,6 +189,7 @@ def render_login_screen(cli: HealthTwinAPIClient) -> None:
             backend_env = str(f_v.result().get("environment", "development")).lower()
         except APIClientError:
             backend_env = "development"
+        st.session_state["auth_backend_env"] = backend_env
         try:
             fb_cfg = f_fb.result()
         except APIClientError:

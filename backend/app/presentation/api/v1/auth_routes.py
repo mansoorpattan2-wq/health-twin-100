@@ -1,22 +1,33 @@
 from __future__ import annotations
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from datetime import datetime, timezone
+from fastapi import APIRouter, Body, Depends, HTTPException, Request, status
 
 from app.application.services.audit_service import AuditService
 from app.application.services.auth_service import AuthError, AuthService, UserService
 from app.domain.entities.user import DomainError, User, UserRole
 from app.infrastructure.config.settings import settings
+from app.infrastructure.repositories.sqlalchemy_revoked_token_repository import SqlAlchemyRevokedTokenRepository
+from app.infrastructure.security.auth_throttle import AuthThrottleTracker
 from app.infrastructure.security.firebase_auth import (
     FirebaseAuthError,
     firebase_sign_in_with_password,
     firebase_sign_up_with_password,
     verify_firebase_id_token,
 )
-from app.presentation.dependencies.deps import get_audit_service, get_auth_service, get_current_user, get_user_service, require_role
+from app.infrastructure.security.jwt_handler import TokenError, decode_token
+from app.presentation.dependencies.deps import (
+    get_audit_service, get_auth_service, get_current_user, get_revoked_token_repo,
+    get_user_service, oauth2_scheme, require_role,
+)
 from app.presentation.schemas.auth_schemas import (
     ChangePasswordRequest, FirebaseConfigResponse, FirebaseExchangeRequest, LoginRequest,
-    RefreshRequest, RegisterRequest, RoleAssignmentRequest, StatusUpdateRequest,
+    LogoutRequest, RefreshRequest, RegisterRequest, RoleAssignmentRequest, StatusUpdateRequest,
     TokenResponse, UpdateProfileRequest, UserResponse,
 )
+from src.utils.logging_config import get_logger
+
+logger = get_logger("backend")
+_DEMO_EMAIL_SUFFIX = "@local.dev"
 
 router = APIRouter()
 
@@ -27,6 +38,48 @@ def _to_response(user: User) -> UserResponse:
 
 def _req_id(request: Request) -> str:
     return getattr(request.state, "request_id", "unknown")
+
+
+def _client_ip(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
+def _get_throttle(request: Request) -> AuthThrottleTracker | None:
+    return getattr(request.app.state, "auth_throttle", None)
+
+
+def _check_lockout(request: Request, identifier: str) -> None:
+    throttle = _get_throttle(request)
+    if throttle is None:
+        return
+    wait_sec = throttle.check_lockout(_client_ip(request), identifier)
+    if wait_sec > 0:
+        retry_hdr = str(max(1, int(wait_sec) + 1))
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "Too many failed authentication attempts. Please try again later.",
+            headers={"Retry-After": retry_hdr},
+        )
+
+
+def _record_auth_failure(request: Request, identifier: str) -> None:
+    throttle = _get_throttle(request)
+    if throttle is not None:
+        throttle.record_failure(_client_ip(request), identifier)
+
+
+def _clear_auth_failure(request: Request, identifier: str) -> None:
+    throttle = _get_throttle(request)
+    if throttle is not None:
+        throttle.clear(_client_ip(request), identifier)
+
+
+def _reject_demo_in_production(email: str) -> None:
+    if str(settings.environment or "").strip().lower() == "production" and email.strip().lower().endswith(_DEMO_EMAIL_SUFFIX):
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "Development demo accounts cannot be used in production.",
+        )
 
 
 @router.post("/auth/register", response_model=UserResponse, status_code=201, summary="Register a new user (viewer role)", tags=["auth"])
@@ -76,9 +129,12 @@ def login(
     auth_service: AuthService = Depends(get_auth_service),
     audit: AuditService = Depends(get_audit_service),
 ):
+    _reject_demo_in_production(body.email)
+    _check_lockout(request, body.email)
     try:
         tokens = auth_service.login(body.email, body.password)
     except AuthError as exc:
+        _record_auth_failure(request, body.email)
         audit.log_event(
             user_email=body.email,
             action="auth.login.failed",
@@ -87,6 +143,7 @@ def login(
             request_id=_req_id(request),
         )
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, str(exc)) from exc
+    _clear_auth_failure(request, body.email)
     audit.log_event(
         user_email=body.email,
         action="auth.login",
@@ -102,11 +159,14 @@ def refresh(
     body: RefreshRequest,
     request: Request,
     auth_service: AuthService = Depends(get_auth_service),
+    revoked_repo: SqlAlchemyRevokedTokenRepository = Depends(get_revoked_token_repo),
     audit: AuditService = Depends(get_audit_service),
 ):
     try:
-        tokens = auth_service.refresh(body.refresh_token)
-    except AuthError as exc:
+        payload = decode_token(body.refresh_token, expected_type="refresh")
+        _reject_demo_in_production(str(payload.get("sub") or ""))
+        tokens = auth_service.refresh(body.refresh_token, revoked_repo=revoked_repo)
+    except (TokenError, AuthError) as exc:
         audit.log_event(
             user_email=None,
             action="auth.refresh.failed",
@@ -125,12 +185,32 @@ def refresh(
     return TokenResponse(**tokens)
 
 
-@router.post("/auth/logout", status_code=204, summary="Log out (stateless JWT; client discards tokens)", tags=["auth"])
+@router.post("/auth/logout", status_code=204, summary="Log out and revoke active access & refresh tokens", tags=["auth"])
 def logout(
     request: Request,
+    body: LogoutRequest | None = Body(default=None),
+    token: str | None = Depends(oauth2_scheme),
     user: User = Depends(get_current_user),
+    revoked_repo: SqlAlchemyRevokedTokenRepository = Depends(get_revoked_token_repo),
     audit: AuditService = Depends(get_audit_service),
 ):
+    if token:
+        try:
+            acc_payload = decode_token(token, expected_type="access")
+            exp_ts = acc_payload.get("exp")
+            exp_dt = datetime.fromtimestamp(float(exp_ts), tz=timezone.utc) if exp_ts else datetime.now(timezone.utc)
+            revoked_repo.revoke_token(str(acc_payload.get("jti") or ""), "access", user.email, exp_dt)
+        except TokenError:
+            pass
+    if body and body.refresh_token:
+        try:
+            ref_payload = decode_token(body.refresh_token, expected_type="refresh")
+            if ref_payload.get("sub") == user.email:
+                exp_ts = ref_payload.get("exp")
+                exp_dt = datetime.fromtimestamp(float(exp_ts), tz=timezone.utc) if exp_ts else datetime.now(timezone.utc)
+                revoked_repo.revoke_token(str(ref_payload.get("jti") or ""), "refresh", user.email, exp_dt)
+        except TokenError:
+            pass
     audit.log_event(
         user_email=user.email,
         action="auth.logout",
@@ -174,14 +254,29 @@ def firebase_exchange(
     auth_service: AuthService = Depends(get_auth_service),
     audit: AuditService = Depends(get_audit_service),
 ):
-    project_id, _ = _require_firebase_enabled()
+    project_id, api_key = _require_firebase_enabled()
+    _check_lockout(request, "firebase_exchange")
     try:
-        verified = verify_firebase_id_token(body.id_token, project_id=project_id)
+        verified = verify_firebase_id_token(
+            body.id_token,
+            project_id=project_id,
+            check_revoked=bool(settings.firebase_check_revoked),
+            api_key=api_key,
+        )
+        _reject_demo_in_production(verified["email"])
         user, tokens, was_created = auth_service.authenticate_or_provision_firebase(
             email=verified["email"],
             full_name=body.full_name or verified.get("full_name"),
+            email_verified=bool(verified.get("email_verified", False)),
         )
+    except HTTPException:
+        raise
     except (FirebaseAuthError, AuthError, DomainError) as exc:
+        _record_auth_failure(request, "firebase_exchange")
+        logger.warning(
+            "Firebase ID token exchange rejected",
+            extra={"request_id": _req_id(request), "reason": str(exc)},
+        )
         audit.log_event(
             user_email=None,
             action="auth.firebase.exchange.failed",
@@ -189,7 +284,13 @@ def firebase_exchange(
             status_code=status.HTTP_401_UNAUTHORIZED,
             request_id=_req_id(request),
         )
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, str(exc)) from exc
+        public_msg = (
+            str(exc)
+            if isinstance(exc, AuthError)
+            else "Invalid or expired Firebase ID token."
+        )
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, public_msg) from exc
+    _clear_auth_failure(request, "firebase_exchange")
     audit.log_event(
         user_email=user.email,
         action="auth.firebase.exchange.provisioned" if was_created else "auth.firebase.exchange",
@@ -208,15 +309,23 @@ def firebase_login(
     audit: AuditService = Depends(get_audit_service),
 ):
     project_id, api_key = _require_firebase_enabled()
+    _reject_demo_in_production(body.email)
+    _check_lockout(request, body.email)
     if not api_key:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Firebase API key is not configured.")
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Firebase authentication is unavailable.")
     try:
         verified = firebase_sign_in_with_password(body.email, body.password, api_key=api_key, project_id=project_id)
         user, tokens, was_created = auth_service.authenticate_or_provision_firebase(
             email=verified["email"],
             full_name=verified.get("full_name"),
+            email_verified=bool(verified.get("email_verified", False)),
         )
     except (FirebaseAuthError, AuthError, DomainError) as exc:
+        _record_auth_failure(request, body.email)
+        logger.warning(
+            "Firebase password login rejected",
+            extra={"request_id": _req_id(request), "reason": str(exc)},
+        )
         audit.log_event(
             user_email=body.email,
             action="auth.firebase.login.failed",
@@ -224,7 +333,13 @@ def firebase_login(
             status_code=status.HTTP_401_UNAUTHORIZED,
             request_id=_req_id(request),
         )
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, str(exc)) from exc
+        public_msg = (
+            str(exc)
+            if isinstance(exc, AuthError)
+            else "Invalid Firebase email or password."
+        )
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, public_msg) from exc
+    _clear_auth_failure(request, body.email)
     audit.log_event(
         user_email=user.email,
         action="auth.firebase.login.provisioned" if was_created else "auth.firebase.login",
@@ -254,14 +369,15 @@ def firebase_register(
             status.HTTP_403_FORBIDDEN,
             "Public registration is restricted to the 'viewer' role; administrator assignment is required for elevated roles",
         )
+    _reject_demo_in_production(body.email)
     project_id, api_key = _require_firebase_enabled()
     if not api_key:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Firebase API key is not configured.")
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Firebase authentication is unavailable.")
     try:
         User.validate_password_strength(body.password)
         norm_email = body.email.strip().lower()
         if auth_service.repo.get_by_email(body.email.strip()) or auth_service.repo.get_by_email(norm_email):
-            raise AuthError(f"A user with email '{body.email}' already exists")
+            raise AuthError("An account with this email already exists.")
         verified = firebase_sign_up_with_password(
             body.email,
             body.password,
@@ -272,8 +388,13 @@ def firebase_register(
         user, _tokens, _created = auth_service.authenticate_or_provision_firebase(
             email=verified["email"],
             full_name=body.full_name,
+            email_verified=bool(verified.get("email_verified", False)),
         )
     except (FirebaseAuthError, AuthError, DomainError) as exc:
+        logger.warning(
+            "Firebase registration failed",
+            extra={"request_id": _req_id(request), "reason": str(exc)},
+        )
         audit.log_event(
             user_email=body.email,
             action="auth.firebase.register.failed",
@@ -281,7 +402,12 @@ def firebase_register(
             status_code=status.HTTP_400_BAD_REQUEST,
             request_id=_req_id(request),
         )
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
+        public_msg = (
+            str(exc)
+            if isinstance(exc, (AuthError, DomainError))
+            else "Unable to register Firebase account."
+        )
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, public_msg) from exc
     audit.log_event(
         user_email=user.email,
         action="auth.firebase.register",

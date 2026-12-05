@@ -57,15 +57,26 @@ class RequestSizeLimitMiddleware(BaseHTTPMiddleware):
 class RateLimitMiddleware(BaseHTTPMiddleware):
     def __init__(self, app):
         super().__init__(app)
-        self._hits: dict[str, deque] = defaultdict(deque)
+        self._hits: dict[tuple[str, str], deque] = defaultdict(deque)
 
     async def dispatch(self, request: Request, call_next):
         client_ip = request.client.host if request.client else "unknown"
+        is_auth_path = request.url.path.startswith("/api/v1/auth/")
+        bucket = "auth" if is_auth_path else "api"
+        limit = (
+            settings.auth_rate_limit_requests_per_minute
+            if is_auth_path
+            else settings.rate_limit_requests_per_minute
+        )
         now = time.time()
-        window = self._hits[client_ip]
+        window = self._hits[(client_ip, bucket)]
         while window and now - window[0] > 60:
             window.popleft()
-        if len(window) >= settings.rate_limit_requests_per_minute:
-            return JSONResponse(status_code=429, content={"error": "rate_limit_exceeded", "detail": "Too many requests, slow down"})
+        if len(window) >= limit:
+            return JSONResponse(
+                status_code=429,
+                content={"error": "rate_limit_exceeded", "detail": "Too many requests, slow down"},
+                headers={"Retry-After": "60"},
+            )
         window.append(now)
         return await call_next(request)

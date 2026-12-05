@@ -46,3 +46,15 @@ class UACScenarioModel(Base):
     payload_json: Mapped[str] = mapped_column(Text, nullable=False)
     created_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class RevokedTokenModel(Base):
+    """Persistent store of revoked HealthTwin JWT identifiers (jti) for logout & refresh invalidation."""
+
+    __tablename__ = "revoked_tokens"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    jti: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
+    token_type: Mapped[str] = mapped_column(String(16), nullable=False)
+    user_email: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    revoked_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))

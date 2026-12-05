@@ -8,8 +8,9 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
-from app.infrastructure.config.settings import settings
+from app.infrastructure.config.settings import settings, validate_security_configuration
 from app.infrastructure.database.session import init_db
+from app.infrastructure.security.auth_throttle import AuthThrottleTracker
 from app.presentation.api.v1.router import api_v1_router
 from app.presentation.middleware.middleware import (
     RateLimitMiddleware, RequestIDMiddleware, RequestSizeLimitMiddleware, SecurityHeadersMiddleware, TimingLoggingMiddleware,
@@ -21,6 +22,7 @@ logger = get_logger("backend")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    validate_security_configuration(settings)
     logger.info("HealthTwin AI backend starting up", extra={"environment": settings.environment})
     init_db()
     yield
@@ -28,6 +30,7 @@ async def lifespan(app: FastAPI):
 
 
 def create_app() -> FastAPI:
+    validate_security_configuration(settings)
     app = FastAPI(
         title=settings.app_name,
         version=settings.api_version,
@@ -37,6 +40,10 @@ def create_app() -> FastAPI:
             "digital twin simulation) via secure, versioned REST APIs."
         ),
         lifespan=lifespan,
+    )
+    app.state.auth_throttle = AuthThrottleTracker(
+        max_failed_attempts=settings.auth_max_failed_attempts,
+        max_lockout_seconds=settings.auth_lockout_seconds,
     )
 
     app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -49,9 +56,15 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(HTTPException)
     async def http_exception_handler(request: Request, exc: HTTPException):
-        return JSONResponse(status_code=exc.status_code, content={
-            "error": "http_error", "detail": exc.detail, "request_id": getattr(request.state, "request_id", None),
-        })
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={
+                "error": "http_error",
+                "detail": exc.detail,
+                "request_id": getattr(request.state, "request_id", None),
+            },
+            headers=exc.headers,
+        )
 
     @app.exception_handler(ValidationError)
     async def validation_exception_handler(request: Request, exc: ValidationError):
