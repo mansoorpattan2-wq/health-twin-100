@@ -1,10 +1,43 @@
+# Python caches & environments
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
-catboost_info/
-backend/data/*.db
+venv/
+env/
+
+# Environment variables & secrets (never commit credentials)
+.env
+.env.*
+!.env.example
+.secrets/
+*firebase-adminsdk*.json
+*serviceAccount*.json
+*service-account*.json
+credentials*.json
+*.pem
+*.key
+*.p12
+
+# SQLite databases & local runtime state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/data/*.db*
+
+# Local logs, ML temp outputs & archives
 logs/*.log
+catboost_info/
 data/processed/*
 !data/processed/.gitkeep
-.env
+*.zip
+
+# OS clutter
+.DS_Store
+Thumbs.db
