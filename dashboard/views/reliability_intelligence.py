@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -35,10 +37,19 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
     )
 
     tok = _tok_key(cli)
-    with st.spinner("Loading reliability & benchmark matrices..."):
-        rel_all, err_r = safe_call(cached_get_reliability, tok, cli.base_url, cli.access_token)
-        bench, _ = safe_call(cached_get_benchmarks, tok, cli.base_url, cli.access_token)
-        champs, _ = safe_call(cached_get_champions, tok, cli.base_url, cli.access_token)
+    t_order = list(TARGET_DISPLAY_NAMES.keys())
+    cur_t = st.session_state.get("selected_target", t_order[0])
+    if cur_t not in t_order:
+        cur_t = t_order[0]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        f_r = pool.submit(safe_call, cached_get_reliability, tok, cli.base_url, cli.access_token)
+        f_b = pool.submit(safe_call, cached_get_benchmarks, tok, cli.base_url, cli.access_token)
+        f_c = pool.submit(safe_call, cached_get_champions, tok, cli.base_url, cli.access_token)
+        f_tr = pool.submit(safe_call, cached_get_target_reliability, tok, cli.base_url, cli.access_token, cur_t)
+        rel_all, err_r = f_r.result()
+        bench, _ = f_b.result()
+        champs, _ = f_c.result()
+        tgt_rel, _ = f_tr.result()
 
     if err_r is not None or not rel_all:
         render_unavailable_panel("Reliability Report", err_r.message if err_r else "Unavailable")
@@ -96,13 +107,21 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
     # Drill-down selector for target + horizon metrics & 13-model rankings
     c1, c2 = st.columns([1.4, 1.4])
     with c1:
-        target = st.selectbox("Inspect Target Metrics", t_order, format_func=lambda k: TARGET_DISPLAY_NAMES[k], key="rel_tgt")
+        target = st.selectbox(
+            "Inspect Target Metrics",
+            t_order,
+            index=t_order.index(cur_t),
+            format_func=lambda k: TARGET_DISPLAY_NAMES[k],
+            key="rel_tgt",
+        )
+        st.session_state["selected_target"] = target
     with c2:
         h_labels = [h[3] for h in HORIZON_OPTIONS]
         h_label = st.selectbox("Inspect Horizon Rankings", h_labels, index=4, key="rel_hor")
     hk, _, _ = parse_horizon_label(h_label)
 
-    tgt_rel, _ = safe_call(cached_get_target_reliability, tok, cli.base_url, cli.access_token, target)
+    if target != cur_t:
+        tgt_rel, _ = safe_call(cached_get_target_reliability, tok, cli.base_url, cli.access_token, target)
     champ_map = {(c["target"], c["horizon_key"]): c for c in ((champs or {}).get("champions") or [])}
 
     if tgt_rel:

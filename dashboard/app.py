@@ -37,14 +37,14 @@ from dashboard.views import (
 )
 
 SCREENS = {
-    "01. Executive Overview": ("01 Terminal", executive_overview.render),
-    "02. Forecast Explorer": ("02 Forecast", forecast_explorer.render),
-    "03. ExplainX": ("03 ExplainX", explainx_view.render),
-    "04. Reliability & Model Intelligence": ("04 Reliability", reliability_intelligence.render),
-    "05. Risk, Drift & Regime Monitoring": ("05 Drift & Regimes", drift_regime_view.render),
-    "06. Scenario Simulator": ("06 Simulator", scenario_simulator.render),
-    "07. Decision Intelligence": ("07 Decision Intel", decision_intelligence_view.render),
-    "08. Reports & Administration": ("08 Reports", reports_admin.render),
+    "01. Executive Overview": ("01 · Executive Overview", executive_overview.render),
+    "02. Forecast Explorer": ("02 · Forecast Explorer", forecast_explorer.render),
+    "03. ExplainX": ("03 · ExplainX", explainx_view.render),
+    "04. Reliability & Model Intelligence": ("04 · Reliability & Models", reliability_intelligence.render),
+    "05. Risk, Drift & Regime Monitoring": ("05 · Drift & Regimes", drift_regime_view.render),
+    "06. Scenario Simulator": ("06 · Scenario Simulator", scenario_simulator.render),
+    "07. Decision Intelligence": ("07 · Decision Intelligence", decision_intelligence_view.render),
+    "08. Reports & Administration": ("08 · Reports & Admin", reports_admin.render),
 }
 
 
@@ -53,7 +53,7 @@ def main() -> None:
         page_title="HealthTwin AI — UAC Mission Control",
         page_icon="HT",
         layout="wide",
-        initial_sidebar_state="collapsed",
+        initial_sidebar_state="expanded",
     )
     init_session_state()
     inject_theme_css(reduced_motion=bool(st.session_state.get("reduced_motion", False)))
@@ -65,73 +65,80 @@ def main() -> None:
         render_login_screen(cli)
         return
 
-    # Optional slim sidebar for accessibility & session utilities (top pills own active_screen)
+    role_str = str(user.get("role", "")).upper()
+    active_key = st.session_state["active_screen"]
+
+    # Left Sidebar owns ALL 8 navigation items cleanly + preferences
     with st.sidebar:
         st.markdown(
-            """
-            <div style="padding:0.2rem 0 0.6rem 0;border-bottom:1px solid rgba(134,153,170,0.22);margin-bottom:0.7rem;">
-              <div class="ht-kicker">HHS UAC PROGRAM</div>
-              <div style="font-size:1.15rem;font-weight:700;color:#F0EEE6;">HealthTwin AI</div>
-              <div style="font-size:0.74rem;color:#8699AA;">Terminal Preferences</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.caption(f"Active Screen: **{st.session_state['active_screen']}**")
-        st.session_state["reduced_motion"] = st.checkbox("Reduced Motion", value=bool(st.session_state.get("reduced_motion", False)))
-        if st.button("Clear Cache & Refresh", use_container_width=True):
-            st.cache_data.clear()
-            st.rerun()
-        if st.button("Sign Out", use_container_width=True):
-            perform_logout()
-            st.rerun()
-
-    # Top Horizontal Mission Control Command Header + Pill Bar
-    role_str = str(user.get("role", "")).upper()
-    c_brand, c_actions = st.columns([3.8, 1.3])
-    with c_brand:
-        st.markdown(
             f"""
-            <div class="ht-cmd-topbar">
-              <div class="ht-brand-wrap">
+            <div style="padding:0.15rem 0 0.65rem 0;border-bottom:1px solid rgba(32,198,210,0.20);margin-bottom:0.65rem;">
+              <div class="ht-kicker">HHS UAC PROGRAM</div>
+              <div style="display:flex;align-items:center;gap:8px;">
                 <span class="ht-brand-dot"></span>
-                <div>
-                  <span style="font-weight:700;font-size:0.98rem;color:#F0EEE6;letter-spacing:0.01em;">HealthTwin AI</span>
-                  <span style="color:#20C6D2;font-weight:700;font-size:0.78rem;margin-left:8px;">MISSION CONTROL</span>
-                  <span style="color:#8699AA;font-size:0.74rem;margin-left:10px;">U.S. HHS UAC Care Load &amp; Placement Forecasting</span>
-                </div>
+                <span style="font-size:1.15rem;font-weight:700;color:#F0EEE6;">HealthTwin AI</span>
               </div>
-              <div style="font-size:0.74rem;color:#C9D2DB;">
+              <div style="font-size:0.74rem;color:#8699AA;margin-top:4px;">
                 <span class="ht-badge ht-badge-forecast">{role_str}</span>
-                <span style="margin-left:6px;color:#8699AA;">{user.get('full_name')}</span>
+                <span style="margin-left:6px;">{user.get('full_name')}</span>
               </div>
             </div>
+            <div class="ht-card-label" style="margin-bottom:6px;">MISSION CONTROL MODULES</div>
             """,
             unsafe_allow_html=True,
         )
-    with c_actions:
-        b_ref, b_out = st.columns(2, gap="small")
-        if b_ref.button("Refresh", key="top_refresh_btn", use_container_width=True):
+
+        for full_key, (nav_lbl, _) in SCREENS.items():
+            is_act = full_key == active_key
+            if st.button(
+                nav_lbl,
+                key=f"side_nav_{full_key}",
+                type="primary" if is_act else "secondary",
+                use_container_width=True,
+            ):
+                if not is_act:
+                    st.session_state["active_screen"] = full_key
+                    st.rerun()
+
+        st.markdown("<hr class='ht-rule'/>", unsafe_allow_html=True)
+        st.caption(
+            f"Target: **{st.session_state['selected_target']}**\n\n"
+            f"Horizon: **{st.session_state['selected_horizon_label']}**"
+        )
+        st.session_state["reduced_motion"] = st.checkbox(
+            "Reduced Motion",
+            value=bool(st.session_state.get("reduced_motion", False)),
+        )
+        sb1, sb2 = st.columns(2, gap="small")
+        if sb1.button("Refresh", key="side_refresh_btn", use_container_width=True):
             st.cache_data.clear()
+            st.session_state.pop("_scenarios_cache", None)
             st.rerun()
-        if b_out.button("Sign Out", key="top_signout_btn", use_container_width=True):
+        if sb2.button("Sign Out", key="side_signout_btn", use_container_width=True):
             perform_logout()
             st.rerun()
 
-    # Horizontal 8-Screen Terminal Pill Navigation
-    nav_cols = st.columns(len(SCREENS), gap="small")
-    active_key = st.session_state["active_screen"]
-    for col, (full_key, (short_lbl, _)) in zip(nav_cols, SCREENS.items()):
-        is_act = full_key == active_key
-        if col.button(
-            short_lbl,
-            key=f"top_nav_{full_key}",
-            type="primary" if is_act else "secondary",
-            use_container_width=True,
-        ):
-            if not is_act:
-                st.session_state["active_screen"] = full_key
-                st.rerun()
+    # Slim Full-Width Top Command Bar (Refresh & Sign Out live cleanly in Left Sidebar)
+    active_label = SCREENS[active_key][0]
+    st.markdown(
+        f"""
+        <div class="ht-cmd-topbar">
+          <div class="ht-brand-wrap">
+            <span class="ht-brand-dot"></span>
+            <div>
+              <span style="font-weight:700;font-size:0.96rem;color:#F0EEE6;letter-spacing:0.01em;">HealthTwin AI</span>
+              <span style="color:#20C6D2;font-weight:700;font-size:0.76rem;margin-left:8px;">MISSION CONTROL</span>
+              <span style="color:#8699AA;font-size:0.74rem;margin-left:10px;">{active_label}</span>
+            </div>
+          </div>
+          <div style="font-size:0.74rem;color:#C9D2DB;">
+            <span class="ht-badge ht-badge-forecast">{role_str}</span>
+            <span style="margin-left:6px;color:#8699AA;">{user.get('full_name')}</span>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     _, render_fn = SCREENS[st.session_state["active_screen"]]
     render_fn(build_client(), user)

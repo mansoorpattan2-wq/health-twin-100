@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -16,7 +18,14 @@ from dashboard.components import (
     severity_html,
 )
 from dashboard.theme import PALETTE
-from dashboard.views.common import _tok_key, cached_get_drift, cached_get_regimes, safe_call
+from dashboard.views.common import (
+    _tok_key,
+    cached_get_diagnostics,
+    cached_get_drift,
+    cached_get_regimes,
+    resolve_cached_cli_call,
+    safe_call,
+)
 
 
 def render(cli: HealthTwinAPIClient, user: dict) -> None:
@@ -27,9 +36,11 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
     )
 
     tok = _tok_key(cli)
-    with st.spinner("Loading drift & regime diagnostics..."):
-        drift_rep, err_d = safe_call(cached_get_drift, tok, cli.base_url, cli.access_token)
-        reg_rep, err_reg = safe_call(cached_get_regimes, tok, cli.base_url, cli.access_token)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_d = pool.submit(safe_call, cached_get_drift, tok, cli.base_url, cli.access_token)
+        f_r = pool.submit(safe_call, cached_get_regimes, tok, cli.base_url, cli.access_token)
+        drift_rep, err_d = f_d.result()
+        reg_rep, err_reg = f_r.result()
 
     if err_d or not drift_rep:
         render_unavailable_panel("Drift Monitoring", err_d.message if err_d else "Unavailable")
@@ -172,7 +183,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         else:
             r_tgt = st.selectbox("Select Target for OOS Residual Trace", list(TARGET_DISPLAY_NAMES.keys()), key="res_tgt")
             try:
-                res_d = cli.get_diagnostics(r_tgt, horizon=1, horizon_type="obs")
+                res_d = resolve_cached_cli_call(cli, cached_get_diagnostics, cli.get_diagnostics, r_tgt, 1, "obs")
                 ss = res_d.get("summary_stats", {})
                 ind = res_d.get("independence_checks", {})
                 st.json({"summary_stats": ss, "independence_checks": ind, "heteroscedasticity": res_d.get("heteroscedasticity")})

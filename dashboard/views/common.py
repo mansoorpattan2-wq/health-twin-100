@@ -53,69 +53,112 @@ def _pooled_get(base_url: str, access_token: str | None, path: str, params: dict
     return resp.json()
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_domain(_cli_tok: str, base_url: str, access_token: str | None) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/domain")
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_decision_summary(
     _cli_tok: str, base_url: str, access_token: str | None, horizon: int, horizon_type: str
 ) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/decision-summary", {"horizon": horizon, "horizon_type": horizon_type})
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_decision_insights(
     _cli_tok: str, base_url: str, access_token: str | None, horizon: int, horizon_type: str
 ) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/decision-insights", {"horizon": horizon, "horizon_type": horizon_type})
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_history(
     _cli_tok: str, base_url: str, access_token: str | None, metric: str, limit: int
 ) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, f"/api/v1/uac/history/{metric}", {"limit": limit})
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_reliability(_cli_tok: str, base_url: str, access_token: str | None) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/reliability")
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_target_reliability(
     _cli_tok: str, base_url: str, access_token: str | None, target: str
 ) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, f"/api/v1/uac/reliability/{target}")
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_drift(_cli_tok: str, base_url: str, access_token: str | None) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/drift")
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_regimes(_cli_tok: str, base_url: str, access_token: str | None) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/regimes")
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_benchmarks(_cli_tok: str, base_url: str, access_token: str | None) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/benchmarks")
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_champions(_cli_tok: str, base_url: str, access_token: str | None) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, "/api/v1/uac/champions")
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_get_interval_cal(
     _cli_tok: str, base_url: str, access_token: str | None, target: str
 ) -> dict[str, Any]:
     return _pooled_get(base_url, access_token, f"/api/v1/uac/interval-calibration/{target}")
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def cached_get_explain(
+    _cli_tok: str, base_url: str, access_token: str | None, target: str, horizon: int, horizon_type: str
+) -> dict[str, Any]:
+    return _pooled_get(
+        base_url,
+        access_token,
+        f"/api/v1/uac/explain/{target}",
+        {"horizon": horizon, "horizon_type": horizon_type},
+    )
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def cached_get_forecast(
+    _cli_tok: str, base_url: str, access_token: str | None, target: str, horizon: int, horizon_type: str
+) -> dict[str, Any]:
+    return _pooled_get(
+        base_url,
+        access_token,
+        f"/api/v1/uac/forecast/{target}",
+        {"horizon": horizon, "horizon_type": horizon_type},
+    )
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def cached_get_diagnostics(
+    _cli_tok: str, base_url: str, access_token: str | None, target: str, horizon: int, horizon_type: str
+) -> dict[str, Any]:
+    return _pooled_get(
+        base_url,
+        access_token,
+        f"/api/v1/uac/diagnostics/{target}",
+        {"horizon": horizon, "horizon_type": horizon_type},
+    )
+
+
+def resolve_cached_cli_call(cli: HealthTwinAPIClient, cached_fn, direct_method, *args) -> Any:
+    """Use pooled @st.cache_data fast path in live runtime; delegate directly for test stubs."""
+    if type(cli) is HealthTwinAPIClient and cli._transport is None:
+        return cached_fn(_tok_key(cli), cli.base_url, cli.access_token, *args)
+    return direct_method(*args)
 
 
 def safe_call(fn, *args, fallback: Any = None) -> tuple[Any, APIClientError | None]:

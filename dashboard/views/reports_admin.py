@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+
 import pandas as pd
 import streamlit as st
 
@@ -13,6 +15,7 @@ from dashboard.components import (
     render_non_causal_banner,
     render_screen_header,
 )
+from dashboard.views.common import cached_get_champions, resolve_cached_cli_call
 
 REPORT_TYPE_LABELS = {
     "executive": "Executive Decision Brief (All Sections + Scenarios)",
@@ -99,16 +102,21 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         with c_sys:
             st.subheader("Backend Connectivity & Registry Readiness")
             try:
-                h = cli.health()
-                r = cli.readiness()
-                v = cli.version()
-                champs = cli.get_champions()
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    f_h = pool.submit(cli.health)
+                    f_r = pool.submit(cli.readiness)
+                    f_v = pool.submit(cli.version)
+                    f_c = pool.submit(resolve_cached_cli_call, cli, cached_get_champions, cli.get_champions)
+                    h = f_h.result()
+                    r = f_r.result()
+                    v = f_v.result()
+                    champs = f_c.result()
                 st.json(
                     {
                         "health": h,
                         "readiness": r,
                         "version": v,
-                        "persisted_uac_champions_count": champs.get("count"),
+                        "persisted_uac_champions_count": (champs or {}).get("count"),
                     }
                 )
             except APIClientError as exc:

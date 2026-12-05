@@ -10,8 +10,12 @@ from app.domain.uac import VALID_UAC_METRICS, VALID_UAC_TARGETS, build_uac_domai
 from app.infrastructure.integrations.uac_integration import UACArtifactRepository
 from src.uac.domain import UAC_METRICS
 
-_INSIGHTS_CACHE: dict[tuple[str, str, float], dict[str, Any]] = {}
-_FORECAST_CACHE: dict[tuple[str, str, str, float, float], dict[str, Any]] = {}
+_INSIGHTS_CACHE: dict[tuple[str, str, int], dict[str, Any]] = {}
+_FORECAST_CACHE: dict[tuple[str, str, str, int, int], dict[str, Any]] = {}
+_EXPLAIN_CACHE: dict[tuple[str, str, str, int, int, int], dict[str, Any]] = {}
+_BENCH_CACHE: dict[tuple[str, int], dict[str, Any]] = {}
+_RELIABILITY_CACHE: dict[tuple[str, int], dict[str, Any]] = {}
+_CHAMPIONS_CACHE: dict[tuple[str, int], dict[str, Any]] = {}
 
 
 class UACDomainService:
@@ -76,8 +80,8 @@ class UACDomainService:
         h_key = UACForecastServer.resolve_horizon_key(horizon_type, int(horizon))
         csv_p = Path(self.repo.root) / "data/uac_processed/uac_processed_latest.csv"
         idx_p = Path(self.repo.root) / f"data/uac_model_registry/champion_{target}__{h_key}.json"
-        csv_mt = csv_p.stat().st_mtime if csv_p.exists() else -1.0
-        idx_mt = idx_p.stat().st_mtime if idx_p.exists() else -1.0
+        csv_mt = csv_p.stat().st_mtime_ns if csv_p.exists() else -1
+        idx_mt = idx_p.stat().st_mtime_ns if idx_p.exists() else -1
         ck = (str(self.repo.root), target, h_key, csv_mt, idx_mt)
         if ck in _FORECAST_CACHE:
             return dict(_FORECAST_CACHE[ck])
@@ -108,12 +112,25 @@ class UACDomainService:
         return dict(payload)
 
     def list_champions(self) -> dict[str, Any]:
+        reg_dir = Path(self.repo.root) / "data/uac_model_registry"
+        reg_mt = reg_dir.stat().st_mtime_ns if reg_dir.exists() else -1
+        ck = (str(self.repo.root), reg_mt)
+        if ck in _CHAMPIONS_CACHE:
+            return dict(_CHAMPIONS_CACHE[ck])
         from src.uac.serving import UACForecastServer
 
         champions = UACForecastServer(self.repo.root).list_available_champions()
-        return {"count": len(champions), "champions": champions}
+        payload = {"count": len(champions), "champions": champions}
+        _CHAMPIONS_CACHE[ck] = payload
+        return dict(payload)
 
     def get_benchmark_overview(self) -> dict[str, Any]:
+        bench_p = Path(self.repo.root) / "reports/uac_benchmark_suite/uac_benchmark_results.json"
+        bench_mt = bench_p.stat().st_mtime_ns if bench_p.exists() else -1
+        ck = (str(self.repo.root), bench_mt)
+        if ck in _BENCH_CACHE:
+            return dict(_BENCH_CACHE[ck])
+
         raw = self.repo.load_benchmark_results()
         # Sanitize to strip any local filesystem paths while preserving full scientific metadata
         audit = dict(raw.get("integrity_audit") or {})
@@ -140,7 +157,7 @@ class UACDomainService:
                 "excluded_models": tinfo.get("excluded_models"),
                 "horizons": horizons_clean,
             }
-        return {
+        out = {
             "run_id": raw.get("run_id"),
             "generated_at_utc": raw.get("generated_at_utc"),
             "pipeline_version": raw.get("pipeline_version"),
@@ -149,6 +166,8 @@ class UACDomainService:
             "cross_target_analysis": raw.get("cross_target_analysis"),
             "targets": targets_summary,
         }
+        _BENCH_CACHE[ck] = out
+        return dict(out)
 
     # ------------------------------------------------------------------
     # Phase 0.4: ExplainX & Forecast Reliability
@@ -169,6 +188,23 @@ class UACDomainService:
     ) -> dict[str, Any]:
         self._validate_target(target)
         from src.uac.explainx import UACExplainXEngine
+        from src.uac.serving import UACForecastServer
+
+        h_key = UACForecastServer.resolve_horizon_key(horizon_type, int(horizon))
+        root_p = Path(self.repo.root)
+        csv_p = root_p / "data/uac_processed/uac_processed_latest.csv"
+        idx_p = root_p / f"data/uac_model_registry/champion_{target}__{h_key}.json"
+        exp_p = root_p / "reports/uac_explainability/uac_explainx_summary.json"
+        ck = (
+            str(root_p),
+            target,
+            h_key,
+            csv_p.stat().st_mtime_ns if csv_p.exists() else -1,
+            idx_p.stat().st_mtime_ns if idx_p.exists() else -1,
+            exp_p.stat().st_mtime_ns if exp_p.exists() else -1,
+        )
+        if use_cache and ck in _EXPLAIN_CACHE:
+            return dict(_EXPLAIN_CACHE[ck])
 
         engine = UACExplainXEngine(self.repo.root)
         res = engine.explain(
@@ -177,9 +213,18 @@ class UACDomainService:
             horizon_value=horizon,
             use_cache=use_cache,
         )
-        return res.to_public_dict()
+        payload = res.to_public_dict()
+        if use_cache:
+            _EXPLAIN_CACHE[ck] = payload
+        return dict(payload)
 
     def get_reliability_overview(self) -> dict[str, Any]:
+        rel_p = Path(self.repo.root) / "reports/uac_explainability/uac_reliability_report.json"
+        rel_mt = rel_p.stat().st_mtime_ns if rel_p.exists() else -1
+        ck = (str(self.repo.root), rel_mt)
+        if ck in _RELIABILITY_CACHE:
+            return dict(_RELIABILITY_CACHE[ck])
+
         report = self.repo.load_reliability_report()
         compact_targets = {}
         for t, tinfo in (report.get("targets") or {}).items():
@@ -201,7 +246,7 @@ class UACDomainService:
                     for h in (tinfo.get("horizons") or [])
                 ],
             }
-        return {
+        out = {
             "pipeline_version": report.get("pipeline_version"),
             "generated_at_utc": report.get("generated_at_utc"),
             "indicator_definition": report.get("indicator_definition"),
@@ -209,6 +254,8 @@ class UACDomainService:
             "interval_comparison_summary": report.get("interval_comparison_summary"),
             "targets": compact_targets,
         }
+        _RELIABILITY_CACHE[ck] = out
+        return dict(out)
 
     def get_target_reliability(
         self,
@@ -307,8 +354,8 @@ class UACDomainService:
         root_p = Path(self.repo.root)
         summary_p = root_p / "reports/uac_decision_engine/uac_decision_insights_summary.json"
         csv_p = root_p / "data/uac_processed/uac_processed_latest.csv"
-        mtime_sig = (summary_p.stat().st_mtime if summary_p.exists() else 0.0) + (
-            csv_p.stat().st_mtime if csv_p.exists() else 0.0
+        mtime_sig = (summary_p.stat().st_mtime_ns if summary_p.exists() else 0) + (
+            csv_p.stat().st_mtime_ns if csv_p.exists() else 0
         )
         ck = (str(root_p), h_key, mtime_sig)
         if ck in _INSIGHTS_CACHE:

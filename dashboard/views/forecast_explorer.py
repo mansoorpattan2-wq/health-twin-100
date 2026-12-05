@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -22,8 +24,10 @@ from dashboard.theme import PALETTE
 from dashboard.views.common import (
     _tok_key,
     cached_get_decision_insights,
+    cached_get_forecast,
     cached_get_history,
     cached_get_interval_cal,
+    resolve_cached_cli_call,
     safe_call,
 )
 
@@ -64,10 +68,29 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
     show_95 = b2.checkbox("Show wide 95% conformal band overlay", value=False)
 
     tok = _tok_key(cli)
-    with st.spinner("Fetching persisted forecast & interval trace..."):
-        ins_data, err_i = safe_call(cached_get_decision_insights, tok, cli.base_url, cli.access_token, hv, ht)
-        hist_data, err_h = safe_call(cached_get_history, tok, cli.base_url, cli.access_token, target, hist_limit)
-        cal_data, _ = safe_call(cached_get_interval_cal, tok, cli.base_url, cli.access_token, target)
+    is_analyst = str(user.get("role", "")).lower() in {"analyst", "healthcare_manager", "administrator"}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        f_i = pool.submit(safe_call, cached_get_decision_insights, tok, cli.base_url, cli.access_token, hv, ht)
+        f_h = pool.submit(safe_call, cached_get_history, tok, cli.base_url, cli.access_token, target, hist_limit)
+        f_c = pool.submit(safe_call, cached_get_interval_cal, tok, cli.base_url, cli.access_token, target)
+        f_l = (
+            pool.submit(
+                safe_call,
+                resolve_cached_cli_call,
+                cli,
+                cached_get_forecast,
+                cli.get_forecast,
+                target,
+                hv,
+                ht,
+            )
+            if is_analyst
+            else None
+        )
+        ins_data, err_i = f_i.result()
+        hist_data, err_h = f_h.result()
+        cal_data, _ = f_c.result()
+        live_fc, _ = f_l.result() if f_l is not None else (None, None)
 
     if err_i is not None or not ins_data:
         render_unavailable_panel("Forecast Data", err_i.message if err_i else "Unavailable")
@@ -86,14 +109,11 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
     pi80 = unc.get("prediction_interval_80", {})
     pi95 = unc.get("prediction_interval_95", {})
 
-    # Optional live /uac/forecast verification for ANALYST+
-    live_note = ""
-    if str(user.get("role", "")).lower() in {"analyst", "healthcare_manager", "administrator"}:
-        try:
-            live_fc = cli.get_forecast(target, hv, ht)
-            live_note = f"Live <code>/uac/forecast</code> verified: <code>{live_fc.get('champion_model')}</code> &rarr; {live_fc.get('point_forecast'):.2f}"
-        except APIClientError:
-            live_note = ""
+    live_note = (
+        f"Live <code>/uac/forecast</code> verified: <code>{live_fc.get('champion_model')}</code> &rarr; {live_fc.get('point_forecast'):.2f}"
+        if live_fc and live_fc.get("point_forecast") is not None
+        else ""
+    )
 
     # Summary strip
     horizon_kind_badge = (

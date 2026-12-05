@@ -18,7 +18,13 @@ from dashboard.components import (
     render_unavailable_panel,
 )
 from dashboard.theme import PALETTE
-from dashboard.views.common import _tok_key, cached_get_decision_insights, safe_call
+from dashboard.views.common import (
+    _tok_key,
+    cached_get_decision_insights,
+    cached_get_explain,
+    resolve_cached_cli_call,
+    safe_call,
+)
 
 
 def render(cli: HealthTwinAPIClient, user: dict) -> None:
@@ -50,8 +56,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
     explain_payload = None
     if is_analyst:
         try:
-            with st.spinner("Loading ExplainX provenance & attributions..."):
-                explain_payload = cli.get_explain(target=target, horizon=hv, horizon_type=ht)
+            explain_payload = resolve_cached_cli_call(cli, cached_get_explain, cli.get_explain, target, hv, ht)
         except APIClientError as exc:
             render_unavailable_panel("ExplainX Service", exc.message)
             return

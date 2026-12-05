@@ -107,6 +107,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                     res = cli.create_scenario(payload)
                     st.session_state["last_scenario_payload"] = res
                     st.session_state["last_scenario_id"] = res["scenario_id"]
+                    st.session_state.pop("_scenarios_cache", None)
                 except APIClientError as exc:
                     st.error(f"Validation / execution rejected: {exc.message}")
 
@@ -120,7 +121,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                 st.markdown(
                     f"""
                     <div class="ht-center-stage">
-                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;">
                         <div>
                           <div class="ht-card-label">Baseline Forecast</div>
                           <div class="ht-kpi-value">{bf['point_forecast']:,.2f}</div>
@@ -164,12 +165,19 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                     unsafe_allow_html=True,
                 )
 
-    with tab_saved:
+    if "_scenarios_cache" not in st.session_state:
         try:
-            saved = cli.list_scenarios(limit=100).get("scenarios", [])
+            st.session_state["_scenarios_cache"] = cli.list_scenarios(limit=100).get("scenarios", [])
+            st.session_state.pop("_scenarios_err", None)
         except APIClientError as exc:
-            st.error(exc.message)
-            saved = []
+            st.session_state["_scenarios_cache"] = []
+            st.session_state["_scenarios_err"] = exc.message
+
+    saved = st.session_state.get("_scenarios_cache", [])
+
+    with tab_saved:
+        if st.session_state.get("_scenarios_err"):
+            st.error(st.session_state["_scenarios_err"])
 
         if not saved:
             st.info("No saved scenarios in the database yet.")
@@ -183,10 +191,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                     st.error(exc.message)
 
     with tab_cmp:
-        try:
-            saved_list = cli.list_scenarios(limit=100).get("scenarios", [])
-        except APIClientError:
-            saved_list = []
+        saved_list = saved
 
         if not saved_list:
             st.info("Create at least 1 saved scenario to run side-by-side comparisons.")

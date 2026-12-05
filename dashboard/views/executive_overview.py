@@ -56,20 +56,37 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         view_mode = st.radio("Center Stage Visual", ["2D Trajectory", "3D Horizon Manifold"], horizontal=True, key="exec_viz_mode")
 
     tok = _tok_key(cli)
-    with st.spinner("Synchronizing operational telemetry..."):
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            f_sum = pool.submit(safe_call, cached_get_decision_summary, tok, cli.base_url, cli.access_token, hv, ht)
-            f_ins = pool.submit(safe_call, cached_get_decision_insights, tok, cli.base_url, cli.access_token, hv, ht)
-            f_hist = pool.submit(safe_call, cached_get_history, tok, cli.base_url, cli.access_token, sel_t, 45)
-            f_drf = pool.submit(safe_call, cached_get_drift, tok, cli.base_url, cli.access_token)
-            f_rel = pool.submit(safe_call, cached_get_reliability, tok, cli.base_url, cli.access_token)
-            f_reg = pool.submit(safe_call, cached_get_regimes, tok, cli.base_url, cli.access_token)
-            summary, err_sum = f_sum.result()
-            insights, _ = f_ins.result()
-            hist_sel, _ = f_hist.result()
-            drift_rep, _ = f_drf.result()
-            rel_rep, _ = f_rel.result()
-            reg_rep, _ = f_reg.result()
+    horizon_batch = (
+        [("obs", 1), ("cal", 7), ("cal", 14)]
+        if sel_t != "hhs_care_population"
+        else [("obs", 1), ("cal", 7), ("cal", 14), ("cal", 30)]
+    )
+    extra_horizons = [(ht_i, hv_i) for ht_i, hv_i in horizon_batch if not (ht_i == ht and hv_i == hv)]
+
+    with ThreadPoolExecutor(max_workers=9) as pool:
+        f_sum = pool.submit(safe_call, cached_get_decision_summary, tok, cli.base_url, cli.access_token, hv, ht)
+        f_ins = pool.submit(safe_call, cached_get_decision_insights, tok, cli.base_url, cli.access_token, hv, ht)
+        f_hist = pool.submit(safe_call, cached_get_history, tok, cli.base_url, cli.access_token, sel_t, 45)
+        f_drf = pool.submit(safe_call, cached_get_drift, tok, cli.base_url, cli.access_token)
+        f_rel = pool.submit(safe_call, cached_get_reliability, tok, cli.base_url, cli.access_token)
+        f_reg = pool.submit(safe_call, cached_get_regimes, tok, cli.base_url, cli.access_token)
+        f_multi = [
+            pool.submit(safe_call, cached_get_decision_insights, tok, cli.base_url, cli.access_token, hv_i, ht_i)
+            for ht_i, hv_i in extra_horizons
+        ]
+        summary, err_sum = f_sum.result()
+        insights, _ = f_ins.result()
+        hist_sel, _ = f_hist.result()
+        drift_rep, _ = f_drf.result()
+        rel_rep, _ = f_rel.result()
+        reg_rep, _ = f_reg.result()
+        multi_h: dict[str, dict] = {}
+        if insights and insights.get("horizon_key"):
+            multi_h[insights["horizon_key"]] = insights
+        for fut in f_multi:
+            d_i, _ = fut.result()
+            if d_i and d_i.get("horizon_key"):
+                multi_h[d_i["horizon_key"]] = d_i
 
     if err_sum is not None or not summary:
         render_unavailable_panel("Executive Telemetry", err_sum.message if err_sum else "Data unavailable.")
@@ -100,7 +117,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
 
     # 3-Column Mission Control Main Canvas [Target Roster | Command Centerpiece | Inspector Trace]
     t_over = summary.get("targets_overview", {})
-    col_left, col_mid, col_right = st.columns([1.08, 1.62, 1.15], gap="medium")
+    col_left, col_mid, col_right = st.columns([1.02, 1.80, 1.08], gap="medium")
 
     with col_left:
         st.markdown('<div class="ht-card-label" style="margin-bottom:6px;">TARGET ROSTER &amp; RELIABILITY</div>', unsafe_allow_html=True)
@@ -167,34 +184,26 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             unsafe_allow_html=True,
         )
 
-        # Quick Mission-Control Command Actions (matching center dial action grid)
-        q1, q2, q3, q4, q5 = st.columns(5, gap="small")
-        if q1.button("Forecast", key="qc_fc", use_container_width=True):
+        # Quick Mission-Control Command Actions (clean 3+2 grid with zero text ellipsis)
+        q1, q2, q3 = st.columns(3, gap="small")
+        if q1.button("Forecast Explorer", key="qc_fc", use_container_width=True):
             st.session_state["active_screen"] = "02. Forecast Explorer"
             st.rerun()
-        if q2.button("ExplainX", key="qc_ex", use_container_width=True):
+        if q2.button("ExplainX Audit", key="qc_ex", use_container_width=True):
             st.session_state["active_screen"] = "03. ExplainX"
             st.rerun()
-        if q3.button("Simulate", key="qc_sim", use_container_width=True):
+        if q3.button("Scenario Simulator", key="qc_sim", use_container_width=True):
             st.session_state["active_screen"] = "06. Scenario Simulator"
             st.rerun()
-        if q4.button("Drift", key="qc_dr", use_container_width=True):
+        q4, q5 = st.columns(2, gap="small")
+        if q4.button("Drift & Regime Diagnostics", key="qc_dr", use_container_width=True):
             st.session_state["active_screen"] = "05. Risk, Drift & Regime Monitoring"
             st.rerun()
-        if q5.button("Decide", key="qc_dec", use_container_width=True):
+        if q5.button("Decision Intelligence", key="qc_dec", use_container_width=True):
             st.session_state["active_screen"] = "07. Decision Intelligence"
             st.rerun()
 
-        # Fetch obs_1, cal_7d, cal_14d concurrently (sub-20ms cached!) for crisp zoomed trajectory
-        horizon_batch = [("obs", 1), ("cal", 7), ("cal", 14)] if sel_t != "hhs_care_population" else [("obs", 1), ("cal", 7), ("cal", 14), ("cal", 30)]
-        multi_h: dict[str, dict] = {}
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            futs = [pool.submit(safe_call, cached_get_decision_insights, tok, cli.base_url, cli.access_token, hv_i, ht_i) for ht_i, hv_i in horizon_batch]
-            for f in futs:
-                d_i, _ = f.result()
-                if d_i:
-                    multi_h[d_i["horizon_key"]] = d_i
-
+        # Concurrent multi-horizon points already fetched above
         if view_mode.startswith("3D"):
             fig3d = build_care_load_3d_landscape(multi_h, sel_t)
             if fig3d is not None:

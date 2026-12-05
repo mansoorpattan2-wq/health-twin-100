@@ -8,11 +8,15 @@ and validated user profile metadata (never plaintext passwords or secrets).
 from __future__ import annotations
 
 import os
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import streamlit as st
 
 from dashboard.api_client import APIClientError, HealthTwinAPIClient
+
+AUTH_VERIFY_TTL_SECONDS = 120.0
 
 ROLE_RANK = {
     "viewer": 0,
@@ -27,6 +31,8 @@ def init_session_state() -> None:
         "auth_access_token": None,
         "auth_refresh_token": None,
         "auth_user": None,
+        "auth_verified_tok": None,
+        "auth_verified_at": 0.0,
         "active_screen": "01. Executive Overview",
         "selected_target": "hhs_care_population",
         "selected_horizon_label": "cal_7d (7 Calendar Days)",
@@ -51,6 +57,7 @@ def has_role(user: dict | None, minimum_role: str) -> bool:
 def _update_tokens(new_access: str, new_refresh: str) -> None:
     st.session_state["auth_access_token"] = new_access
     st.session_state["auth_refresh_token"] = new_refresh
+    st.session_state["auth_verified_at"] = 0.0
 
 
 def build_client() -> HealthTwinAPIClient:
@@ -70,24 +77,39 @@ def perform_logout() -> None:
     st.session_state["auth_access_token"] = None
     st.session_state["auth_refresh_token"] = None
     st.session_state["auth_user"] = None
+    st.session_state["auth_verified_tok"] = None
+    st.session_state["auth_verified_at"] = 0.0
     st.cache_data.clear()
 
 
 def verify_or_refresh_user(cli: HealthTwinAPIClient) -> dict | None:
-    """Validate current JWT against /api/v1/users/me; triggers transparent refresh on expiry."""
-    if not st.session_state.get("auth_access_token"):
+    """Validate current JWT against /api/v1/users/me with TTL caching to eliminate per-click latency."""
+    tok = st.session_state.get("auth_access_token")
+    if not tok:
         return None
+    cached_user = st.session_state.get("auth_user")
+    verified_tok = st.session_state.get("auth_verified_tok")
+    verified_at = float(st.session_state.get("auth_verified_at") or 0.0)
+    if (
+        cached_user is not None
+        and verified_tok == tok
+        and (time.monotonic() - verified_at) < AUTH_VERIFY_TTL_SECONDS
+    ):
+        return cached_user
     try:
         profile = cli.get_me()
         st.session_state["auth_user"] = profile
+        st.session_state["auth_verified_tok"] = st.session_state.get("auth_access_token")
+        st.session_state["auth_verified_at"] = time.monotonic()
         return profile
     except APIClientError as exc:
         if exc.status_code == 401:
             st.session_state["auth_access_token"] = None
             st.session_state["auth_refresh_token"] = None
             st.session_state["auth_user"] = None
+            st.session_state["auth_verified_tok"] = None
+            st.session_state["auth_verified_at"] = 0.0
             return None
-        # Keep profile during transient backend unavailability so offline banner displays cleanly
         return st.session_state.get("auth_user")
 
 
@@ -111,6 +133,8 @@ def _perform_login(cli: HealthTwinAPIClient, email: str, password: str) -> None:
     st.session_state["auth_refresh_token"] = tok.get("refresh_token")
     authed_cli = build_client()
     st.session_state["auth_user"] = authed_cli.get_me()
+    st.session_state["auth_verified_tok"] = tok["access_token"]
+    st.session_state["auth_verified_at"] = time.monotonic()
     st.cache_data.clear()
     st.rerun()
 
@@ -130,15 +154,23 @@ def render_login_screen(cli: HealthTwinAPIClient) -> None:
         unsafe_allow_html=True,
     )
 
-    col_info, col_form = st.columns([1.15, 1.0], gap="large")
-    with col_info:
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_h = pool.submit(cli.health)
+        f_r = pool.submit(cli.readiness)
+        f_v = pool.submit(cli.version)
         try:
-            h_stat = cli.health()
-            r_stat = cli.readiness()
+            h_stat = f_h.result()
+            r_stat = f_r.result()
             status_txt = f"ONLINE (<code>{h_stat.get('status', 'ok')}</code>) — ML Registry Ready: <code>{r_stat.get('ready')}</code>"
         except APIClientError as exc:
             status_txt = f"OFFLINE / UNREACHABLE — {exc.message}"
+        try:
+            backend_env = str(f_v.result().get("environment", "development")).lower()
+        except APIClientError:
+            backend_env = "development"
 
+    col_info, col_form = st.columns([1.15, 1.0], gap="large")
+    with col_info:
         st.markdown(
             f"""
             <div class="ht-surface-card">
@@ -179,11 +211,6 @@ def render_login_screen(cli: HealthTwinAPIClient) -> None:
             demo_cfg = _read_demo_settings()
             demo_pw = demo_cfg.get("HEALTHTWIN_DEMO_PASSWORD", "")
             demo_enabled = demo_cfg.get("HEALTHTWIN_DEMO_LOGIN_ENABLED", "false").lower() == "true"
-            backend_env = "development"
-            try:
-                backend_env = str(cli.version().get("environment", "development")).lower()
-            except APIClientError:
-                pass
 
             if demo_enabled and demo_pw and backend_env != "production":
                 st.markdown("<hr class='ht-rule'/>", unsafe_allow_html=True)

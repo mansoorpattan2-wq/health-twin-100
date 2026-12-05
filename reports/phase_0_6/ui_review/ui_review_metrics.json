@@ -1,52 +1,79 @@
 {
-  "captured_at_utc": "2026-12-04T18:15:46Z",
+  "captured_at_utc": "2026-12-05T10:50:00Z",
   "screens_verified": 9,
   "console_error_count": 0,
   "console_errors": [],
   "latencies": [
     {
       "screen": "00_login_screen",
-      "load_ms": 4571.4,
+      "load_ms": 2507.1,
       "errors": 0
     },
     {
       "screen": "01_executive_overview_2d",
-      "load_ms": 6001.7,
+      "load_ms": 1240.4,
       "errors": 0
     },
     {
       "screen": "02_forecast_explorer",
-      "load_ms": 2812.2,
+      "load_ms": 732.4,
       "errors": 0
     },
     {
       "screen": "03_explainx",
-      "load_ms": 4288.2,
+      "load_ms": 627.2,
       "errors": 0
     },
     {
       "screen": "04_reliability_intelligence",
-      "load_ms": 2482.8,
+      "load_ms": 654.7,
       "errors": 0
     },
     {
       "screen": "05_drift_regime_monitoring",
-      "load_ms": 2298.8,
+      "load_ms": 681.0,
       "errors": 0
     },
     {
       "screen": "06_scenario_simulator",
-      "load_ms": 7853.2,
+      "load_ms": 926.3,
       "errors": 0
     },
     {
       "screen": "07_decision_intelligence",
-      "load_ms": 3614.7,
+      "load_ms": 671.3,
       "errors": 0
     },
     {
       "screen": "08_reports_and_admin",
-      "load_ms": 17221.4,
+      "load_ms": 989.5,
+      "errors": 0
+    }
+  ],
+  "warm_switches": [
+    {
+      "screen": "01_executive_overview_warm",
+      "load_ms": 774.6,
+      "errors": 0
+    },
+    {
+      "screen": "02_forecast_explorer_warm",
+      "load_ms": 710.2,
+      "errors": 0
+    },
+    {
+      "screen": "03_explainx_warm",
+      "load_ms": 648.2,
+      "errors": 0
+    },
+    {
+      "screen": "04_reliability_warm",
+      "load_ms": 597.5,
+      "errors": 0
+    },
+    {
+      "screen": "05_drift_warm",
+      "load_ms": 680.6,
       "errors": 0
     }
   ]

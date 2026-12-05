@@ -10,9 +10,27 @@ timeouts, and structured error reporting without logging tokens or secrets.
 from __future__ import annotations
 
 import os
+import threading
 from typing import Any, Callable
 
 import httpx
+
+_POOL_LOCK = threading.Lock()
+_SHARED_POOLED_CLIENTS: dict[tuple[str, float], httpx.Client] = {}
+
+
+def _get_pooled_client(base_url: str, timeout: float) -> httpx.Client:
+    key = (base_url, float(timeout))
+    with _POOL_LOCK:
+        cli = _SHARED_POOLED_CLIENTS.get(key)
+        if cli is None or cli.is_closed:
+            cli = httpx.Client(
+                base_url=base_url,
+                timeout=timeout,
+                limits=httpx.Limits(max_keepalive_connections=20, max_connections=40),
+            )
+            _SHARED_POOLED_CLIENTS[key] = cli
+        return cli
 
 
 class APIClientError(Exception):
@@ -61,8 +79,14 @@ class HealthTwinAPIClient:
         if not self.refresh_token:
             return False
         try:
-            with self._client() as cli:
-                resp = cli.post("/api/v1/auth/refresh", json={"refresh_token": self.refresh_token})
+            if self._transport is not None:
+                with self._client() as cli:
+                    resp = cli.post("/api/v1/auth/refresh", json={"refresh_token": self.refresh_token})
+            else:
+                resp = _get_pooled_client(self.base_url, self.timeout).post(
+                    "/api/v1/auth/refresh",
+                    json={"refresh_token": self.refresh_token},
+                )
             if resp.status_code == 200:
                 data = resp.json()
                 new_acc = data.get("access_token")
@@ -88,12 +112,22 @@ class HealthTwinAPIClient:
         allow_refresh: bool = True,
     ) -> Any:
         try:
-            with self._client() as cli:
-                resp = cli.request(
+            req_params = {k: v for k, v in (params or {}).items() if v is not None}
+            if self._transport is not None:
+                with self._client() as cli:
+                    resp = cli.request(
+                        method,
+                        path,
+                        headers=self._headers(),
+                        params=req_params,
+                        json=json_body,
+                    )
+            else:
+                resp = _get_pooled_client(self.base_url, self.timeout).request(
                     method,
                     path,
                     headers=self._headers(),
-                    params={k: v for k, v in (params or {}).items() if v is not None},
+                    params=req_params,
                     json=json_body,
                 )
         except httpx.TimeoutException as exc:

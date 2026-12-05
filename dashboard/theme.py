@@ -280,12 +280,43 @@ def inject_theme_css(reduced_motion: bool = False) -> None:
             border-bottom: 1px solid {PALETTE['border_subtle']};
             margin-bottom: 1rem;
           }}
-          /* Compact top pill buttons */
+          /* Left sidebar vertical Mission Control navigation styling */
+          section[data-testid="stSidebar"] div.stButton > button {{
+            justify-content: flex-start !important;
+            text-align: left !important;
+            border-radius: 7px !important;
+            font-size: 0.81rem !important;
+            font-weight: 600 !important;
+            padding: 0.44rem 0.72rem !important;
+            border: 1px solid rgba(134, 153, 170, 0.16) !important;
+            transition: border-color 0.15s ease, background 0.15s ease !important;
+          }}
+          section[data-testid="stSidebar"] div.stButton > button[kind="primary"] {{
+            background: linear-gradient(90deg, rgba(22, 125, 131, 0.36) 0%, rgba(32, 198, 210, 0.14) 100%) !important;
+            border: 1px solid rgba(32, 198, 210, 0.65) !important;
+            border-left: 3px solid {PALETTE['teal']} !important;
+            color: #F0EEE6 !important;
+          }}
+          section[data-testid="stSidebar"] div.stButton > button[kind="secondary"] {{
+            background: rgba(15, 29, 44, 0.55) !important;
+            color: #C9D2DB !important;
+          }}
+          section[data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {{
+            border-color: rgba(32, 198, 210, 0.45) !important;
+            color: #F0EEE6 !important;
+          }}
+          /* Compact action pills & responsive wrap */
           div.stButton > button {{
             border-radius: 6px !important;
             font-size: 0.78rem !important;
             font-weight: 600 !important;
             padding: 0.34rem 0.55rem !important;
+          }}
+          @media (max-width: 900px) {{
+            .block-container {{
+              padding-left: 0.8rem !important;
+              padding-right: 0.8rem !important;
+            }}
           }}
           div[data-testid="stDataFrame"] {{
             border: 1px solid {PALETTE['border_subtle']};

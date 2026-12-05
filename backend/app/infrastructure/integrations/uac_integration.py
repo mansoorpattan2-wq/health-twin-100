@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,16 @@ import pandas as pd
 import yaml
 
 from app.infrastructure.config.settings import Settings
+
+_FILE_CACHE: dict[tuple[str, int], Any] = {}
+_DF_CACHE: dict[tuple[str, int], pd.DataFrame] = {}
+_MAX_CACHE_ENTRIES = 64
+
+
+def _bounded_set(store: dict[Any, Any], key: Any, value: Any) -> None:
+    if len(store) >= _MAX_CACHE_ENTRIES:
+        store.pop(next(iter(store)))
+    store[key] = value
 
 
 class UACArtifactRepository:
@@ -26,13 +37,19 @@ class UACArtifactRepository:
         p = self.root / rel_path
         if not p.exists():
             raise FileNotFoundError(f"UAC artifact not found: {p}")
-        return json.loads(p.read_text(encoding="utf-8"))
+        ck = (str(p.resolve()), p.stat().st_mtime_ns)
+        if ck not in _FILE_CACHE:
+            _bounded_set(_FILE_CACHE, ck, json.loads(p.read_text(encoding="utf-8")))
+        return copy.deepcopy(_FILE_CACHE[ck])
 
     def _read_yaml(self, rel_path: str) -> dict[str, Any]:
         p = self.root / rel_path
         if not p.exists():
             raise FileNotFoundError(f"UAC config not found: {p}")
-        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        ck = (str(p.resolve()), p.stat().st_mtime_ns)
+        if ck not in _FILE_CACHE:
+            _bounded_set(_FILE_CACHE, ck, yaml.safe_load(p.read_text(encoding="utf-8")) or {})
+        return copy.deepcopy(_FILE_CACHE[ck])
 
     def load_quality_report(self) -> dict[str, Any]:
         return self._read_json("reports/uac_data_engineering/uac_data_quality_report.json")
@@ -53,23 +70,41 @@ class UACArtifactRepository:
         csv_path = self.root / "data/uac_processed/uac_processed_latest.csv"
         if not csv_path.exists():
             raise FileNotFoundError(f"UAC processed dataset not found: {csv_path}")
-        df = pd.read_csv(csv_path)
+        ck = (str(csv_path.resolve()), csv_path.stat().st_mtime_ns)
+        df = _DF_CACHE.get(ck)
+        if df is None:
+            df = pd.read_csv(csv_path)
+            _bounded_set(_DF_CACHE, ck, df)
         if metric not in df.columns:
             raise KeyError(f"Column '{metric}' not found in UAC processed dataset")
         tail = df.tail(limit)
-        rows: list[dict[str, Any]] = []
-        for _, r in tail.iterrows():
-            gap = None if pd.isna(r.get("observation_gap_days")) else int(r["observation_gap_days"])
-            rows.append(
-                {
-                    "date": str(r["date"]),
-                    "value": float(r[metric]),
-                    "observation_gap_days": gap,
-                    "is_post_multi_day_gap": bool(int(r.get("is_post_multi_day_gap", 0))),
-                    "reporting_weekday": str(r.get("reporting_weekday", "")),
-                }
-            )
-        return rows
+        dates = tail["date"].astype(str).tolist()
+        vals = tail[metric].astype(float).tolist()
+        gaps = (
+            [None if pd.isna(v) else int(v) for v in tail["observation_gap_days"].tolist()]
+            if "observation_gap_days" in tail.columns
+            else [None] * len(dates)
+        )
+        post_gaps = (
+            [bool(int(v)) for v in tail["is_post_multi_day_gap"].fillna(0).tolist()]
+            if "is_post_multi_day_gap" in tail.columns
+            else [False] * len(dates)
+        )
+        weekdays = (
+            ["" if pd.isna(v) else str(v) for v in tail["reporting_weekday"].tolist()]
+            if "reporting_weekday" in tail.columns
+            else [""] * len(dates)
+        )
+        return [
+            {
+                "date": d,
+                "value": v,
+                "observation_gap_days": g,
+                "is_post_multi_day_gap": pg,
+                "reporting_weekday": wd,
+            }
+            for d, v, g, pg, wd in zip(dates, vals, gaps, post_gaps, weekdays)
+        ]
 
     def has_trained_uac_champion(self, target: str) -> bool:
         reg_dir = self.root / "data/uac_model_registry"
@@ -87,7 +122,10 @@ class UACArtifactRepository:
         p = self.root / "reports" / "uac_explainability" / filename
         if not p.exists():
             raise FileNotFoundError(f"UAC Phase 0.4 report unavailable: {filename}")
-        return json.loads(p.read_text(encoding="utf-8"))
+        ck = (str(p.resolve()), p.stat().st_mtime_ns)
+        if ck not in _FILE_CACHE:
+            _bounded_set(_FILE_CACHE, ck, json.loads(p.read_text(encoding="utf-8")))
+        return copy.deepcopy(_FILE_CACHE[ck])
 
     def load_explainx_summary(self) -> dict[str, Any]:
         return self._read_explain_json("uac_explainx_summary.json")
