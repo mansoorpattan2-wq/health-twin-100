@@ -36,6 +36,7 @@ def init_session_state() -> None:
         "active_screen": "01. Executive Overview",
         "selected_target": "hhs_care_population",
         "selected_horizon_label": "cal_7d (7 Calendar Days)",
+        "dark_mode": True,
         "reduced_motion": False,
         "last_scenario_id": None,
         "last_comparison": None,
@@ -79,7 +80,8 @@ def perform_logout() -> None:
     st.session_state["auth_user"] = None
     st.session_state["auth_verified_tok"] = None
     st.session_state["auth_verified_at"] = 0.0
-    st.cache_data.clear()
+    st.session_state["active_screen"] = "01. Executive Overview"
+    st.session_state.pop("_scenarios_cache", None)
 
 
 def verify_or_refresh_user(cli: HealthTwinAPIClient) -> dict | None:
@@ -135,7 +137,6 @@ def _perform_login(cli: HealthTwinAPIClient, email: str, password: str) -> None:
     st.session_state["auth_user"] = authed_cli.get_me()
     st.session_state["auth_verified_tok"] = tok["access_token"]
     st.session_state["auth_verified_at"] = time.monotonic()
-    st.cache_data.clear()
     st.rerun()
 
 

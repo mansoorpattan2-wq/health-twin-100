@@ -17,7 +17,7 @@ from dashboard.components import (
     render_non_causal_banner,
     render_screen_header,
 )
-from dashboard.theme import PALETTE
+from dashboard.theme import get_active_palette
 
 SCENARIO_TYPES = [
     "transfer_increase",
@@ -31,6 +31,7 @@ SCENARIO_TYPES = [
 
 
 def render(cli: HealthTwinAPIClient, user: dict) -> None:
+    p = get_active_palette()
     render_screen_header(
         "06 · HYPOTHETICAL SCENARIO SIMULATOR",
         "Operational What-If Exploration & Comparison",
@@ -145,8 +146,8 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
 
                 fig_s = go.Figure(
                     data=[
-                        go.Bar(name="Baseline Champion Forecast", x=[res["scenario_name"]], y=[bf["point_forecast"]], marker_color=PALETTE["teal"], width=0.32),
-                        go.Bar(name="Hypothetical Arithmetic Output", x=[res["scenario_name"]], y=[ho["adjusted_indicator"]], marker_color=PALETTE["amber"], width=0.32),
+                        go.Bar(name="Baseline Champion Forecast", x=[res["scenario_name"]], y=[bf["point_forecast"]], marker_color=p["teal"], width=0.32),
+                        go.Bar(name="Hypothetical Arithmetic Output", x=[res["scenario_name"]], y=[ho["adjusted_indicator"]], marker_color=p["amber"], width=0.32),
                     ]
                 )
                 fig_s.update_layout(barmode="group", **plotly_layout_defaults("Baseline vs Hypothetical Shift", height=270))
@@ -209,8 +210,8 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                 st.info(cmp_out["ranking_policy"])
                 df_bvs = pd.DataFrame(cmp_out["baseline_vs_scenario"])
                 fig_c = go.Figure()
-                fig_c.add_trace(go.Bar(name="Baseline Forecast", x=df_bvs["scenario_name"], y=df_bvs["baseline_value"], marker_color=PALETTE["teal"]))
-                fig_c.add_trace(go.Bar(name="Hypothetical Scenario", x=df_bvs["scenario_name"], y=df_bvs["hypothetical_value"], marker_color=PALETTE["amber"]))
+                fig_c.add_trace(go.Bar(name="Baseline Forecast", x=df_bvs["scenario_name"], y=df_bvs["baseline_value"], marker_color=p["teal"]))
+                fig_c.add_trace(go.Bar(name="Hypothetical Scenario", x=df_bvs["scenario_name"], y=df_bvs["hypothetical_value"], marker_color=p["amber"]))
                 fig_c.update_layout(barmode="group", **plotly_layout_defaults("Baseline vs Hypothetical Scenarios (NOT Model Forecasts)", height=330))
                 st.plotly_chart(fig_c, use_container_width=True)
                 st.dataframe(df_bvs, use_container_width=True, hide_index=True)

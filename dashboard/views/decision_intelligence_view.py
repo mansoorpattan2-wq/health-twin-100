@@ -14,6 +14,7 @@ from dashboard.components import (
     render_screen_header,
     render_unavailable_panel,
     severity_html,
+    synced_selectbox,
 )
 from dashboard.views.common import _tok_key, cached_get_decision_insights, safe_call
 
@@ -28,9 +29,7 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
     c1, c2, c3 = st.columns([1.3, 1.0, 1.0])
     with c1:
         h_labels = [h[3] for h in HORIZON_OPTIONS]
-        idx_h = h_labels.index(st.session_state["selected_horizon_label"]) if st.session_state["selected_horizon_label"] in h_labels else 4
-        h_lbl = st.selectbox("Horizon Focus", h_labels, index=idx_h, key="di_hor")
-        st.session_state["selected_horizon_label"] = h_lbl
+        h_lbl = synced_selectbox("Horizon Focus", h_labels, "selected_horizon_label", "di_hor", "cal_7d (7 Calendar Days)")
     hk, ht, hv = parse_horizon_label(h_lbl)
 
     with c2:

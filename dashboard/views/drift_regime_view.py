@@ -1,4 +1,4 @@
-"""SCREEN 05 — Risk, Drift & Regime Monitoring (Phase 0.6)."""
+"""SCREEN 05 — Risk, Drift & Regime Monitoring (Phase 0.6 Refined)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from dashboard.components import (
     render_unavailable_panel,
     severity_html,
 )
-from dashboard.theme import PALETTE
+from dashboard.theme import get_active_palette
 from dashboard.views.common import (
     _tok_key,
     cached_get_diagnostics,
@@ -29,10 +29,11 @@ from dashboard.views.common import (
 
 
 def render(cli: HealthTwinAPIClient, user: dict) -> None:
+    p = get_active_palette()
     render_screen_header(
         "05 · DRIFT & REGIME MONITORING",
         "Data Drift, Residual Behavior & Regime-Shift Diagnostics",
-        "Reference (2024) vs Current (2025) PSI/KS monitoring, reporting cadence checks, model rank stability, and obs-5 alignment.",
+        "Reference (2024) vs Current (2025) PSI/KS monitoring, reporting cadence checks, model rank stability, and drifted variable disclosures.",
     )
 
     tok = _tok_key(cli)
@@ -48,28 +49,34 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
 
     sev_counts = (drift_rep.get("alert_summary") or {}).get("counts_by_severity", {})
     cad = drift_rep.get("cadence_drift", {})
+    meas_date = str(drift_rep.get("generated_at_utc", ""))[:10] or "2025-12-21"
+    alerts = drift_rep.get("alerts", [])
+    crit_vars = sorted({f"{a['target']} ({a['feature_or_metric']})" for a in alerts if str(a.get("severity")).upper() == "CRITICAL"})
+
     st.markdown(
         f"""
         <div class="ht-surface-card">
-          <div class="ht-card-label">MONITORING WINDOWS &amp; CADENCE INVARIANCE</div>
-          <div class="ht-body-text" style="margin-top:4px;">
-            Reference: <strong>{drift_rep.get('reference_period')}</strong> &nbsp;|&nbsp;
-            Current: <strong>{drift_rep.get('current_period')}</strong> &nbsp;|&nbsp;
-            Cadence Mean Gap: <strong>{cad.get('mean_gap_days_2024')}d → {cad.get('mean_gap_days_2025')}d</strong> (KS p={cad.get('ks_p_value')})
-            <div style="margin-top:6px;">
-              {severity_html('INFO')} {sev_counts.get('INFO', 0)} &nbsp;
-              {severity_html('WATCH')} {sev_counts.get('WATCH', 0)} &nbsp;
-              {severity_html('WARNING')} {sev_counts.get('WARNING', 0)} &nbsp;
-              {severity_html('CRITICAL')} {sev_counts.get('CRITICAL', 0)}
-            </div>
+          <div class="ht-card-label">MONITORING COMPARISON PERIODS, MEASUREMENT DATE &amp; DRIFTED VARIABLES</div>
+          <div class="ht-body-text" style="margin-top:6px;">
+            <strong>Reference Window:</strong> {drift_rep.get('reference_period')} &nbsp;|&nbsp;
+            <strong>Current Window:</strong> {drift_rep.get('current_period')} &nbsp;|&nbsp;
+            <strong>Measurement Date:</strong> {meas_date}
+          </div>
+          <div class="ht-kpi-sub" style="margin-top:4px;">
+            Cadence Mean Gap: <strong>{cad.get('mean_gap_days_2024')}d -> {cad.get('mean_gap_days_2025')}d</strong> (KS p={cad.get('ks_p_value')}, schedule stable) &nbsp;|&nbsp;
+            CRITICAL Affected Series: <strong>{len(crit_vars)}</strong> ({', '.join(crit_vars[:4])}{'...' if len(crit_vars) > 4 else ''})
+          </div>
+          <div style="margin-top:8px;">
+            {severity_html('INFO')} {sev_counts.get('INFO', 0)} &nbsp;
+            {severity_html('WATCH')} {sev_counts.get('WATCH', 0)} &nbsp;
+            {severity_html('WARNING')} {sev_counts.get('WARNING', 0)} &nbsp;
+            {severity_html('CRITICAL')} {sev_counts.get('CRITICAL', 0)}
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    # Interactive Alert Feed Filters
-    alerts = drift_rep.get("alerts", [])
     c1, c2, c3 = st.columns(3)
     with c1:
         sev_filter = st.multiselect("Severity Filter", ["INFO", "WATCH", "WARNING", "CRITICAL"], default=["INFO", "WATCH", "WARNING", "CRITICAL"])
@@ -94,19 +101,21 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
 
     with tab_alerts:
         for al in filtered:
+            cur_end = str(al.get("current_period", "")).split("to")[-1].strip().split(" ")[0] or meas_date
             st.markdown(
                 f"""
                 <div class="ht-surface-card">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong>{al['signal_type'].upper()} · {al['target']} ({al['feature_or_metric']})</strong>
+                    <strong>{al['signal_type'].upper()} · Variable: <code>{al['target']}</code> / <code>{al['feature_or_metric']}</code></strong>
                     {severity_html(al['severity'])}
                   </div>
-                  <div class="ht-kpi-sub" style="margin-top:4px;">
-                    Observed: <strong>{al['observed_value']}</strong> (Threshold: {al['threshold']}) ·
-                    Ref: {al['reference_period']} · Cur: {al['current_period']}
+                  <div class="ht-kpi-sub" style="margin-top:5px;">
+                    <strong>Measurement Cutoff:</strong> {cur_end} (Audit: {meas_date}) &nbsp;|&nbsp;
+                    <strong>Observed Statistic:</strong> {al['observed_value']} (Threshold: {al['threshold']}) &nbsp;|&nbsp;
+                    <strong>Periods:</strong> {al['reference_period']} vs {al['current_period']}
                   </div>
-                  <div class="ht-body-text" style="margin-top:4px;">{al['explanation']}</div>
-                  <div class="ht-kpi-sub" style="margin-top:4px;"><strong>Review Action:</strong> {al['recommended_action']}</div>
+                  <div class="ht-body-text" style="margin-top:5px;"><strong>Supporting Evidence:</strong> {al['explanation']}</div>
+                  <div class="ht-kpi-sub" style="margin-top:4px;"><strong>Recommended Review:</strong> {al['recommended_action']}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -120,17 +129,17 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             go.Bar(
                 x=df_td["Target"],
                 y=df_td["psi"],
-                marker_color=[PALETTE["critical"] if s == "CRITICAL" else PALETTE["teal"] for s in df_td["severity"]],
+                marker_color=[p["critical"] if s == "CRITICAL" else p["teal"] for s in df_td["severity"]],
             )
         )
-        fig_psi.add_hline(y=0.25, line_dash="dash", line_color=PALETTE["amber"], annotation_text="WARNING (0.25)")
-        fig_psi.update_layout(**plotly_layout_defaults("Target Distribution PSI (2024 vs 2025 Volume Contraction)", height=330))
+        fig_psi.add_hline(y=0.25, line_dash="dash", line_color=p["amber"], annotation_text="WARNING (0.25)")
+        fig_psi.update_layout(**plotly_layout_defaults("Target Distribution PSI (2024 Reference vs 2025 Current Volume)", height=340))
         st.plotly_chart(fig_psi, use_container_width=True)
         st.dataframe(df_td, use_container_width=True, hide_index=True)
 
         fd = drift_rep.get("feature_distribution_drift", [])
         if fd:
-            st.subheader("Top Engineered Origin Feature Drift")
+            st.subheader("Top Drifted Engineered Origin Features (PSI / KS Evidence)")
             st.dataframe(pd.DataFrame(fd), use_container_width=True, hide_index=True)
 
     with tab_reg:
@@ -170,10 +179,10 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                     go.Bar(
                         x=[f"{s}d" for s in spans],
                         y=cnts,
-                        marker_color=[PALETTE["teal"] if s == 7 else PALETTE["amber"] for s in spans],
+                        marker_color=[p["teal"] if s == 7 else p["amber"] for s in spans],
                     )
                 )
-                fig_s5.update_layout(**plotly_layout_defaults("Calendar Day Span Distribution for Fixed t-5 Lag", height=300))
+                fig_s5.update_layout(**plotly_layout_defaults("Calendar Day Span Distribution for Fixed t-5 Lag", height=310))
                 st.plotly_chart(fig_s5, use_container_width=True)
 
     with tab_res:
@@ -186,12 +195,13 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                 res_d = resolve_cached_cli_call(cli, cached_get_diagnostics, cli.get_diagnostics, r_tgt, 1, "obs")
                 ss = res_d.get("summary_stats", {})
                 ind = res_d.get("independence_checks", {})
-                st.json({"summary_stats": ss, "independence_checks": ind, "heteroscedasticity": res_d.get("heteroscedasticity")})
+                with st.expander("Residual Summary Statistics & Independence Tests", expanded=True):
+                    st.json({"summary_stats": ss, "independence_checks": ind, "heteroscedasticity": res_d.get("heteroscedasticity")})
                 trace = res_d.get("residual_trace", [])
                 if trace:
                     df_rt = pd.DataFrame(trace)
-                    fig_rt = go.Figure(go.Bar(x=df_rt["target_timestamp"], y=df_rt["residual"], marker_color=PALETTE["teal"]))
-                    fig_rt.update_layout(**plotly_layout_defaults(f"OOS Walk-Forward Residuals — {r_tgt} (obs_1)", height=300))
+                    fig_rt = go.Figure(go.Bar(x=df_rt["target_timestamp"], y=df_rt["residual"], marker_color=p["teal"]))
+                    fig_rt.update_layout(**plotly_layout_defaults(f"OOS Walk-Forward Residuals — {r_tgt} (obs_1)", height=310))
                     st.plotly_chart(fig_rt, use_container_width=True)
             except APIClientError as exc:
                 render_unavailable_panel("Residual Diagnostics", exc.message)

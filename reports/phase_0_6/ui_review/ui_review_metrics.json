@@ -1,79 +1,87 @@
 {
-  "captured_at_utc": "2026-12-05T10:50:00Z",
+  "captured_at_utc": "2026-12-05T12:01:01Z",
   "screens_verified": 9,
   "console_error_count": 0,
   "console_errors": [],
+  "functional_checks": {
+    "viewer_rbac_read_only": true,
+    "overview_no_rel_percent": true,
+    "raw_vs_display_discharges": true,
+    "explainx_four_sections": true,
+    "drift_critical_evidence": true,
+    "light_theme_toggle": true
+  },
   "latencies": [
     {
       "screen": "00_login_screen",
-      "load_ms": 2507.1,
+      "load_ms": 10042.5,
       "errors": 0
     },
     {
       "screen": "01_executive_overview_2d",
-      "load_ms": 1240.4,
+      "load_ms": 1336.0,
       "errors": 0
     },
     {
       "screen": "02_forecast_explorer",
-      "load_ms": 732.4,
+      "load_ms": 2015.9,
       "errors": 0
     },
     {
       "screen": "03_explainx",
-      "load_ms": 627.2,
+      "load_ms": 774.1,
       "errors": 0
     },
     {
       "screen": "04_reliability_intelligence",
-      "load_ms": 654.7,
+      "load_ms": 841.3,
       "errors": 0
     },
     {
       "screen": "05_drift_regime_monitoring",
-      "load_ms": 681.0,
+      "load_ms": 812.8,
       "errors": 0
     },
     {
       "screen": "06_scenario_simulator",
-      "load_ms": 926.3,
+      "load_ms": 1424.6,
       "errors": 0
     },
     {
       "screen": "07_decision_intelligence",
-      "load_ms": 671.3,
+      "load_ms": 719.5,
       "errors": 0
     },
     {
       "screen": "08_reports_and_admin",
-      "load_ms": 989.5,
+      "load_ms": 1551.8,
       "errors": 0
     }
   ],
   "warm_switches": [
     {
       "screen": "01_executive_overview_warm",
-      "load_ms": 774.6,
+      "load_ms": 701.8,
       "errors": 0
     },
     {
       "screen": "02_forecast_explorer_warm",
-      "load_ms": 710.2,
+      "load_ms": 729.2,
       "errors": 0
     },
     {
       "screen": "03_explainx_warm",
-      "load_ms": 648.2,
+      "load_ms": 830.7,
       "errors": 0
     },
     {
       "screen": "04_reliability_warm",
-      "load_ms": 597.5,
+      "load_ms": 729.2,
       "errors": 0
     },
     {
       "screen": "05_drift_warm",
-      "load_ms": 680.6,
+      "load_ms": 715.4,
       "errors": 0
     }
   ]

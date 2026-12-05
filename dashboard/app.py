@@ -56,7 +56,14 @@ def main() -> None:
         initial_sidebar_state="expanded",
     )
     init_session_state()
-    inject_theme_css(reduced_motion=bool(st.session_state.get("reduced_motion", False)))
+    if "ht_dark_chk" in st.session_state:
+        st.session_state["dark_mode"] = bool(st.session_state["ht_dark_chk"])
+    if "ht_motion_chk" in st.session_state:
+        st.session_state["reduced_motion"] = bool(st.session_state["ht_motion_chk"])
+    inject_theme_css(
+        reduced_motion=bool(st.session_state.get("reduced_motion", False)),
+        dark_mode=bool(st.session_state.get("dark_mode", True)),
+    )
 
     cli = build_client()
     user = verify_or_refresh_user(cli)
@@ -76,11 +83,11 @@ def main() -> None:
               <div class="ht-kicker">HHS UAC PROGRAM</div>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="ht-brand-dot"></span>
-                <span style="font-size:1.15rem;font-weight:700;color:#F0EEE6;">HealthTwin AI</span>
+                <span style="font-size:1.18rem;font-weight:700;">HealthTwin AI</span>
               </div>
-              <div style="font-size:0.74rem;color:#8699AA;margin-top:4px;">
+              <div style="font-size:0.78rem;margin-top:4px;">
                 <span class="ht-badge ht-badge-forecast">{role_str}</span>
-                <span style="margin-left:6px;">{user.get('full_name')}</span>
+                <span style="margin-left:6px;opacity:0.85;">{user.get('full_name')}</span>
               </div>
             </div>
             <div class="ht-card-label" style="margin-bottom:6px;">MISSION CONTROL MODULES</div>
@@ -105,9 +112,16 @@ def main() -> None:
             f"Target: **{st.session_state['selected_target']}**\n\n"
             f"Horizon: **{st.session_state['selected_horizon_label']}**"
         )
-        st.session_state["reduced_motion"] = st.checkbox(
-            "Reduced Motion",
+        t_col1, t_col2 = st.columns(2)
+        t_col1.checkbox(
+            "Dark Theme",
+            value=bool(st.session_state.get("dark_mode", True)),
+            key="ht_dark_chk",
+        )
+        t_col2.checkbox(
+            "Low Motion",
             value=bool(st.session_state.get("reduced_motion", False)),
+            key="ht_motion_chk",
         )
         sb1, sb2 = st.columns(2, gap="small")
         if sb1.button("Refresh", key="side_refresh_btn", use_container_width=True):
@@ -126,14 +140,14 @@ def main() -> None:
           <div class="ht-brand-wrap">
             <span class="ht-brand-dot"></span>
             <div>
-              <span style="font-weight:700;font-size:0.96rem;color:#F0EEE6;letter-spacing:0.01em;">HealthTwin AI</span>
-              <span style="color:#20C6D2;font-weight:700;font-size:0.76rem;margin-left:8px;">MISSION CONTROL</span>
-              <span style="color:#8699AA;font-size:0.74rem;margin-left:10px;">{active_label}</span>
+              <span style="font-weight:700;font-size:1.0rem;letter-spacing:0.01em;">HealthTwin AI</span>
+              <span class="ht-badge ht-badge-forecast" style="margin-left:8px;">MISSION CONTROL</span>
+              <span style="font-size:0.80rem;margin-left:10px;opacity:0.78;">{active_label}</span>
             </div>
           </div>
-          <div style="font-size:0.74rem;color:#C9D2DB;">
+          <div style="font-size:0.78rem;">
             <span class="ht-badge ht-badge-forecast">{role_str}</span>
-            <span style="margin-left:6px;color:#8699AA;">{user.get('full_name')}</span>
+            <span style="margin-left:6px;opacity:0.82;">{user.get('full_name')}</span>
           </div>
         </div>
         """,

@@ -8,7 +8,7 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.theme import PALETTE
+from dashboard.theme import PALETTE, get_active_palette
 
 TARGET_DISPLAY_NAMES = {
     "hhs_care_population": "Children in HHS Care",
@@ -41,6 +41,33 @@ def parse_horizon_label(label: str) -> tuple[str, str, int]:
         if lbl == label or hk == label:
             return hk, ht, hv
     return "cal_7d", "cal", 7
+
+
+def synced_selectbox(
+    label: str,
+    options: list[str],
+    state_key: str,
+    widget_key: str,
+    default_val: str,
+    format_func=None,
+) -> str:
+    """Sync a per-screen selectbox cleanly with shared session_state without index bugs."""
+    cur = st.session_state.get(state_key, default_val)
+    if cur not in options:
+        cur = default_val
+    if st.session_state.get(widget_key) != cur:
+        st.session_state[widget_key] = cur
+
+    def _on_pick() -> None:
+        st.session_state[state_key] = st.session_state[widget_key]
+
+    return st.selectbox(
+        label,
+        options,
+        key=widget_key,
+        format_func=format_func or str,
+        on_change=_on_pick,
+    )
 
 
 def render_screen_header(kicker: str, title: str, description: str) -> None:
@@ -93,26 +120,60 @@ def render_non_causal_banner(extra: str = "") -> None:
     st.markdown(f'<div class="ht-disclaimer">{txt}</div>', unsafe_allow_html=True)
 
 
-def plotly_layout_defaults(title: str = "", height: int = 360) -> dict[str, Any]:
+def format_interval_pair(target: str, lower: float | None, upper: float | None) -> dict[str, Any]:
+    """Preserve exact raw conformal intervals and label non-negative display floor separately."""
+    if lower is None or upper is None:
+        return {
+            "raw_text": "N/A",
+            "display_text": None,
+            "has_display_floor": False,
+            "is_signed": target == "transfer_discharge_imbalance_proxy",
+        }
+    is_signed = target == "transfer_discharge_imbalance_proxy"
+    raw_text = f"[{lower:,.1f}, {upper:,.1f}]"
+    if not is_signed and lower < 0.0:
+        disp_lo = max(0.0, float(lower))
+        return {
+            "raw_text": raw_text,
+            "display_text": f"[{disp_lo:,.1f}, {upper:,.1f}]",
+            "has_display_floor": True,
+            "is_signed": False,
+        }
     return {
-        "title": {"text": title, "font": {"size": 13.5, "color": PALETTE["ivory"]}, "x": 0.02, "y": 0.96},
+        "raw_text": raw_text,
+        "display_text": None,
+        "has_display_floor": False,
+        "is_signed": is_signed,
+    }
+
+
+def plotly_layout_defaults(title: str = "", height: int = 360) -> dict[str, Any]:
+    p = get_active_palette()
+    legend_bg = "rgba(7,14,23,0.78)" if p["mode"] == "dark" else "rgba(255,255,255,0.92)"
+    return {
+        "title": {"text": title, "font": {"size": 14, "color": p["ivory"]}, "x": 0.02, "y": 0.96},
         "height": height,
-        "paper_bgcolor": "rgba(15, 29, 44, 0.92)",
-        "plot_bgcolor": PALETTE["bg"],
-        "font": {"color": PALETTE["ivory"], "size": 11.5},
-        "margin": {"l": 46, "r": 18, "t": 44, "b": 56},
-        "xaxis": {"gridcolor": "rgba(134,153,170,0.12)", "zerolinecolor": "rgba(134,153,170,0.25)"},
-        "yaxis": {"gridcolor": "rgba(134,153,170,0.12)", "zerolinecolor": "rgba(134,153,170,0.25)"},
+        "paper_bgcolor": p["surface"],
+        "plot_bgcolor": p["bg_chart"],
+        "font": {"color": p["ivory"], "size": 12},
+        "margin": {"l": 50, "r": 22, "t": 46, "b": 62},
+        "xaxis": {
+            "gridcolor": p["gridline"],
+            "zerolinecolor": p["border_subtle"],
+            "tickformat": "%b %d, %Y",
+            "hoverformat": "%Y-%m-%d",
+        },
+        "yaxis": {"gridcolor": p["gridline"], "zerolinecolor": p["border_subtle"]},
         "legend": {
-            "bgcolor": "rgba(7,14,23,0.75)",
-            "bordercolor": "rgba(32,198,210,0.22)",
+            "bgcolor": legend_bg,
+            "bordercolor": p["border_subtle"],
             "borderwidth": 1,
             "orientation": "h",
             "yanchor": "top",
-            "y": -0.18,
+            "y": -0.19,
             "xanchor": "center",
             "x": 0.5,
-            "font": {"size": 10.5},
+            "font": {"size": 11},
         },
         "hovermode": "x unified",
     }
@@ -123,10 +184,13 @@ def build_history_plus_forecast_chart(
     forecast_points: list[dict[str, Any]],
     target_label: str,
     use_non_neg_display: bool = False,
-    height: int = 355,
+    height: int = 390,
     show_95_band: bool = True,
+    origin_date: str | None = None,
+    target_obs_date: str | None = None,
 ) -> go.Figure:
-    """Renders observed gradient-filled trajectory cleanly separated from persisted forecast & intervals."""
+    """Renders observed historical trajectory clearly separated from forecast, origin marker & intervals."""
+    p = get_active_palette()
     fig = go.Figure()
     if history_obs:
         dates = [o["date"] for o in history_obs]
@@ -137,34 +201,37 @@ def build_history_plus_forecast_chart(
                 y=vals,
                 mode="lines+markers",
                 name="Observed Agency Series",
-                line={"color": PALETTE["ivory"], "width": 2.2},
-                marker={"size": 4, "color": PALETTE["ivory"]},
+                line={"color": p["ivory"], "width": 2.3},
+                marker={"size": 4.2, "color": p["ivory"]},
                 fill="tozeroy" if all(v >= 0 for v in vals) else None,
-                fillcolor="rgba(240, 238, 230, 0.04)",
+                fillcolor=p["hist_fill"],
+                hovertemplate="<b>Observed Observation</b><br>Date: %{x|%b %d, %Y}<br>Value: %{y:,.2f}<extra></extra>",
             )
         )
         anchor_date, anchor_val = dates[-1], vals[-1]
     else:
         anchor_date, anchor_val = None, None
 
+    eff_origin = origin_date or anchor_date
     if forecast_points:
-        valid_pts = [p for p in forecast_points if p.get("point_forecast") is not None]
-        f_dates = [p["expected_observation_timestamp"] for p in valid_pts]
-        f_pts = [p["point_forecast"] for p in valid_pts]
+        valid_pts = [pt for pt in forecast_points if pt.get("point_forecast") is not None]
+        f_dates = [pt["expected_observation_timestamp"] for pt in valid_pts]
+        f_pts = [pt["point_forecast"] for pt in valid_pts]
         lo80 = [
-            max(0.0, p["lower_80"]) if (use_non_neg_display and p.get("lower_80") is not None) else p.get("lower_80")
-            for p in valid_pts
+            max(0.0, pt["lower_80"]) if (use_non_neg_display and pt.get("lower_80") is not None) else pt.get("lower_80")
+            for pt in valid_pts
         ]
-        hi80 = [p.get("upper_80") for p in valid_pts]
+        hi80 = [pt.get("upper_80") for pt in valid_pts]
         lo95 = [
-            max(0.0, p["lower_95"]) if (use_non_neg_display and p.get("lower_95") is not None) else p.get("lower_95")
-            for p in valid_pts
+            max(0.0, pt["lower_95"]) if (use_non_neg_display and pt.get("lower_95") is not None) else pt.get("lower_95")
+            for pt in valid_pts
         ]
-        hi95 = [p.get("upper_95") for p in valid_pts]
+        hi95 = [pt.get("upper_95") for pt in valid_pts]
 
         x_line = ([anchor_date] + f_dates) if (anchor_date and f_dates) else f_dates
         y_line = ([anchor_val] + f_pts) if (anchor_date and f_dates) else f_pts
 
+        band_suffix = " (Display Floor >=0)" if use_non_neg_display else " (Raw Unclipped)"
         if show_95_band and f_dates and all(x is not None for x in lo95) and all(x is not None for x in hi95):
             fig.add_trace(
                 go.Scatter(
@@ -173,7 +240,7 @@ def build_history_plus_forecast_chart(
                     fill="toself",
                     fillcolor="rgba(32, 198, 210, 0.11)",
                     line={"color": "rgba(32, 198, 210, 0.0)"},
-                    name="95% Conformal PI",
+                    name=f"95% Conformal PI{band_suffix}",
                     hoverinfo="skip",
                 )
             )
@@ -184,8 +251,8 @@ def build_history_plus_forecast_chart(
                     y=hi80 + lo80[::-1],
                     fill="toself",
                     fillcolor="rgba(32, 198, 210, 0.25)",
-                    line={"color": "rgba(32, 198, 210, 0.35)", "width": 0.8},
-                    name="80% Conformal PI",
+                    line={"color": p["teal"], "width": 0.8},
+                    name=f"80% Conformal PI{band_suffix}",
                     hoverinfo="skip",
                 )
             )
@@ -195,14 +262,40 @@ def build_history_plus_forecast_chart(
                     x=x_line,
                     y=y_line,
                     mode="lines+markers",
-                    name="Persisted Forecast",
-                    line={"color": PALETTE["teal"], "width": 2.8, "dash": "dot"},
-                    marker={"size": 7.5, "color": PALETTE["amber"], "symbol": "diamond"},
+                    name="Persisted Point Forecast",
+                    line={"color": p["teal"], "width": 2.8, "dash": "dot"},
+                    marker={"size": 8, "color": p["amber"], "symbol": "diamond"},
+                    hovertemplate="<b>Persisted Forecast</b><br>Target Obs: %{x|%b %d, %Y}<br>Estimate: %{y:,.2f}<extra></extra>",
                 )
             )
 
-    fig.update_layout(**plotly_layout_defaults(f"{target_label} — Observed Trajectory & Persisted Forecast", height=height))
-    fig.update_yaxes(title_text="Children")
+    if eff_origin:
+        fig.add_vline(x=eff_origin, line_width=1.2, line_dash="dash", line_color=p["muted"])
+        fig.add_annotation(
+            x=eff_origin,
+            y=1.0,
+            yref="paper",
+            text=f"Origin ({eff_origin})",
+            showarrow=False,
+            xanchor="right",
+            yanchor="bottom",
+            font={"size": 10.5, "color": p["muted"]},
+        )
+    if target_obs_date:
+        fig.add_vline(x=target_obs_date, line_width=1.2, line_dash="dot", line_color=p["amber"])
+        fig.add_annotation(
+            x=target_obs_date,
+            y=1.0,
+            yref="paper",
+            text=f"Target Obs ({target_obs_date})",
+            showarrow=False,
+            xanchor="left",
+            yanchor="bottom",
+            font={"size": 10.5, "color": p["amber"]},
+        )
+
+    fig.update_layout(**plotly_layout_defaults(f"{target_label} — Observed vs Persisted Forecast", height=height))
+    fig.update_yaxes(title_text="Operational Count / Proxy")
     return fig
 
 
@@ -210,9 +303,10 @@ def build_reliability_radar_chart(
     component_scores: dict[str, float],
     target_label: str,
     benchmark_means: dict[str, float] | None = None,
-    height: int = 290,
+    height: int = 300,
 ) -> go.Figure:
-    """5-axis institutional reliability radar chart inspired by Mission Control telemetry."""
+    """5-axis institutional reliability radar chart (0–100 non-probability index)."""
+    p = get_active_palette()
     axes = [
         ("accuracy_efficiency", "Accuracy<br>Efficiency"),
         ("stability_consistency", "Stability &<br>Consistency"),
@@ -233,8 +327,8 @@ def build_reliability_radar_chart(
                 r=b_vals + [b_vals[0]],
                 theta=lbls_closed,
                 fill="toself",
-                fillcolor="rgba(134, 153, 170, 0.12)",
-                line={"color": PALETTE["muted"], "width": 1.3, "dash": "dash"},
+                fillcolor="rgba(134, 153, 170, 0.14)",
+                line={"color": p["muted"], "width": 1.3, "dash": "dash"},
                 name="5-Target Mean",
             )
         )
@@ -243,23 +337,23 @@ def build_reliability_radar_chart(
             r=vals_closed,
             theta=lbls_closed,
             fill="toself",
-            fillcolor="rgba(32, 198, 210, 0.28)",
-            line={"color": PALETTE["teal"], "width": 2.2},
+            fillcolor="rgba(32, 198, 210, 0.24)",
+            line={"color": p["teal"], "width": 2.2},
             name=target_label,
         )
     )
     fig.update_layout(
-        title={"text": f"Reliability Radar (0–100, Non-Prob) — {target_label}", "font": {"size": 12.5, "color": PALETTE["ivory"]}},
+        title={"text": f"Reliability Index Profile (0–100, Not Probability) — {target_label}", "font": {"size": 12.5, "color": p["ivory"]}},
         height=height,
-        paper_bgcolor="rgba(15, 29, 44, 0.92)",
-        font={"color": PALETTE["ivory"], "size": 10},
-        margin={"l": 44, "r": 44, "t": 44, "b": 28},
+        paper_bgcolor=p["surface"],
+        font={"color": p["ivory"], "size": 10.5},
+        margin={"l": 44, "r": 44, "t": 44, "b": 34},
         polar={
-            "bgcolor": PALETTE["bg"],
-            "radialaxis": {"visible": True, "range": [0, 100], "gridcolor": "rgba(134,153,170,0.18)", "tickfont": {"size": 8.5}},
-            "angularaxis": {"gridcolor": "rgba(134,153,170,0.20)"},
+            "bgcolor": p["bg_chart"],
+            "radialaxis": {"visible": True, "range": [0, 100], "gridcolor": p["gridline"], "tickfont": {"size": 9}},
+            "angularaxis": {"gridcolor": p["gridline"]},
         },
-        legend={"orientation": "h", "yanchor": "bottom", "y": -0.18, "xanchor": "center", "x": 0.5, "font": {"size": 9.5}},
+        legend={"orientation": "h", "yanchor": "bottom", "y": -0.20, "xanchor": "center", "x": 0.5, "font": {"size": 10}},
     )
     return fig
 
@@ -268,7 +362,8 @@ def build_care_load_3d_landscape(
     insights_by_horizon: dict[str, dict[str, Any]],
     target: str = "hhs_care_population",
 ) -> go.Figure | None:
-    """Interactive 3D temporal uncertainty manifold across all 7 forecast horizons with 2D fallback."""
+    """Interactive 3D temporal uncertainty manifold across forecast horizons (optional view)."""
+    p = get_active_palette()
     ordered = ["obs_1", "obs_2", "obs_3", "obs_6", "cal_7d", "cal_14d", "cal_30d"]
     xs, labels, lo_vals, pt_vals, hi_vals = [], [], [], [], []
     for idx, hk in enumerate(ordered):
@@ -305,16 +400,16 @@ def build_care_load_3d_landscape(
         ]
     )
     fig.update_layout(
-        title={"text": f"3D Horizon Uncertainty Manifold — {TARGET_DISPLAY_NAMES.get(target, target)}", "font": {"size": 13.5, "color": PALETTE["ivory"]}},
-        height=390,
-        paper_bgcolor="rgba(15, 29, 44, 0.92)",
-        font={"color": PALETTE["ivory"], "size": 11},
+        title={"text": f"3D Horizon Uncertainty Manifold — {TARGET_DISPLAY_NAMES.get(target, target)}", "font": {"size": 13.5, "color": p["ivory"]}},
+        height=410,
+        paper_bgcolor=p["surface"],
+        font={"color": p["ivory"], "size": 11.5},
         margin={"l": 10, "r": 10, "t": 42, "b": 10},
         scene={
-            "xaxis": {"title": "Horizon", "tickvals": xs, "ticktext": labels, "backgroundcolor": PALETTE["bg"], "gridcolor": "rgba(134,153,170,0.2)"},
-            "yaxis": {"title": "Band Slice", "tickvals": [0, 1, 2], "ticktext": ["80% Lo", "Point", "80% Hi"], "backgroundcolor": PALETTE["bg"], "gridcolor": "rgba(134,153,170,0.2)"},
-            "zaxis": {"title": "Children", "backgroundcolor": PALETTE["bg"], "gridcolor": "rgba(134,153,170,0.2)"},
-            "bgcolor": PALETTE["bg"],
+            "xaxis": {"title": "Horizon", "tickvals": xs, "ticktext": labels, "backgroundcolor": p["bg_chart"], "gridcolor": p["gridline"]},
+            "yaxis": {"title": "Band Slice", "tickvals": [0, 1, 2], "ticktext": ["80% Lo", "Point", "80% Hi"], "backgroundcolor": p["bg_chart"], "gridcolor": p["gridline"]},
+            "zaxis": {"title": "Children", "backgroundcolor": p["bg_chart"], "gridcolor": p["gridline"]},
+            "bgcolor": p["bg_chart"],
         },
     )
     return fig

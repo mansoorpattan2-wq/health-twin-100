@@ -1,13 +1,12 @@
-"""SCREEN 01 — Mission Control Executive Overview (Phase 0.6 Refined)."""
+"""SCREEN 01 — Executive Overview (Phase 0.6 Refined)."""
 
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
-import pandas as pd
 import streamlit as st
 
-from dashboard.api_client import APIClientError, HealthTwinAPIClient
+from dashboard.api_client import HealthTwinAPIClient
 from dashboard.components import (
     EXPLAIN_METHOD_LABELS,
     HORIZON_OPTIONS,
@@ -16,11 +15,15 @@ from dashboard.components import (
     build_care_load_3d_landscape,
     build_history_plus_forecast_chart,
     build_reliability_radar_chart,
+    format_interval_pair,
     parse_horizon_label,
     render_non_causal_banner,
+    render_screen_header,
     render_unavailable_panel,
     severity_html,
+    synced_selectbox,
 )
+from dashboard.theme import get_active_palette
 from dashboard.views.common import (
     _tok_key,
     cached_get_decision_insights,
@@ -34,26 +37,31 @@ from dashboard.views.common import (
 
 
 def render(cli: HealthTwinAPIClient, user: dict) -> None:
-    c_h, c_t, c_v = st.columns([1.4, 1.5, 1.2])
+    p = get_active_palette()
+    render_screen_header(
+        "01 · EXECUTIVE OVERVIEW",
+        "Care Load & Placement Demand Picture",
+        "Operational forecasts paired with non-probability reliability indices, conformal intervals, and evidence-backed review actions.",
+    )
+
+    c_h, c_t, c_v = st.columns([1.4, 1.5, 1.1])
     with c_h:
         h_labels = [h[3] for h in HORIZON_OPTIONS]
-        idx_h = h_labels.index(st.session_state["selected_horizon_label"]) if st.session_state["selected_horizon_label"] in h_labels else 4
-        h_label = st.selectbox("Horizon Focus", h_labels, index=idx_h, key="exec_horizon_sel")
-        st.session_state["selected_horizon_label"] = h_label
+        h_label = synced_selectbox("Horizon Focus", h_labels, "selected_horizon_label", "exec_horizon_sel", "cal_7d (7 Calendar Days)")
     hk, ht, hv = parse_horizon_label(h_label)
 
     t_keys = list(TARGET_DISPLAY_NAMES.keys())
     with c_t:
-        sel_t = st.selectbox(
-            "Active Target Focus",
+        sel_t = synced_selectbox(
+            "Selected Operational Target",
             t_keys,
-            index=t_keys.index(st.session_state["selected_target"]) if st.session_state["selected_target"] in t_keys else 0,
+            "selected_target",
+            "exec_target_sel",
+            t_keys[0],
             format_func=lambda k: TARGET_DISPLAY_NAMES[k],
-            key="exec_target_sel",
         )
-        st.session_state["selected_target"] = sel_t
     with c_v:
-        view_mode = st.radio("Center Stage Visual", ["2D Trajectory", "3D Horizon Manifold"], horizontal=True, key="exec_viz_mode")
+        view_mode = st.radio("Chart View", ["2D Trajectory", "3D Horizon Manifold"], horizontal=True, key="exec_viz_mode")
 
     tok = _tok_key(cli)
     horizon_batch = (
@@ -92,21 +100,20 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         render_unavailable_panel("Executive Telemetry", err_sum.message if err_sum else "Data unavailable.")
         return
 
-    # Telemetry Posture Ribbon
     active_itp = ((insights or {}).get("targets") or {}).get(sel_t, {}).get("interpretation", {})
     latest_date = (active_itp.get("historical_context") or {}).get("latest_observed_date", "2025-12-21")
     sev_counts = summary.get("signal_counts_by_severity", {})
     dr_counts = (drift_rep or {}).get("alert_summary", {}).get("counts_by_severity", {})
     st.markdown(
         f"""
-        <div class="ht-surface-card" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;padding:0.55rem 0.9rem;">
+        <div class="ht-surface-card" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;padding:0.6rem 0.95rem;">
           <div>
             {badge_html('observed', f'ORIGIN: {latest_date}')}
             {badge_html('forecast', f'HORIZON: {hk}')}
             {badge_html('forecast', '35 / 35 CHAMPIONS READY')}
           </div>
-          <div style="font-size:0.78rem;color:#C9D2DB;">
-            Cadence: <strong>Sun–Thu (720 obs, historical archive)</strong> &nbsp;|&nbsp;
+          <div style="font-size:0.83rem;color:{p['ink_secondary']};">
+            Reporting Cadence: <strong>Sun–Thu (720 obs archive)</strong> &nbsp;|&nbsp;
             Signals ({hk}): <strong>{summary.get('total_signals', 0)}</strong> (WARN: {sev_counts.get('WARNING', 0)}, WATCH: {sev_counts.get('WATCH', 0)}) &nbsp;|&nbsp;
             Drift: <strong>{dr_counts.get('CRITICAL', 0)} CRIT</strong> / {dr_counts.get('WATCH', 0)} WATCH
           </div>
@@ -115,9 +122,9 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         unsafe_allow_html=True,
     )
 
-    # 3-Column Mission Control Main Canvas [Target Roster | Command Centerpiece | Inspector Trace]
+    # 3-Column Executive Canvas: Left (Target Roster) | Center (Dominant Trajectory) | Right (Interpretation & Actions)
     t_over = summary.get("targets_overview", {})
-    col_left, col_mid, col_right = st.columns([1.02, 1.80, 1.08], gap="medium")
+    col_left, col_mid, col_right = st.columns([0.98, 1.92, 1.04], gap="medium")
 
     with col_left:
         st.markdown('<div class="ht-card-label" style="margin-bottom:6px;">TARGET ROSTER &amp; RELIABILITY</div>', unsafe_allow_html=True)
@@ -126,24 +133,32 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             obs_v = info.get("latest_observed")
             fc_v = info.get("point_forecast")
             rel_ind = float(info.get("reliability_indicator") or 0.0)
-            pi80 = info.get("raw_calibrated_80")
-            pi_txt = f"[{pi80[0]:.0f}, {pi80[1]:.0f}]" if pi80 else "N/A"
+            pi80 = info.get("raw_calibrated_80") or [None, None]
+            iv = format_interval_pair(t_name, pi80[0], pi80[1])
+            iv_line = (
+                f"Raw PI: {iv['raw_text']} · Display ≥0: {iv['display_text']}"
+                if iv["has_display_floor"]
+                else f"80% PI: {iv['raw_text']}"
+            )
             is_sel = t_name == sel_t
             card_cls = "ht-surface-card ht-surface-active" if is_sel else "ht-surface-card"
+            obs_str = f"{obs_v:,.1f}" if obs_v is not None else "N/A"
+            fc_str = f"{fc_v:,.1f}" if fc_v is not None else "N/A"
             st.markdown(
                 f"""
-                <div class="{card_cls}" style="padding:0.62rem 0.78rem;margin-bottom:0.35rem;">
+                <div class="{card_cls}" style="padding:0.70rem 0.85rem;margin-bottom:0.42rem;">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span class="ht-card-label" style="color:{'#20C6D2' if is_sel else '#8699AA'};">{TARGET_DISPLAY_NAMES[t_name]}</span>
-                    <span style="font-size:0.70rem;color:#8699AA;">{info.get('champion_model', '?')}</span>
+                    <span class="ht-card-label" style="color:{p['teal'] if is_sel else p['muted']};">{TARGET_DISPLAY_NAMES[t_name]}</span>
+                    <span style="font-size:0.75rem;color:{p['muted']};">{info.get('champion_model', '?')}</span>
                   </div>
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
-                    <span style="font-size:1.22rem;font-weight:700;color:#F0EEE6;">{fc_v:,.1f}</span>
-                    <span style="font-size:0.72rem;color:#C9D2DB;">Obs: {obs_v:,.1f} · PI {pi_txt}</span>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:5px;">
+                    <span style="font-size:1.32rem;font-weight:700;color:{p['ivory']};">{fc_str}</span>
+                    <span style="font-size:0.79rem;color:{p['ink_secondary']};">Latest Obs: <strong>{obs_str}</strong></span>
                   </div>
-                  <div style="display:flex;justify-content:space-between;font-size:0.69rem;color:#8699AA;margin-top:4px;">
-                    <span>Rel. Ind. (Non-Prob)</span>
-                    <strong style="color:#F0EEE6;">{rel_ind:.1f}%</strong>
+                  <div style="font-size:0.75rem;color:{p['muted']};margin-top:3px;">{iv_line}</div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:{p['muted']};margin-top:5px;">
+                    <span>Rel. Index (0–100, Not Prob)</span>
+                    <strong style="color:{p['ivory']};">{rel_ind:.1f} / 100</strong>
                   </div>
                   <div class="ht-progress-track"><div class="ht-progress-fill" style="width:{min(100.0, max(0.0, rel_ind)):.1f}%;"></div></div>
                 </div>
@@ -156,27 +171,35 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
         hc = active_itp.get("historical_context", {})
         uc = active_itp.get("uncertainty_context", {})
         prov = active_itp.get("provenance", {})
-        pt_v = fs.get("point_forecast", 0.0)
-        d_lat = fs.get("change_from_latest_observed", 0.0)
+        pi80_c = uc.get("prediction_interval_80") or {}
+        iv_center = format_interval_pair(sel_t, pi80_c.get("raw_calibrated_lower"), pi80_c.get("raw_calibrated_upper"))
+        pt_v = float(fs.get("point_forecast") or 0.0)
+        d_lat = float(fs.get("change_from_latest_observed") or 0.0)
         pct_lat = fs.get("pct_change_from_latest_observed")
         pct_str = f"({pct_lat:+.1f}%)" if pct_lat is not None else ""
+        disp_sub = (
+            f"Display Floor (≥0): <strong>{iv_center['display_text']}</strong>"
+            if iv_center["has_display_floor"]
+            else ("Signed proxy (negatives valid)" if iv_center["is_signed"] else "Already non-negative")
+        )
 
         st.markdown(
             f"""
             <div class="ht-center-stage">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
                 <div>
-                  <div class="ht-kicker">COMMAND FOCUS · {TARGET_DISPLAY_NAMES[sel_t]}</div>
-                  <div style="font-size:1.95rem;font-weight:700;color:#F0EEE6;line-height:1.1;">{pt_v:,.2f}</div>
-                  <div style="font-size:0.80rem;color:#C9D2DB;margin-top:3px;">
-                    {badge_html('forecast', f"{prov.get('champion_model', '?')} @ {hk}")}
-                    &nbsp; Direction: <strong>{fs.get('forecast_direction', '?')}</strong> ({d_lat:+.2f} {pct_str} vs latest {hc.get('latest_observed_value', 0):.1f})
+                  <div class="ht-kicker">SELECTED TARGET · {TARGET_DISPLAY_NAMES[sel_t]}</div>
+                  <div style="font-size:2.05rem;font-weight:700;color:{p['ivory']};line-height:1.12;">{pt_v:,.2f}</div>
+                  <div style="font-size:0.86rem;color:{p['ink_secondary']};margin-top:4px;">
+                    {badge_html('forecast', f"{prov.get('champion_model', '?')} · {hk}")}
+                    &nbsp; Direction: <strong>{fs.get('forecast_direction', '?')}</strong> ({d_lat:+.2f} {pct_str} vs obs {hc.get('latest_observed_value', 0):.1f})
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div class="ht-card-label">TARGET OBS DATE</div>
-                  <div style="font-size:1.05rem;font-weight:700;color:#20C6D2;">{fs.get('expected_observation_timestamp', 'N/A')}</div>
-                  <div style="font-size:0.74rem;color:#8699AA;">Rel. Ind. (Non-Prob): {uc.get('reliability_indicator', 'N/A')}/100</div>
+                  <div class="ht-card-label">TARGET OBS DATE (+{fs.get('horizon_cal_days', '?')}D CAL)</div>
+                  <div style="font-size:1.12rem;font-weight:700;color:{p['teal']};">{fs.get('expected_observation_timestamp', 'N/A')}</div>
+                  <div style="font-size:0.80rem;color:{p['ink_secondary']};margin-top:3px;">Raw 80% PI: <strong>{iv_center['raw_text']}</strong></div>
+                  <div style="font-size:0.76rem;color:{p['muted']};">{disp_sub}</div>
                 </div>
               </div>
             </div>
@@ -184,26 +207,16 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             unsafe_allow_html=True,
         )
 
-        # Quick Mission-Control Command Actions (clean 3+2 grid with zero text ellipsis)
-        q1, q2, q3 = st.columns(3, gap="small")
-        if q1.button("Forecast Explorer", key="qc_fc", use_container_width=True):
-            st.session_state["active_screen"] = "02. Forecast Explorer"
-            st.rerun()
-        if q2.button("ExplainX Audit", key="qc_ex", use_container_width=True):
-            st.session_state["active_screen"] = "03. ExplainX"
-            st.rerun()
-        if q3.button("Scenario Simulator", key="qc_sim", use_container_width=True):
-            st.session_state["active_screen"] = "06. Scenario Simulator"
-            st.rerun()
-        q4, q5 = st.columns(2, gap="small")
-        if q4.button("Drift & Regime Diagnostics", key="qc_dr", use_container_width=True):
-            st.session_state["active_screen"] = "05. Risk, Drift & Regime Monitoring"
-            st.rerun()
-        if q5.button("Decision Intelligence", key="qc_dec", use_container_width=True):
-            st.session_state["active_screen"] = "07. Decision Intelligence"
-            st.rerun()
+        # Prominent Trajectory Visualization
+        is_non_neg = sel_t != "transfer_discharge_imbalance_proxy"
+        use_floor = False
+        if is_non_neg and iv_center["has_display_floor"]:
+            use_floor = st.checkbox(
+                "Use Non-Negative Chart Display Floor (>= 0)",
+                value=True,
+                key="exec_floor_chk",
+            )
 
-        # Concurrent multi-horizon points already fetched above
         if view_mode.startswith("3D"):
             fig3d = build_care_load_3d_landscape(multi_h, sel_t)
             if fig3d is not None:
@@ -230,56 +243,83 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
                             "upper_95": pi95_i.get("raw_calibrated_upper"),
                         }
                     )
-            is_non_neg = sel_t != "transfer_discharge_imbalance_proxy"
             st.plotly_chart(
                 build_history_plus_forecast_chart(
                     (hist_sel or {}).get("observations", []),
                     fc_pts,
                     TARGET_DISPLAY_NAMES[sel_t],
-                    use_non_neg_display=is_non_neg,
-                    height=330,
+                    use_non_neg_display=use_floor,
+                    height=415,
                     show_95_band=False,
+                    origin_date=latest_date,
+                    target_obs_date=fs.get("expected_observation_timestamp"),
                 ),
                 use_container_width=True,
             )
 
+        b_exp, b_expx = st.columns(2, gap="small")
+        if b_exp.button("Inspect in Forecast Explorer", key="qc_fc", use_container_width=True):
+            st.session_state["active_screen"] = "02. Forecast Explorer"
+            st.rerun()
+        if b_expx.button("Explain This Forecast (ExplainX)", key="qc_ex", use_container_width=True):
+            st.session_state["active_screen"] = "03. ExplainX"
+            st.rerun()
+
     with col_right:
-        st.markdown('<div class="ht-card-label" style="margin-bottom:6px;">INSPECTOR · EVIDENCE &amp; TRACE</div>', unsafe_allow_html=True)
+        st.markdown('<div class="ht-card-label" style="margin-bottom:6px;">MODEL INTERPRETATION &amp; REVIEW</div>', unsafe_allow_html=True)
         ep = active_itp.get("explainability_provenance", {})
         res_ctx = active_itp.get("residual_context", {})
         meth_raw = str(ep.get("explanation_method", "unavailable"))
         meth_nice = EXPLAIN_METHOD_LABELS.get(meth_raw, meth_raw)
         drivers = ep.get("top_global_drivers") or []
-        drv_txt = ", ".join(f"<code>{d}</code>" for d in drivers[:3]) if drivers else "State-space / autoregressive dynamics"
+        drv_txt = ", ".join(f"<code>{d}</code>" for d in drivers[:3]) if drivers else "Autoregressive / seasonal state dynamics (SHAP omitted)"
 
         st.markdown(
             f"""
             <div class="ht-surface-card">
-              <div class="ht-card-label">MODEL INTERPRETATION ({prov.get('champion_model', '?').upper()})</div>
-              <div class="ht-body-text" style="margin-top:4px;"><strong>Method:</strong> {meth_nice}</div>
+              <div class="ht-card-label">INTERPRETATION ({prov.get('champion_model', '?').upper()})</div>
+              <div class="ht-body-text" style="margin-top:5px;"><strong>Approach:</strong> {meth_nice}</div>
               <div class="ht-kpi-sub"><strong>Key Drivers:</strong> {drv_txt}</div>
-              <div class="ht-trace-grid">
-                <div class="ht-trace-step"><strong>1. Origin</strong><br/>{hc.get('latest_observed_date')} ({hc.get('latest_observed_value', 0):.1f})</div>
-                <div class="ht-trace-step"><strong>2. Champion</strong><br/>{prov.get('champion_model')} (v{str(prov.get('model_version', ''))[-8:]})</div>
-                <div class="ht-trace-step"><strong>3. Conformal</strong><br/>n_eval={uc.get('evaluated_sample_size', '?')} ({uc.get('empirical_coverage_80', 0):.0%})</div>
-                <div class="ht-trace-step"><strong>4. Residual</strong><br/>Bias={res_ctx.get('mean_bias', '?')}, LB p={res_ctx.get('ljung_box_p_value', '?')}</div>
+              <div class="ht-kpi-sub" style="margin-top:6px;">
+                Reliability Index (Non-Prob): <strong>{uc.get('reliability_indicator', 'N/A')} / 100</strong> ({uc.get('reliability_band', 'N/A')})<br/>
+                Calibration / Eval Sample: <strong>n={uc.get('calibration_sample_size', '?')} / n={uc.get('evaluated_sample_size', '?')}</strong>
               </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        # Priority review actions for focused target
+        # Executive Warnings & Review Actions
         t_recs = ((insights or {}).get("targets") or {}).get(sel_t, {}).get("recommendations", [])[:2]
         for rec in t_recs:
             st.markdown(
                 f"""
-                <div class="ht-surface-card" style="padding:0.68rem 0.85rem;">
+                <div class="ht-surface-card" style="padding:0.72rem 0.88rem;">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:0.80rem;">Recommended Review</strong>
+                    <strong style="font-size:0.84rem;">Recommended Review</strong>
                     {severity_html(rec['severity'])}
                   </div>
-                  <div class="ht-body-text" style="font-size:0.79rem;margin-top:4px;">{rec['recommended_review_action']}</div>
+                  <div class="ht-body-text" style="font-size:0.84rem;margin-top:5px;">{rec['recommended_review_action']}</div>
+                  <div class="ht-kpi-sub" style="margin-top:4px;">{rec.get('triggering_evidence', '')}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        with st.expander("Technical Evidence & Traceability", expanded=False):
+            s5 = (reg_rep or {}).get("seasonal_obs5_alignment_audit") or {}
+            rk = ((reg_rep or {}).get("regime_comparison") or {}).get("model_rank_stability_summary") or {}
+            st.markdown(
+                f"""
+                <div class="ht-trace-grid">
+                  <div class="ht-trace-step"><strong>1. Origin</strong><br/>{hc.get('latest_observed_date')} ({hc.get('latest_observed_value', 0):.1f})</div>
+                  <div class="ht-trace-step"><strong>2. Champion</strong><br/>{prov.get('champion_model')} (v{str(prov.get('model_version', ''))[-8:]})</div>
+                  <div class="ht-trace-step"><strong>3. Conformal</strong><br/>n_eval={uc.get('evaluated_sample_size', '?')} ({uc.get('empirical_coverage_80', 0):.0%} emp.)</div>
+                  <div class="ht-trace-step"><strong>4. Residual</strong><br/>Bias={res_ctx.get('mean_bias', '?')}, LB p={res_ctx.get('ljung_box_p_value', '?')}</div>
+                </div>
+                <div class="ht-kpi-sub" style="margin-top:8px;">
+                  2024→2025 Winner Shifts: <strong>{rk.get('winner_changed_2024_vs_2025_count', '?')}/{rk.get('evaluated_target_horizons', '?')}</strong> ·
+                  obs-5 Same-Weekday: <strong>{s5.get('same_weekday_match_rate', 0):.2%}</strong>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -289,18 +329,17 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             st.session_state["active_screen"] = "08. Reports & Administration"
             st.rerun()
 
-    # Bottom 3-Panel Telemetry Strip (Signals Ticker | Reliability Radar | Recent Scenarios & Regimes)
-    b1, b2, b3 = st.columns([1.15, 1.0, 1.05], gap="medium")
-
+    # Focused Bottom 2-Panel Strip (Priority Operational Signals | Reliability Index Profile)
+    b1, b2 = st.columns([1.25, 1.0], gap="medium")
     with b1:
-        st.markdown('<div class="ht-card-label" style="margin-bottom:6px;">OPERATIONAL SIGNALS &amp; DRIFT WATCH</div>', unsafe_allow_html=True)
-        sigs = ((insights or {}).get("signals") or [])[:3]
+        st.markdown('<div class="ht-card-label" style="margin-bottom:6px;">PRIORITY OPERATIONAL SIGNALS &amp; DRIFT WATCH</div>', unsafe_allow_html=True)
+        sigs = ((insights or {}).get("signals") or [])[:4]
         for s in sigs:
             st.markdown(
                 f"""
-                <div class="ht-surface-card" style="padding:0.60rem 0.80rem;margin-bottom:0.45rem;">
+                <div class="ht-surface-card" style="padding:0.65rem 0.85rem;margin-bottom:0.45rem;">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:0.78rem;">{TARGET_DISPLAY_NAMES.get(s['target'], s['target'])}</strong>
+                    <strong style="font-size:0.84rem;">{TARGET_DISPLAY_NAMES.get(s['target'], s['target'])}</strong>
                     {severity_html(s['severity'])}
                   </div>
                   <div class="ht-kpi-sub" style="margin-top:3px;">{s['evidence']}</div>
@@ -310,50 +349,18 @@ def render(cli: HealthTwinAPIClient, user: dict) -> None:
             )
 
     with b2:
-        # 5-Axis Reliability Radar Chart directly honoring Mission Control layout
         comp_scores = uc.get("component_scores") or {}
         if comp_scores and rel_rep:
-            # Compute mean sub-components across 5 targets for reference radar overlay
             mean_comp = {}
             all_hs = [h for t_d in (rel_rep.get("targets") or {}).values() for h in (t_d.get("horizons") or []) if h.get("horizon_key") == hk]
             for k in comp_scores:
                 vals = [float((h.get("component_scores") or {}).get(k, 0.0)) for h in all_hs]
                 mean_comp[k] = sum(vals) / max(1, len(vals))
             st.plotly_chart(
-                build_reliability_radar_chart(comp_scores, TARGET_DISPLAY_NAMES[sel_t], benchmark_means=mean_comp, height=295),
+                build_reliability_radar_chart(comp_scores, TARGET_DISPLAY_NAMES[sel_t], benchmark_means=mean_comp, height=300),
                 use_container_width=True,
             )
         else:
-            st.info("Reliability sub-component scores unavailable for radar rendering.")
-
-    with b3:
-        st.markdown('<div class="ht-card-label" style="margin-bottom:6px;">RECENT SCENARIOS &amp; REGIME POSTURE</div>', unsafe_allow_html=True)
-        try:
-            scens = cli.list_scenarios(limit=4).get("scenarios", [])
-        except APIClientError:
-            scens = []
-        if scens:
-            st.dataframe(
-                pd.DataFrame(scens)[["scenario_name", "target", "horizon_key", "hypothetical_adjusted_indicator"]],
-                use_container_width=True,
-                hide_index=True,
-            )
-        else:
-            st.info("No saved scenarios yet. Click Simulate above to persist hypothetical runs.")
-
-        s5 = (reg_rep or {}).get("seasonal_obs5_alignment_audit") or {}
-        rk = ((reg_rep or {}).get("regime_comparison") or {}).get("model_rank_stability_summary") or {}
-        st.markdown(
-            f"""
-            <div class="ht-surface-card" style="padding:0.60rem 0.80rem;">
-              <div class="ht-card-label">REGIME &amp; CADENCE CONTEXT</div>
-              <div class="ht-kpi-sub" style="margin-top:3px;">
-                2024→2025 Winner Shifts: <strong>{rk.get('winner_changed_2024_vs_2025_count', '?')}/{rk.get('evaluated_target_horizons', '?')}</strong><br/>
-                s=5 Same-Weekday Match: <strong>{s5.get('same_weekday_match_rate', 0):.2%}</strong> (span {s5.get('calendar_span_days_min', '?')}–{s5.get('calendar_span_days_max', '?')}d)
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+            st.info("Reliability sub-component scores unavailable.")
 
     render_non_causal_banner()

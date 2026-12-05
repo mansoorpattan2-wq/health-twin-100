@@ -21,16 +21,16 @@ The Streamlit layer maintains strict Clean Architecture separation:
 
 ## 2. Measured Startup & Screen Render Performance
 
-Measured live via headless Google Chrome Playwright walkthrough (`reports/phase_0_6/ui_review/ui_review_metrics.json`, `1440×900`, `2026-12-05T10:50:00Z`):
+Measured live via headless Google Chrome Playwright walkthrough (`reports/phase_0_6/ui_review/ui_review_metrics.json`, `1440×900`, `2026-12-05T12:01:01Z`, `0` console/runtime errors, `6/6` UX & data-integrity assertions passing):
 
 | Screen / Transition | Measured Load (ms) | Notes |
 | :--- | :---: | :--- |
-| `00_login_screen` | `2,507.1 ms` | Initial Streamlit bundle + parallel health/readiness/version + dev Demo Login bar (`4,571.4 ms` prior) |
-| `01_executive_overview_2d` | `1,240.4 ms` | Parallel cold fetch (`774.6 ms` warm switch) + 3-column Mission Control workspace (`14,112.3 ms` -> `6,001.7 ms` -> `1,240.4 ms`) |
-| `02_forecast_explorer` | `732.4 ms` | Parallel 45-obs zoom + pooled `/uac/forecast` check (`710.2 ms` warm switch) |
-| `03_explainx` | `627.2 ms` | Cached pooled `/uac/explain/{target}` (`648.2 ms` warm switch; `7,195.8 ms` -> `4,288.2 ms` -> `627.2 ms`) |
-| `04_reliability_intelligence` | `654.7 ms` | Parallel 5×7 heatmap + 13-model ranking (`597.5 ms` warm switch) |
-| `05_drift_regime_monitoring` | `681.0 ms` | Parallel drift + regime + cached diagnostics (`680.6 ms` warm switch) |
-| `06_scenario_simulator` | `926.3 ms` | Side-by-side form/output + live `POST /scenarios` SQLite save (`9,745.0 ms` -> `7,853.2 ms` -> `926.3 ms`) |
-| `07_decision_intelligence` | `671.3 ms` | Cached decision signals & evidence-backed review suggestions |
-| `08_reports_and_admin` | `989.5 ms` | Parallel admin telemetry + live server-side ReportLab PDF generation (`17,221.4 ms` -> `989.5 ms`) |
+| `00_login_screen` | `3,584.7–10,042.5 ms` | Cold initial Streamlit bundle + parallel health/readiness/version + dev Demo Login bar |
+| `01_executive_overview_2d` | `1,336.0 ms` | Parallel cold fetch (`701.8 ms` warm switch) + 3-col separation + Origin/Target markers |
+| `02_forecast_explorer` | `2,015.9 ms` | Target-switch verification (`729.2 ms` warm switch) + 460px chart + Raw vs Display Floor interval |
+| `03_explainx` | `774.1 ms` | 4-section ExplainX layout + residual diagnostics + collapsed raw JSON (`830.7 ms` warm) |
+| `04_reliability_intelligence` | `841.3 ms` | Metric definitions + 5×7 index heatmap + 13-model ranking (`729.2 ms` warm) |
+| `05_drift_regime_monitoring` | `812.8 ms` | Comparison periods + measurement cutoff + CRITICAL variable evidence (`715.4 ms` warm) |
+| `06_scenario_simulator` | `1,424.6 ms` | Side-by-side form/output + live `POST /scenarios` SQLite save |
+| `07_decision_intelligence` | `719.5 ms` | Filtered decision signals & evidence-backed review suggestions |
+| `08_reports_and_admin` | `1,551.8 ms` | Parallel admin telemetry + live server-side ReportLab PDF generation |
