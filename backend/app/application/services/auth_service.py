@@ -1,4 +1,5 @@
 from __future__ import annotations
+import secrets
 from app.application.interfaces.user_repository import UserRepository
 from app.domain.entities.user import User, UserRole
 from app.infrastructure.security.jwt_handler import TokenError, create_access_token, create_refresh_token, decode_token
@@ -41,6 +42,41 @@ class AuthService:
         user = self.authenticate(email, password)
         return {"access_token": create_access_token(user.email, user.role.value),
                 "refresh_token": create_refresh_token(user.email), "token_type": "bearer"}
+
+    def issue_tokens_for_user(self, user: User) -> dict:
+        return {
+            "access_token": create_access_token(user.email, user.role.value),
+            "refresh_token": create_refresh_token(user.email),
+            "token_type": "bearer",
+        }
+
+    def authenticate_or_provision_firebase(
+        self,
+        email: str,
+        full_name: str | None = None,
+        create_if_missing: bool = True,
+    ) -> tuple[User, dict, bool]:
+        """Look up user in RBAC repository or provision strictly as VIEWER; never grants elevated claims."""
+        normalized = email.strip().lower()
+        user = self.repo.get_by_email(email.strip()) or self.repo.get_by_email(normalized)
+        was_created = False
+        if user is None:
+            if not create_if_missing:
+                raise AuthError("User account is not provisioned.")
+            user = self.repo.create(
+                User(
+                    id=None,
+                    email=normalized,
+                    hashed_password=hash_password(secrets.token_urlsafe(36)),
+                    full_name=(full_name or normalized.split("@")[0]).strip()[:255],
+                    role=UserRole.VIEWER,
+                    is_active=True,
+                )
+            )
+            was_created = True
+        if not user.is_active:
+            raise AuthError("This account has been deactivated")
+        return user, self.issue_tokens_for_user(user), was_created
 
     def refresh(self, refresh_token: str) -> dict:
         try:

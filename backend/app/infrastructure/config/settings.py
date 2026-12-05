@@ -14,6 +14,15 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = 7
     jwt_algorithm: str = "HS256"
 
+    firebase_enabled: bool = False
+    firebase_project_id: str | None = None
+    firebase_api_key: str | None = None
+    firebase_auth_domain: str | None = None
+    firebase_storage_bucket: str | None = None
+    firebase_messaging_sender_id: str | None = None
+    firebase_app_id: str | None = None
+    firebase_measurement_id: str | None = None
+
     database_url: str = "sqlite:///./backend/data/healthtwin_backend.db"
 
     cors_allowed_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]

@@ -178,6 +178,28 @@ class HealthTwinAPIClient:
     def login(self, email: str, password: str) -> dict[str, Any]:
         return self._request("POST", "/api/v1/auth/login", json_body={"email": email, "password": password}, allow_refresh=False)
 
+    def firebase_config(self) -> dict[str, Any]:
+        return self._request("GET", "/api/v1/auth/firebase/config", allow_refresh=False)
+
+    def firebase_login(self, email: str, password: str) -> dict[str, Any]:
+        return self._request("POST", "/api/v1/auth/firebase/login", json_body={"email": email, "password": password}, allow_refresh=False)
+
+    def firebase_register(self, email: str, password: str, full_name: str) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/api/v1/auth/firebase/register",
+            json_body={"email": email, "password": password, "full_name": full_name, "role": "viewer"},
+            allow_refresh=False,
+        )
+
+    def firebase_exchange(self, id_token: str, full_name: str | None = None) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/api/v1/auth/firebase/exchange",
+            json_body={"id_token": id_token, "full_name": full_name},
+            allow_refresh=False,
+        )
+
     def register_viewer(self, email: str, password: str, full_name: str) -> dict[str, Any]:
         return self._request(
             "POST",

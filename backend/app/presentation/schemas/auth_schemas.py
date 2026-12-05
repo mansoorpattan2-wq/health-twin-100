@@ -58,3 +58,16 @@ class ErrorResponse(BaseModel):
     error: str
     detail: str
     request_id: str | None = None
+
+
+class FirebaseExchangeRequest(BaseModel):
+    id_token: str = Field(..., min_length=20, description="Firebase ID token obtained from Firebase Auth SDK")
+    full_name: str | None = Field(default=None, max_length=255)
+
+
+class FirebaseConfigResponse(BaseModel):
+    enabled: bool
+    project_id: str | None = None
+    auth_domain: str | None = None
+    web_api_key_configured: bool = False
+    providers: list[str] = Field(default_factory=list)

@@ -4,10 +4,18 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from app.application.services.audit_service import AuditService
 from app.application.services.auth_service import AuthError, AuthService, UserService
 from app.domain.entities.user import DomainError, User, UserRole
+from app.infrastructure.config.settings import settings
+from app.infrastructure.security.firebase_auth import (
+    FirebaseAuthError,
+    firebase_sign_in_with_password,
+    firebase_sign_up_with_password,
+    verify_firebase_id_token,
+)
 from app.presentation.dependencies.deps import get_audit_service, get_auth_service, get_current_user, get_user_service, require_role
 from app.presentation.schemas.auth_schemas import (
-    ChangePasswordRequest, LoginRequest, RefreshRequest, RegisterRequest,
-    RoleAssignmentRequest, StatusUpdateRequest, TokenResponse, UpdateProfileRequest, UserResponse,
+    ChangePasswordRequest, FirebaseConfigResponse, FirebaseExchangeRequest, LoginRequest,
+    RefreshRequest, RegisterRequest, RoleAssignmentRequest, StatusUpdateRequest,
+    TokenResponse, UpdateProfileRequest, UserResponse,
 )
 
 router = APIRouter()
@@ -131,6 +139,157 @@ def logout(
         request_id=_req_id(request),
     )
     return None
+
+
+def _require_firebase_enabled() -> tuple[str, str | None]:
+    if not settings.firebase_enabled or not settings.firebase_project_id:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Firebase authentication is not enabled on this backend.",
+        )
+    return settings.firebase_project_id, settings.firebase_api_key
+
+
+@router.get("/auth/firebase/config", response_model=FirebaseConfigResponse, summary="Get public Firebase Auth configuration posture", tags=["auth"])
+def firebase_config():
+    enabled = bool(settings.firebase_enabled and settings.firebase_project_id)
+    providers = []
+    if enabled:
+        providers.append("firebase_id_token")
+        if settings.firebase_api_key:
+            providers.append("firebase_email_password")
+    return FirebaseConfigResponse(
+        enabled=enabled,
+        project_id=settings.firebase_project_id if enabled else None,
+        auth_domain=settings.firebase_auth_domain if enabled else None,
+        web_api_key_configured=bool(enabled and settings.firebase_api_key),
+        providers=providers,
+    )
+
+
+@router.post("/auth/firebase/exchange", response_model=TokenResponse, summary="Verify a Firebase ID token and issue HealthTwin RBAC JWTs", tags=["auth"])
+def firebase_exchange(
+    body: FirebaseExchangeRequest,
+    request: Request,
+    auth_service: AuthService = Depends(get_auth_service),
+    audit: AuditService = Depends(get_audit_service),
+):
+    project_id, _ = _require_firebase_enabled()
+    try:
+        verified = verify_firebase_id_token(body.id_token, project_id=project_id)
+        user, tokens, was_created = auth_service.authenticate_or_provision_firebase(
+            email=verified["email"],
+            full_name=body.full_name or verified.get("full_name"),
+        )
+    except (FirebaseAuthError, AuthError, DomainError) as exc:
+        audit.log_event(
+            user_email=None,
+            action="auth.firebase.exchange.failed",
+            endpoint=request.url.path,
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            request_id=_req_id(request),
+        )
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, str(exc)) from exc
+    audit.log_event(
+        user_email=user.email,
+        action="auth.firebase.exchange.provisioned" if was_created else "auth.firebase.exchange",
+        endpoint=request.url.path,
+        status_code=200,
+        request_id=_req_id(request),
+    )
+    return TokenResponse(**tokens)
+
+
+@router.post("/auth/firebase/login", response_model=TokenResponse, summary="Authenticate via Firebase Email/Password and issue HealthTwin RBAC JWTs", tags=["auth"])
+def firebase_login(
+    body: LoginRequest,
+    request: Request,
+    auth_service: AuthService = Depends(get_auth_service),
+    audit: AuditService = Depends(get_audit_service),
+):
+    project_id, api_key = _require_firebase_enabled()
+    if not api_key:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Firebase API key is not configured.")
+    try:
+        verified = firebase_sign_in_with_password(body.email, body.password, api_key=api_key, project_id=project_id)
+        user, tokens, was_created = auth_service.authenticate_or_provision_firebase(
+            email=verified["email"],
+            full_name=verified.get("full_name"),
+        )
+    except (FirebaseAuthError, AuthError, DomainError) as exc:
+        audit.log_event(
+            user_email=body.email,
+            action="auth.firebase.login.failed",
+            endpoint=request.url.path,
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            request_id=_req_id(request),
+        )
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, str(exc)) from exc
+    audit.log_event(
+        user_email=user.email,
+        action="auth.firebase.login.provisioned" if was_created else "auth.firebase.login",
+        endpoint=request.url.path,
+        status_code=200,
+        request_id=_req_id(request),
+    )
+    return TokenResponse(**tokens)
+
+
+@router.post("/auth/firebase/register", response_model=UserResponse, status_code=201, summary="Register a viewer account in Firebase Auth and HealthTwin RBAC DB", tags=["auth"])
+def firebase_register(
+    body: RegisterRequest,
+    request: Request,
+    auth_service: AuthService = Depends(get_auth_service),
+    audit: AuditService = Depends(get_audit_service),
+):
+    if body.role != UserRole.VIEWER:
+        audit.log_event(
+            user_email=body.email,
+            action="auth.firebase.register.privilege_escalation_rejected",
+            endpoint=request.url.path,
+            status_code=status.HTTP_403_FORBIDDEN,
+            request_id=_req_id(request),
+        )
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "Public registration is restricted to the 'viewer' role; administrator assignment is required for elevated roles",
+        )
+    project_id, api_key = _require_firebase_enabled()
+    if not api_key:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Firebase API key is not configured.")
+    try:
+        User.validate_password_strength(body.password)
+        norm_email = body.email.strip().lower()
+        if auth_service.repo.get_by_email(body.email.strip()) or auth_service.repo.get_by_email(norm_email):
+            raise AuthError(f"A user with email '{body.email}' already exists")
+        verified = firebase_sign_up_with_password(
+            body.email,
+            body.password,
+            body.full_name,
+            api_key=api_key,
+            project_id=project_id,
+        )
+        user, _tokens, _created = auth_service.authenticate_or_provision_firebase(
+            email=verified["email"],
+            full_name=body.full_name,
+        )
+    except (FirebaseAuthError, AuthError, DomainError) as exc:
+        audit.log_event(
+            user_email=body.email,
+            action="auth.firebase.register.failed",
+            endpoint=request.url.path,
+            status_code=status.HTTP_400_BAD_REQUEST,
+            request_id=_req_id(request),
+        )
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
+    audit.log_event(
+        user_email=user.email,
+        action="auth.firebase.register",
+        endpoint=request.url.path,
+        status_code=201,
+        request_id=_req_id(request),
+    )
+    return _to_response(user)
 
 
 @router.get("/users/me", response_model=UserResponse, summary="Get the current user's profile", tags=["users"])
