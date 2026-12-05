@@ -1,0 +1,94 @@
+# HealthTwin AI — Render Blueprint Specification
+# Hosts Service A (FastAPI + SQLite Persistent Disk) and Service B (Streamlit Dashboard).
+# IMPORTANT: Single-instance concurrency (--workers 1) is enforced on Service A while using SQLite
+# and in-memory auth throttling / rate limiting.
+
+services:
+  # ==========================================================================
+  # Service A — HealthTwin AI FastAPI Backend
+  # ==========================================================================
+  - type: web
+    name: healthtwin-api
+    runtime: python
+    plan: starter
+    region: oregon
+    autoDeploy: true
+    buildCommand: pip install --upgrade pip && pip install -r requirements-backend.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/v1/health
+    disk:
+      name: healthtwin-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: PYTHONPATH
+        value: "backend:."
+      - key: HEALTHTWIN_ENVIRONMENT
+        value: "production"
+      - key: HEALTHTWIN_SECRET_KEY
+        generateValue: true
+      - key: HEALTHTWIN_DEMO_LOGIN_ENABLED
+        value: "false"
+      - key: HEALTHTWIN_DATABASE_URL
+        value: "sqlite:////var/data/healthtwin_backend.db"
+      - key: HEALTHTWIN_RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: "300"
+      - key: HEALTHTWIN_AUTH_RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: "20"
+      - key: HEALTHTWIN_AUTH_MAX_FAILED_ATTEMPTS
+        value: "5"
+      - key: HEALTHTWIN_AUTH_LOCKOUT_SECONDS
+        value: "300"
+      # Replace with your deployed Streamlit dashboard origin (JSON list), e.g.
+      # ["https://healthtwin-dashboard.onrender.com"]
+      - key: HEALTHTWIN_CORS_ALLOWED_ORIGINS
+        value: '["https://healthtwin-dashboard.onrender.com"]'
+      # --- Firebase Auth (Public Identifiers + Secret Prompts) ---
+      - key: HEALTHTWIN_FIREBASE_ENABLED
+        value: "true"
+      - key: HEALTHTWIN_FIREBASE_CHECK_REVOKED
+        value: "true"
+      - key: HEALTHTWIN_FIREBASE_PROJECT_ID
+        value: "health-twin-ai"
+      - key: HEALTHTWIN_FIREBASE_AUTH_DOMAIN
+        value: "health-twin-ai.firebaseapp.com"
+      - key: HEALTHTWIN_FIREBASE_STORAGE_BUCKET
+        value: "health-twin-ai.firebasestorage.app"
+      - key: HEALTHTWIN_FIREBASE_MESSAGING_SENDER_ID
+        value: "834654547580"
+      - key: HEALTHTWIN_FIREBASE_APP_ID
+        value: "1:834654547580:web:d917a9f7c29b48ddcba3f9"
+      - key: HEALTHTWIN_FIREBASE_MEASUREMENT_ID
+        value: "G-K6ZG9TBBXE"
+      # Prompted securely in Render Dashboard during Blueprint setup (never commit real key):
+      - key: HEALTHTWIN_FIREBASE_API_KEY
+        sync: false
+      # Upload your Firebase Admin SDK JSON as a Render Secret File named "firebase-adminsdk.json"
+      # mounted at /etc/secrets/firebase-adminsdk.json:
+      - key: HEALTHTWIN_FIREBASE_CREDENTIALS_PATH
+        value: "/etc/secrets/firebase-adminsdk.json"
+
+  # ==========================================================================
+  # Service B — HealthTwin AI Streamlit Dashboard (8-Module Terminal)
+  # ==========================================================================
+  - type: web
+    name: healthtwin-dashboard
+    runtime: python
+    plan: starter
+    region: oregon
+    autoDeploy: true
+    buildCommand: pip install --upgrade pip && pip install -r dashboard/requirements-dashboard.txt
+    startCommand: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: PYTHONPATH
+        value: "."
+      - key: HEALTHTWIN_DEMO_LOGIN_ENABLED
+        value: "false"
+      # Set to Service A's live HTTPS Render URL, e.g. https://healthtwin-api.onrender.com
+      - key: HEALTHTWIN_API_URL
+        sync: false
