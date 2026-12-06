@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     firebase_check_revoked: bool = True
 
     demo_login_enabled: bool = False
+    public_demo_roles_enabled: bool = False
     auth_rate_limit_requests_per_minute: int = 20
     auth_max_failed_attempts: int = 5
     auth_lockout_seconds: int = 300

@@ -20,9 +20,9 @@ from app.presentation.dependencies.deps import (
     get_user_service, oauth2_scheme, require_role,
 )
 from app.presentation.schemas.auth_schemas import (
-    ChangePasswordRequest, FirebaseConfigResponse, FirebaseExchangeRequest, LoginRequest,
-    LogoutRequest, RefreshRequest, RegisterRequest, RoleAssignmentRequest, StatusUpdateRequest,
-    TokenResponse, UpdateProfileRequest, UserResponse,
+    ChangePasswordRequest, DemoConfigResponse, DemoSessionRequest, FirebaseConfigResponse,
+    FirebaseExchangeRequest, LoginRequest, LogoutRequest, RefreshRequest, RegisterRequest,
+    RoleAssignmentRequest, StatusUpdateRequest, TokenResponse, UpdateProfileRequest, UserResponse,
 )
 from src.utils.logging_config import get_logger
 
@@ -228,6 +228,39 @@ def _require_firebase_enabled() -> tuple[str, str | None]:
             "Firebase authentication is not enabled on this backend.",
         )
     return settings.firebase_project_id, settings.firebase_api_key
+
+
+@router.get("/auth/demo/config", response_model=DemoConfigResponse, summary="Get public sandbox demo availability", tags=["auth"])
+def demo_config():
+    enabled = bool(settings.public_demo_roles_enabled)
+    return DemoConfigResponse(
+        enabled=enabled,
+        roles=["viewer", "analyst"] if enabled else [],
+    )
+
+
+@router.post("/auth/demo-session", response_model=TokenResponse, summary="Authenticate scoped viewer/analyst sandbox demo session", tags=["auth"])
+def demo_session(
+    body: DemoSessionRequest,
+    request: Request,
+    auth_service: AuthService = Depends(get_auth_service),
+    audit: AuditService = Depends(get_audit_service),
+):
+    if not settings.public_demo_roles_enabled:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "Public sandbox demo sessions are disabled.",
+        )
+    role_enum = UserRole(body.role)
+    user, tokens = auth_service.issue_demo_sandbox_session(role_enum)
+    audit.log_event(
+        user_email=user.email,
+        action=f"auth.demo_session.{role_enum.value}",
+        endpoint=request.url.path,
+        status_code=200,
+        request_id=_req_id(request),
+    )
+    return TokenResponse(**tokens)
 
 
 @router.get("/auth/firebase/config", response_model=FirebaseConfigResponse, summary="Get public Firebase Auth configuration posture", tags=["auth"])

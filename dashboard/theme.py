@@ -70,8 +70,9 @@ def get_active_palette(dark_mode: bool | None = None) -> dict[str, str]:
     return DARK_PALETTE if dark_mode else LIGHT_PALETTE
 
 
-def inject_theme_css(reduced_motion: bool = False, dark_mode: bool = True) -> None:
-    p = get_active_palette(dark_mode)
+@st.cache_data(show_spinner=False)
+def _build_theme_css(reduced_motion: bool = False, dark_mode: bool = True) -> str:
+    p = DARK_PALETTE if dark_mode else LIGHT_PALETTE
     anim_css = (
         ""
         if reduced_motion
@@ -101,8 +102,7 @@ def inject_theme_css(reduced_motion: bool = False, dark_mode: bool = True) -> No
         else "rgba(14, 138, 148, 0.12)"
     )
 
-    st.markdown(
-        f"""
+    return f"""
         <style>
           {anim_css}
           :root {{
@@ -402,8 +402,18 @@ def inject_theme_css(reduced_motion: bool = False, dark_mode: bool = True) -> No
           }}
           @media (max-width: 900px) {{
             .block-container {{
-              padding-left: 0.8rem !important;
-              padding-right: 0.8rem !important;
+              padding-left: 0.75rem !important;
+              padding-right: 0.75rem !important;
+            }}
+            .ht-cmd-topbar {{
+              flex-wrap: wrap !important;
+              gap: 6px !important;
+            }}
+            .ht-trace-grid {{
+              grid-template-columns: 1fr !important;
+            }}
+            .ht-hero-title {{
+              font-size: 1.55rem !important;
             }}
           }}
           div[data-testid="stDataFrame"] {{
@@ -411,6 +421,8 @@ def inject_theme_css(reduced_motion: bool = False, dark_mode: bool = True) -> No
             border-radius: 6px;
           }}
         </style>
-        """,
-        unsafe_allow_html=True,
-    )
+        """
+
+
+def inject_theme_css(reduced_motion: bool = False, dark_mode: bool = True) -> None:
+    st.markdown(_build_theme_css(reduced_motion=reduced_motion, dark_mode=dark_mode), unsafe_allow_html=True)

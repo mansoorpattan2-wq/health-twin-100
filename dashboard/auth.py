@@ -16,8 +16,8 @@ import streamlit as st
 
 from dashboard.api_client import APIClientError, HealthTwinAPIClient
 
-AUTH_VERIFY_TTL_DEV_SECONDS = 15.0
-AUTH_VERIFY_TTL_PROD_SECONDS = 0.0
+AUTH_VERIFY_TTL_DEV_SECONDS = 20.0
+AUTH_VERIFY_TTL_PROD_SECONDS = 20.0
 
 ROLE_RANK = {
     "viewer": 0,
@@ -159,6 +159,46 @@ def _perform_firebase_exchange(cli: HealthTwinAPIClient, id_token: str) -> None:
     _complete_session(tok)
 
 
+def _perform_demo_session(cli: HealthTwinAPIClient, role: str) -> None:
+    tok = cli.demo_session(role=role)
+    _complete_session(tok)
+
+
+def _fetch_login_probe_uncached(cli: HealthTwinAPIClient) -> dict:
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        f_h = pool.submit(cli.health)
+        f_r = pool.submit(cli.readiness)
+        f_v = pool.submit(cli.version)
+        f_fb = pool.submit(cli.firebase_config)
+        f_dm = pool.submit(cli.demo_config)
+        h_stat = f_h.result()
+        r_stat = f_r.result()
+        try:
+            backend_env = str(f_v.result().get("environment", "development")).lower()
+        except APIClientError:
+            backend_env = "development"
+        try:
+            fb_cfg = f_fb.result()
+        except APIClientError:
+            fb_cfg = {"enabled": False}
+        try:
+            dm_cfg = f_dm.result()
+        except APIClientError:
+            dm_cfg = {"enabled": False, "roles": []}
+    return {
+        "health": h_stat,
+        "readiness": r_stat,
+        "environment": backend_env,
+        "firebase": fb_cfg,
+        "demo": dm_cfg,
+    }
+
+
+@st.cache_data(ttl=25, show_spinner=False)
+def _fetch_login_probe_cached(base_url: str) -> dict:
+    return _fetch_login_probe_uncached(HealthTwinAPIClient(base_url=base_url))
+
+
 def render_login_screen(cli: HealthTwinAPIClient) -> None:
     """Institutional editorial authentication screen with Firebase Auth + strict viewer-only public registration."""
     st.markdown(
@@ -174,26 +214,24 @@ def render_login_screen(cli: HealthTwinAPIClient) -> None:
         unsafe_allow_html=True,
     )
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        f_h = pool.submit(cli.health)
-        f_r = pool.submit(cli.readiness)
-        f_v = pool.submit(cli.version)
-        f_fb = pool.submit(cli.firebase_config)
-        try:
-            h_stat = f_h.result()
-            r_stat = f_r.result()
-            status_txt = f"ONLINE (<code>{h_stat.get('status', 'ok')}</code>) — ML Registry Ready: <code>{r_stat.get('ready')}</code>"
-        except APIClientError as exc:
-            status_txt = f"OFFLINE / UNREACHABLE — {exc.message}"
-        try:
-            backend_env = str(f_v.result().get("environment", "development")).lower()
-        except APIClientError:
-            backend_env = "development"
-        st.session_state["auth_backend_env"] = backend_env
-        try:
-            fb_cfg = f_fb.result()
-        except APIClientError:
-            fb_cfg = {"enabled": False}
+    try:
+        probe = (
+            _fetch_login_probe_cached(cli.base_url)
+            if type(cli) is HealthTwinAPIClient and cli._transport is None
+            else _fetch_login_probe_uncached(cli)
+        )
+        h_stat = probe["health"]
+        r_stat = probe["readiness"]
+        status_txt = f"ONLINE (<code>{h_stat.get('status', 'ok')}</code>) — ML Registry Ready: <code>{r_stat.get('ready')}</code>"
+        backend_env = probe["environment"]
+        fb_cfg = probe["firebase"]
+        public_demo_cfg = probe["demo"]
+    except APIClientError as exc:
+        status_txt = f"OFFLINE / WAKING — {exc.message}"
+        backend_env = "development"
+        fb_cfg = {"enabled": False}
+        public_demo_cfg = {"enabled": False, "roles": []}
+    st.session_state["auth_backend_env"] = backend_env
 
     fb_enabled = bool(fb_cfg.get("enabled"))
     fb_pw_enabled = bool(fb_enabled and fb_cfg.get("web_api_key_configured"))
@@ -277,8 +315,9 @@ def render_login_screen(cli: HealthTwinAPIClient) -> None:
             demo_cfg = _read_demo_settings()
             demo_pw = demo_cfg.get("HEALTHTWIN_DEMO_PASSWORD", "")
             demo_enabled = demo_cfg.get("HEALTHTWIN_DEMO_LOGIN_ENABLED", "false").lower() == "true"
+            local_demo_active = bool(demo_enabled and demo_pw and backend_env != "production")
 
-            if demo_enabled and demo_pw and backend_env != "production":
+            if local_demo_active:
                 st.markdown("<hr class='ht-rule'/>", unsafe_allow_html=True)
                 st.caption("Local Development Quick Demo Login (authenticates cleanly via backend JWT):")
                 d1, d2, d3 = st.columns(3)
@@ -293,6 +332,20 @@ def render_login_screen(cli: HealthTwinAPIClient) -> None:
                             _perform_login(cli, d_email, demo_pw)
                         except APIClientError as exc:
                             st.error(f"Demo login failed ({d_email}): {exc.message}")
+            else:
+                # One-click Sandbox Demo Access (strictly scoped to viewer & analyst; zero admin exposure)
+                public_roles = [r for r in (public_demo_cfg.get("roles") or []) if r in ("viewer", "analyst")]
+                if public_demo_cfg.get("enabled") and public_roles:
+                    st.markdown("<hr class='ht-rule'/>", unsafe_allow_html=True)
+                    st.caption("One-Click Demo Access (scoped Viewer or 8-module Analyst sandbox session):")
+                    cols = st.columns(len(public_roles))
+                    for idx, r_name in enumerate(public_roles):
+                        lbl = "Demo Viewer" if r_name == "viewer" else "Demo Analyst"
+                        if cols[idx].button(lbl, key=f"btn_public_demo_{r_name}", use_container_width=True):
+                            try:
+                                _perform_demo_session(cli, r_name)
+                            except APIClientError as exc:
+                                st.error(f"Demo login failed ({r_name}): {exc.message}")
 
         with tab_reg:
             reg_provider_msg = (

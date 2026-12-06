@@ -364,3 +364,49 @@ def test_p2_failed_login_backoff_and_demo_blocked_in_production(client, monkeypa
     monkeypatch.setattr(settings, "secret_key", "P" * 40)
     demo_block = client.post("/api/v1/auth/login", json={"email": "analyst@local.dev", "password": "pass1234"})
     assert demo_block.status_code == 403
+
+
+def test_scoped_public_demo_session_enforces_flag_and_never_grants_admin(client, monkeypatch):
+    from app.infrastructure.config.settings import settings
+
+    # 1. Disabled by default -> config returns False and POST returns 403
+    monkeypatch.setattr(settings, "public_demo_roles_enabled", False)
+    cfg_off = client.get("/api/v1/auth/demo/config")
+    assert cfg_off.status_code == 200
+    assert cfg_off.json() == {"enabled": False, "roles": []}
+    assert client.post("/api/v1/auth/demo-session", json={"role": "analyst"}).status_code == 403
+
+    # 2. Enabled in production -> ONLY viewer/analyst permitted; administrator rejected with 422
+    monkeypatch.setattr(settings, "environment", "production")
+    monkeypatch.setattr(settings, "secret_key", "P" * 40)
+    monkeypatch.setattr(settings, "public_demo_roles_enabled", True)
+
+    cfg_on = client.get("/api/v1/auth/demo/config")
+    assert cfg_on.status_code == 200
+    assert cfg_on.json() == {"enabled": True, "roles": ["viewer", "analyst"]}
+
+    assert client.post("/api/v1/auth/demo-session", json={"role": "administrator"}).status_code == 422
+    assert client.post("/api/v1/auth/demo-session", json={"role": "healthcare_manager"}).status_code == 422
+
+    # 3. Viewer sandbox session gets viewer RBAC only
+    v_res = client.post("/api/v1/auth/demo-session", json={"role": "viewer"})
+    assert v_res.status_code == 200
+    v_tok = v_res.json()["access_token"]
+    v_hdrs = {"Authorization": f"Bearer {v_tok}"}
+    assert client.get("/api/v1/users/me", headers=v_hdrs).json()["role"] == "viewer"
+    assert client.get("/api/v1/uac/domain", headers=v_hdrs).status_code == 200
+    assert client.get("/api/v1/uac/forecast/hhs_care_population", headers=v_hdrs).status_code == 403
+
+    # 4. Analyst sandbox session gets analyst access, NEVER admin endpoints, and revokes cleanly on logout
+    a_res = client.post("/api/v1/auth/demo-session", json={"role": "analyst"})
+    assert a_res.status_code == 200
+    a_acc = a_res.json()["access_token"]
+    a_ref = a_res.json()["refresh_token"]
+    a_hdrs = {"Authorization": f"Bearer {a_acc}"}
+    assert client.get("/api/v1/users/me", headers=a_hdrs).json()["role"] == "analyst"
+    assert client.get("/api/v1/users", headers=a_hdrs).status_code == 403
+    assert client.get("/api/v1/audit-logs", headers=a_hdrs).status_code == 403
+
+    assert client.post("/api/v1/auth/logout", json={"refresh_token": a_ref}, headers=a_hdrs).status_code == 204
+    assert client.get("/api/v1/users/me", headers=a_hdrs).status_code == 401
+    assert client.post("/api/v1/auth/refresh", json={"refresh_token": a_ref}).status_code == 401

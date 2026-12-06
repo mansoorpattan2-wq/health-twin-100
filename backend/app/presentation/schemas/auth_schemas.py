@@ -1,5 +1,6 @@
 from __future__ import annotations
 from datetime import datetime
+from typing import Literal
 from pydantic import BaseModel, EmailStr, Field
 from app.domain.entities.user import UserRole
 
@@ -75,3 +76,15 @@ class FirebaseConfigResponse(BaseModel):
     auth_domain: str | None = None
     web_api_key_configured: bool = False
     providers: list[str] = Field(default_factory=list)
+
+
+class DemoConfigResponse(BaseModel):
+    enabled: bool
+    roles: list[str] = Field(default_factory=list)
+
+
+class DemoSessionRequest(BaseModel):
+    role: Literal["viewer", "analyst"] = Field(
+        default="analyst",
+        description="Strictly scoped sandbox demo role (viewer or analyst only; never administrator).",
+    )

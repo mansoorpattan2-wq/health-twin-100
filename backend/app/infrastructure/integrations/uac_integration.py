@@ -40,7 +40,7 @@ class UACArtifactRepository:
         ck = (str(p.resolve()), p.stat().st_mtime_ns)
         if ck not in _FILE_CACHE:
             _bounded_set(_FILE_CACHE, ck, json.loads(p.read_text(encoding="utf-8")))
-        return copy.deepcopy(_FILE_CACHE[ck])
+        return dict(_FILE_CACHE[ck])
 
     def _read_yaml(self, rel_path: str) -> dict[str, Any]:
         p = self.root / rel_path
@@ -49,7 +49,7 @@ class UACArtifactRepository:
         ck = (str(p.resolve()), p.stat().st_mtime_ns)
         if ck not in _FILE_CACHE:
             _bounded_set(_FILE_CACHE, ck, yaml.safe_load(p.read_text(encoding="utf-8")) or {})
-        return copy.deepcopy(_FILE_CACHE[ck])
+        return dict(_FILE_CACHE[ck])
 
     def load_quality_report(self) -> dict[str, Any]:
         return self._read_json("reports/uac_data_engineering/uac_data_quality_report.json")
@@ -125,7 +125,7 @@ class UACArtifactRepository:
         ck = (str(p.resolve()), p.stat().st_mtime_ns)
         if ck not in _FILE_CACHE:
             _bounded_set(_FILE_CACHE, ck, json.loads(p.read_text(encoding="utf-8")))
-        return copy.deepcopy(_FILE_CACHE[ck])
+        return dict(_FILE_CACHE[ck])
 
     def load_explainx_summary(self) -> dict[str, Any]:
         return self._read_explain_json("uac_explainx_summary.json")

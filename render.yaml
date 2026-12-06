@@ -27,6 +27,8 @@ services:
         generateValue: true
       - key: HEALTHTWIN_DEMO_LOGIN_ENABLED
         value: "false"
+      - key: HEALTHTWIN_PUBLIC_DEMO_ROLES_ENABLED
+        value: "true"
       - key: HEALTHTWIN_DATABASE_URL
         value: "sqlite:///./backend/data/healthtwin_backend.db"
       - key: HEALTHTWIN_RATE_LIMIT_REQUESTS_PER_MINUTE

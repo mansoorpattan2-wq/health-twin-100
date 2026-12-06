@@ -364,10 +364,12 @@ class UACDomainService:
         if summary_p.exists():
             try:
                 raw_sum = json.loads(summary_p.read_text(encoding="utf-8"))
-                h_digest = (raw_sum.get("horizons") or {}).get(h_key)
-                if h_digest and len(h_digest.get("targets") or {}) == len(VALID_UAC_TARGETS):
-                    _INSIGHTS_CACHE[ck] = h_digest
-                    return h_digest
+                horizons_map = raw_sum.get("horizons") or {}
+                for hk_item, hd_item in horizons_map.items():
+                    if hd_item and len(hd_item.get("targets") or {}) == len(VALID_UAC_TARGETS):
+                        _INSIGHTS_CACHE[(str(root_p), str(hk_item), mtime_sig)] = hd_item
+                if ck in _INSIGHTS_CACHE:
+                    return _INSIGHTS_CACHE[ck]
             except Exception:
                 pass
 
@@ -523,3 +525,22 @@ class UACDomainService:
             scenarios=saved_scenarios,
             generated_by=generated_by,
         )
+
+
+def prewarm_uac_caches() -> None:
+    """Preload read-only UAC reports and dataset into bounded caches at startup."""
+    svc = UACDomainService()
+    for fn in (
+        lambda: svc.get_metric_history("hhs_care_population", limit=90),
+        lambda: svc.get_decision_insights(horizon=7, horizon_type="cal"),
+        svc.get_reliability_overview,
+        svc.get_drift_monitoring,
+        svc.get_regime_analysis,
+        svc.get_benchmark_overview,
+        svc.list_champions,
+        lambda: svc.get_interval_calibration("hhs_care_population"),
+    ):
+        try:
+            fn()
+        except FileNotFoundError:
+            continue

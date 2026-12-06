@@ -21,26 +21,37 @@ def _tok_key(cli: HealthTwinAPIClient) -> str:
 def _get_shared_http_client(base_url: str) -> httpx.Client:
     return httpx.Client(
         base_url=base_url.rstrip("/"),
-        timeout=20.0,
-        limits=httpx.Limits(max_keepalive_connections=16, max_connections=32),
+        timeout=httpx.Timeout(45.0, connect=15.0),
+        limits=httpx.Limits(max_keepalive_connections=20, max_connections=40, keepalive_expiry=60.0),
     )
 
 
 def _pooled_get(base_url: str, access_token: str | None, path: str, params: dict[str, Any] | None = None) -> Any:
-    """Fast pooled GET using keep-alive socket; raises APIClientError on non-2xx cleanly."""
+    """Fast pooled GET using keep-alive socket with cold-start retry; raises APIClientError cleanly."""
     hdrs = {"Accept": "application/json"}
     if access_token:
         hdrs["Authorization"] = f"Bearer {access_token}"
-    try:
-        resp = _get_shared_http_client(base_url).get(
-            path,
-            headers=hdrs,
-            params={k: v for k, v in (params or {}).items() if v is not None},
-        )
-    except httpx.TimeoutException as exc:
-        raise APIClientError(None, "Backend request timed out.", is_connection_error=True) from exc
-    except httpx.RequestError as exc:
-        raise APIClientError(None, "Backend API unreachable.", is_connection_error=True) from exc
+    req_params = {k: v for k, v in (params or {}).items() if v is not None}
+    resp: httpx.Response | None = None
+    for attempt in range(2):
+        try:
+            resp = _get_shared_http_client(base_url).get(
+                path,
+                headers=hdrs,
+                params=req_params,
+            )
+            if resp.status_code in (502, 503, 504) and attempt == 0:
+                continue
+            break
+        except httpx.TimeoutException as exc:
+            if attempt == 0:
+                continue
+            raise APIClientError(None, "Backend request timed out.", is_connection_error=True) from exc
+        except httpx.RequestError as exc:
+            if attempt == 0:
+                continue
+            raise APIClientError(None, "Backend API unreachable.", is_connection_error=True) from exc
+    assert resp is not None
 
     if resp.status_code >= 400:
         detail = "Request failed"

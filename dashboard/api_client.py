@@ -26,8 +26,8 @@ def _get_pooled_client(base_url: str, timeout: float) -> httpx.Client:
         if cli is None or cli.is_closed:
             cli = httpx.Client(
                 base_url=base_url,
-                timeout=timeout,
-                limits=httpx.Limits(max_keepalive_connections=20, max_connections=40),
+                timeout=httpx.Timeout(timeout, connect=15.0),
+                limits=httpx.Limits(max_keepalive_connections=20, max_connections=40, keepalive_expiry=60.0),
             )
             _SHARED_POOLED_CLIENTS[key] = cli
         return cli
@@ -51,7 +51,7 @@ class HealthTwinAPIClient:
         base_url: str | None = None,
         access_token: str | None = None,
         refresh_token: str | None = None,
-        timeout: float = 20.0,
+        timeout: float = 45.0,
         transport: httpx.BaseTransport | None = None,
         on_token_refresh: Callable[[str, str], None] | None = None,
     ) -> None:
@@ -111,29 +111,40 @@ class HealthTwinAPIClient:
         raw_bytes: bool = False,
         allow_refresh: bool = True,
     ) -> Any:
-        try:
-            req_params = {k: v for k, v in (params or {}).items() if v is not None}
-            if self._transport is not None:
-                with self._client() as cli:
-                    resp = cli.request(
+        req_params = {k: v for k, v in (params or {}).items() if v is not None}
+        attempts = 2 if (method.upper() == "GET" and self._transport is None) else 1
+        resp: httpx.Response | None = None
+        for attempt in range(attempts):
+            try:
+                if self._transport is not None:
+                    with self._client() as cli:
+                        resp = cli.request(
+                            method,
+                            path,
+                            headers=self._headers(),
+                            params=req_params,
+                            json=json_body,
+                        )
+                else:
+                    resp = _get_pooled_client(self.base_url, self.timeout).request(
                         method,
                         path,
                         headers=self._headers(),
                         params=req_params,
                         json=json_body,
                     )
-            else:
-                resp = _get_pooled_client(self.base_url, self.timeout).request(
-                    method,
-                    path,
-                    headers=self._headers(),
-                    params=req_params,
-                    json=json_body,
-                )
-        except httpx.TimeoutException as exc:
-            raise APIClientError(None, f"Backend request timed out ({self.timeout:.0f}s).", is_connection_error=True) from exc
-        except httpx.RequestError as exc:
-            raise APIClientError(None, "Backend API unreachable. Verify FastAPI server status.", is_connection_error=True) from exc
+                if resp.status_code in (502, 503, 504) and attempt + 1 < attempts:
+                    continue
+                break
+            except httpx.TimeoutException as exc:
+                if attempt + 1 < attempts:
+                    continue
+                raise APIClientError(None, f"Backend request timed out ({self.timeout:.0f}s).", is_connection_error=True) from exc
+            except httpx.RequestError as exc:
+                if attempt + 1 < attempts:
+                    continue
+                raise APIClientError(None, "Backend API unreachable. Verify FastAPI server status.", is_connection_error=True) from exc
+        assert resp is not None
 
         if resp.status_code == 401 and allow_refresh and path != "/api/v1/auth/refresh":
             if self._try_refresh_access_token():
@@ -180,6 +191,12 @@ class HealthTwinAPIClient:
 
     def firebase_config(self) -> dict[str, Any]:
         return self._request("GET", "/api/v1/auth/firebase/config", allow_refresh=False)
+
+    def demo_config(self) -> dict[str, Any]:
+        return self._request("GET", "/api/v1/auth/demo/config", allow_refresh=False)
+
+    def demo_session(self, role: str = "analyst") -> dict[str, Any]:
+        return self._request("POST", "/api/v1/auth/demo-session", json_body={"role": role}, allow_refresh=False)
 
     def firebase_login(self, email: str, password: str) -> dict[str, Any]:
         return self._request("POST", "/api/v1/auth/firebase/login", json_body={"email": email, "password": password}, allow_refresh=False)

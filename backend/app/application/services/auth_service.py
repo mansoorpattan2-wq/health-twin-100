@@ -85,6 +85,36 @@ class AuthService:
             raise AuthError("This account has been deactivated")
         return user, self.issue_tokens_for_user(user), was_created
 
+    def issue_demo_sandbox_session(self, role: UserRole) -> tuple[User, dict]:
+        """Issue a JWT session strictly scoped to read-only VIEWER or ANALYST sandbox accounts."""
+        if role not in (UserRole.VIEWER, UserRole.ANALYST):
+            raise AuthError("Public demo sessions only permit 'viewer' or 'analyst' roles")
+        email = f"demo.{role.value}@sandbox.healthtwin.internal"
+        display_name = "Demo Viewer (Sandbox)" if role == UserRole.VIEWER else "Demo Analyst (Sandbox)"
+        user = self.repo.get_by_email(email)
+        if user is None:
+            user = self.repo.create(
+                User(
+                    id=None,
+                    email=email,
+                    hashed_password=hash_password(secrets.token_urlsafe(36)),
+                    full_name=display_name,
+                    role=role,
+                    is_active=True,
+                )
+            )
+        else:
+            changed = False
+            if user.role != role:
+                user.role = role
+                changed = True
+            if not user.is_active:
+                user.is_active = True
+                changed = True
+            if changed:
+                user = self.repo.update(user)
+        return user, self.issue_tokens_for_user(user)
+
     def refresh(self, refresh_token: str, revoked_repo: object | None = None) -> dict:
         try:
             payload = decode_token(refresh_token, expected_type="refresh")

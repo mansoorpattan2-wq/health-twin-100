@@ -129,6 +129,10 @@ def test_streamlit_unauthenticated_login_screen_renders_cleanly(monkeypatch):
             return httpx.Response(200, json={"status": "ok"})
         if request.url.path == "/api/v1/readiness":
             return httpx.Response(200, json={"ready": True, "components": {"benchmark": "available"}})
+        if request.url.path == "/api/v1/version":
+            return httpx.Response(200, json={"environment": "production"})
+        if request.url.path == "/api/v1/auth/demo/config":
+            return httpx.Response(200, json={"enabled": True, "roles": ["viewer", "analyst"]})
         return httpx.Response(404, json={"detail": "not found"})
 
     monkeypatch.setattr(
@@ -140,6 +144,10 @@ def test_streamlit_unauthenticated_login_screen_renders_cleanly(monkeypatch):
     at.run()
     assert not at.exception
     assert any("HealthTwin AI" in m.value for m in at.markdown)
+    btn_labels = [b.label for b in at.button]
+    assert "Demo Viewer" in btn_labels
+    assert "Demo Analyst" in btn_labels
+    assert "Demo Admin" not in btn_labels
 
 
 def test_streamlit_all_eight_screens_render_for_viewer_and_analyst(monkeypatch):

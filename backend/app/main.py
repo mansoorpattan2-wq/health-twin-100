@@ -1,5 +1,6 @@
 """Application Foundation (Module 1) — FastAPI application factory, lifecycle, exception handling."""
 from __future__ import annotations
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
@@ -8,6 +9,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
+from app.application.services.uac_services import prewarm_uac_caches
 from app.infrastructure.config.settings import settings, validate_security_configuration
 from app.infrastructure.database.session import init_db
 from app.infrastructure.security.auth_throttle import AuthThrottleTracker
@@ -20,11 +22,21 @@ from src.utils.logging_config import get_logger
 logger = get_logger("backend")
 
 
+_PREWARM_LOCK = threading.Lock()
+_PREWARMED = False
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global _PREWARMED
     validate_security_configuration(settings)
     logger.info("HealthTwin AI backend starting up", extra={"environment": settings.environment})
     init_db()
+    with _PREWARM_LOCK:
+        if not _PREWARMED:
+            _PREWARMED = True
+            if str(settings.environment or "").strip().lower() == "production":
+                threading.Thread(target=prewarm_uac_caches, daemon=True).start()
     yield
     logger.info("HealthTwin AI backend shutting down")
 
