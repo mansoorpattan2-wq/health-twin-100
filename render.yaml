@@ -1,7 +1,7 @@
-# HealthTwin AI — Render Blueprint Specification
-# Hosts Service A (FastAPI + SQLite Persistent Disk) and Service B (Streamlit Dashboard).
-# IMPORTANT: Single-instance concurrency (--workers 1) is enforced on Service A while using SQLite
-# and in-memory auth throttling / rate limiting.
+# HealthTwin AI — Render Free Tier Blueprint ($0/mo, No Payment Required)
+# Hosts Service A (FastAPI) and Service B (Streamlit Dashboard) on Render Free Web Services.
+# Note: Render Free does not include Persistent Disks and sleeps after 15 min of inactivity.
+# Single-instance concurrency (--workers 1) is enforced on Service A while using SQLite.
 
 services:
   # ==========================================================================
@@ -10,16 +10,12 @@ services:
   - type: web
     name: healthtwin-api
     runtime: python
-    plan: starter
+    plan: free
     region: oregon
     autoDeploy: true
     buildCommand: pip install --upgrade pip && pip install -r requirements-backend.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /api/v1/health
-    disk:
-      name: healthtwin-sqlite-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.8"
@@ -32,7 +28,7 @@ services:
       - key: HEALTHTWIN_DEMO_LOGIN_ENABLED
         value: "false"
       - key: HEALTHTWIN_DATABASE_URL
-        value: "sqlite:////var/data/healthtwin_backend.db"
+        value: "sqlite:///./backend/data/healthtwin_backend.db"
       - key: HEALTHTWIN_RATE_LIMIT_REQUESTS_PER_MINUTE
         value: "300"
       - key: HEALTHTWIN_AUTH_RATE_LIMIT_REQUESTS_PER_MINUTE
@@ -76,7 +72,7 @@ services:
   - type: web
     name: healthtwin-dashboard
     runtime: python
-    plan: starter
+    plan: free
     region: oregon
     autoDeploy: true
     buildCommand: pip install --upgrade pip && pip install -r dashboard/requirements-dashboard.txt

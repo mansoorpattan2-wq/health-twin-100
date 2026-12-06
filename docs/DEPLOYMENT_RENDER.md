@@ -12,8 +12,8 @@ This guide deploys HealthTwin AI cleanly on **Render** using the existing **Fast
 | **Service B** | `healthtwin-dashboard` | Python 3.12 | `streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true` | `/_stcore/health` |
 
 > [!IMPORTANT]
-> **Why `--workers 1` and a Render Persistent Disk?**
-> Service A stores local RBAC users, audit logs, scenarios, and JWT `jti` revocations in SQLite (`HEALTHTWIN_DATABASE_URL=sqlite:////var/data/healthtwin_backend.db`) and enforces rate limiting/failed-login lockout in process memory. Keep Service A scaled to **1 instance / 1 worker** while using SQLite, and attach the persistent disk mounted at `/var/data` (available on Render Starter plan and above).
+> **Free Tier ($0, No Card) vs Persistent Storage:**
+> [`render.yaml`](../render.yaml) is configured for Render's **Free tier (`plan: free`)** so no billing card is required. Render Free services spin down after **15 minutes of inactivity** (~30–60s cold start) and use ephemeral container SQLite (`sqlite:///./backend/data/healthtwin_backend.db`) because Persistent Disks require a paid plan. Firebase Auth accounts remain permanently in Firebase Console and sync on sign-in; for persistent RBAC/audit logs across restarts, set `HEALTHTWIN_DATABASE_URL` to a free PostgreSQL database (or attach a `/var/data` disk on Render Starter later). Keep Service A scaled to `--workers 1`.
 
 ---
 
@@ -62,7 +62,7 @@ If creating services manually in Render without Blueprints:
 - **Service A (`healthtwin-api`):**
   - Build Command: `pip install --upgrade pip && pip install -r requirements-backend.txt`
   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1`
-  - Disk: Mount path `/var/data`, size `1 GB`
+  - Instance Type: `Free ($0)` (optional Persistent Disk `/var/data` only if upgraded to Starter+)
   - Env Vars: copy all `HEALTHTWIN_*` keys from [`render.yaml`](../render.yaml) and add the `firebase-adminsdk.json` Secret File.
 - **Service B (`healthtwin-dashboard`):**
   - Build Command: `pip install --upgrade pip && pip install -r dashboard/requirements-dashboard.txt`
